@@ -1,0 +1,19 @@
+# Composio OAuth Compass — Global IDE Rules
+
+- Reference `@docs/PROJECT_BRIEF.md` as the single source of truth for schemas, endpoints, and acceptance criteria.
+- Python Standards:
+  - Target Python 3.11+ typing idioms (use `from __future__ import annotations` if runtime compatibility with 3.9+ is needed).
+  - Enforce strict Pydantic v2 models (`BaseModel`, `model_validate`, `model_dump`) for all API payloads, static data, and LLM structured outputs.
+  - Keep functions focused, typed, and small; enforce 15-second timeouts on all external HTTP calls.
+- Security & Secrets:
+  - Never hardcode API keys, OAuth client IDs/secrets, bearer tokens, or credentials in code, tests, JSON, or Markdown files.
+  - Read `COMPOSIO_API_KEY`, `TAVILY_API_KEY`, `GEMINI_API_KEY`, and `OPENAI_API_KEY` exclusively from environment variables.
+  - Never commit `.env` files; verify `.gitignore` excludes all secret files.
+- Evidence Honesty & OAuth Guardrails (see `@prompts/oauth_guardrails.md`):
+  - Always separate developer Setup Effort (minutes/hours) from external Approval Wait Time (days/weeks).
+  - Check Composio Managed Auth (`backend/data/composio_catalog.json`) before recommending Bring-Your-Own (BYO) OAuth registration.
+  - Strictly distinguish verified facts (backed by official doc URLs or hands-on console tests) from unverified inferences, tagging every uncertain item `[Needs Live Verification]`.
+  - Never set `tested_live: true` unless hands-on console registration was actually attempted.
+- Frontend Standards:
+  - Use Tailwind CSS + Vanilla JS with `addEventListener` / event delegation (no brittle inline `onclick` HTML strings).
+  - Wrap `localStorage` access in `try/catch` and ensure zero console errors on desktop and mobile.
