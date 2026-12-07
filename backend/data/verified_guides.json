@@ -1,0 +1,318 @@
+[
+  {
+    "id": "github",
+    "name": "GitHub",
+    "category": "Developer Tools",
+    "difficulty": "Easy",
+    "setup_time": "~10 mins",
+    "setup_hours": 0.17,
+    "approval_wait": "None (Instant)",
+    "approval_days": 0,
+    "managed_auth_status": "Composio Managed OAuth2 Available (github)",
+    "composio_decision": "Use Composio Managed Auth for internal tools and fast MVP prototyping. Switch to Bring-Your-Own (BYO) OAuth App or GitHub App when shipping B2B multi-tenant SaaS requiring custom branding, fine-grained repo permissions, or higher API rate limits.",
+    "gotcha_2026": "Starting Jan 5, 2027, newly registered GitHub Apps and OAuth Apps on GitHub.com will only support expiring user access tokens (8-hour access token + 6-month refresh token); plan token refresh handling now.",
+    "agent_can_do": [
+      "Identify minimal required scopes (e.g., repo, read:user, user:email) from target toolkit actions",
+      "Configure Composio Auth Config payload with redirect URI https://backend.composio.dev/api/v1/auth-apps/add",
+      "Generate environment variable templates for GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET"
+    ],
+    "human_must_do": [
+      "Authenticate to GitHub Settings -> Developer settings with 2FA/passkey",
+      "Submit OAuth App registration form and generate a Client Secret (shown once)",
+      "Paste Client ID and Client Secret into Composio Dashboard (never commit to Git)"
+    ],
+    "steps": [
+      "Check Composio Managed Auth first: if default branding suffices, enable the managed github toolkit without registering an app.",
+      "For BYO OAuth: navigate to GitHub -> Settings -> Developer settings -> OAuth Apps -> New OAuth App.",
+      "Set Application name, Homepage URL, and set Authorization callback URL to https://backend.composio.dev/api/v1/auth-apps/add.",
+      "Click Register application, copy the Client ID, and click Generate a new client secret.",
+      "Create a custom Auth Config in Composio with OAuth2 credentials and test the connect link."
+    ],
+    "verified_facts": [
+      "OAuth App creation on GitHub.com is instant with zero marketplace approval delay.",
+      "Standard Composio callback URL is https://backend.composio.dev/api/v1/auth-apps/add.",
+      "Starting Jan 5, 2027, newly registered GitHub Apps and OAuth Apps on GitHub.com only support expiring user access tokens."
+    ],
+    "uncertainties": [
+      "[Needs Live Verification] Hands-on UI flow for creating a fresh GitHub OAuth App in personal/org Developer Settings and testing the Composio callback handshake."
+    ],
+    "tested_live": false,
+    "sources": [
+      {
+        "title": "GitHub Docs — Creating an OAuth App",
+        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+      },
+      {
+        "title": "Composio Docs — Managed Auth Overview",
+        "url": "https://docs.composio.dev/toolkits/managed-auth"
+      }
+    ],
+    "templates": []
+  },
+  {
+    "id": "linear",
+    "name": "Linear",
+    "category": "Issue Tracking",
+    "difficulty": "Easy",
+    "setup_time": "~15 mins",
+    "setup_hours": 0.25,
+    "approval_wait": "Instant (Optional Directory Review)",
+    "approval_days": 0,
+    "managed_auth_status": "Composio Managed OAuth2 Available (linear)",
+    "composio_decision": "Use Composio Managed Auth for rapid setup. Use BYO OAuth when building a branded Linear integration, when requiring actor=app workspace installations, or when publishing to Linear's Integration Directory.",
+    "gotcha_2026": "Linear migrated OAuth apps to refresh tokens on Apr 1, 2026. Standard authorization-code user tokens expire in 24 hours (requiring refresh_token rotation), whereas actor=app tokens last 30 days with no refresh token.",
+    "agent_can_do": [
+      "Map Linear GraphQL operations to minimal OAuth scopes (read, write, issues:create, comments:create)",
+      "Format OAuth authorize URL parameters including actor=user vs. actor=app and https://backend.composio.dev/api/v1/auth-apps/add",
+      "Verify token-refresh handling for 24-hour authorization-code tokens"
+    ],
+    "human_must_do": [
+      "Sign in to Linear Workspace Settings -> API -> OAuth Applications as workspace admin",
+      "Create OAuth application, toggle Public if external workspaces will install it, and copy Client Secret",
+      "Submit optional Linear Integration Directory listing if public discovery is desired"
+    ],
+    "steps": [
+      "Confirm whether Composio Managed linear auth covers your tenant branding needs.",
+      "For BYO: open Linear -> Settings -> API -> OAuth Applications -> New OAuth Application.",
+      "Set Callback URLs to include https://backend.composio.dev/api/v1/auth-apps/add.",
+      "Select actor mode (user vs. app) and toggle Public for multi-workspace B2B installs.",
+      "Copy Client ID and Client Secret into Composio Auth Config and verify refresh-token rotation."
+    ],
+    "verified_facts": [
+      "Linear OAuth apps migrated to refresh tokens on Apr 1, 2026.",
+      "Authorization-code access tokens expire in 24 hours; actor=app tokens last 30 days without refresh tokens.",
+      "Redirect URI https://backend.composio.dev/api/v1/auth-apps/add is required for Composio BYO OAuth."
+    ],
+    "uncertainties": [
+      "[Needs Live Verification] Exact Linear Integration Directory listing review turnaround time for public B2B apps."
+    ],
+    "tested_live": false,
+    "sources": [
+      {
+        "title": "Linear Developers — OAuth 2.0 Authentication",
+        "url": "https://linear.app/developers/oauth-2-0-authentication"
+      },
+      {
+        "title": "Composio Docs — Managed Auth Overview",
+        "url": "https://docs.composio.dev/toolkits/managed-auth"
+      }
+    ],
+    "templates": []
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "category": "Knowledge & Docs",
+    "difficulty": "Medium",
+    "setup_time": "~25 mins",
+    "setup_hours": 0.42,
+    "approval_wait": "Instant (Unlisted) / Security Review (Marketplace)",
+    "approval_days": 14,
+    "managed_auth_status": "Composio Managed OAuth2 Available (notion)",
+    "composio_decision": "Use Composio Managed Auth for internal assistants or early prototypes. Choose BYO Public Integration for B2B SaaS products that need custom brand consent or Notion Marketplace distribution.",
+    "gotcha_2026": "Installation scope (Any workspace vs. selected pages/workspaces) and integration type choices can be immutable after creation in the Notion Integrations portal—verify public distribution and capability flags before saving.",
+    "agent_can_do": [
+      "Select minimum Notion capabilities (Read content, Update content, Insert content, Read user info)",
+      "Prepare OAuth Redirect URI https://backend.composio.dev/api/v1/auth-apps/add and privacy/terms URLs",
+      "Draft Notion Marketplace submission checklist and security posture answers"
+    ],
+    "human_must_do": [
+      "Log into notion.so/my-integrations with Workspace Owner permissions",
+      "Switch integration from Internal to Public and configure OAuth domain + Redirect URI",
+      "Complete Notion Marketplace security review questionnaire if publishing publicly"
+    ],
+    "steps": [
+      "Open https://www.notion.so/my-integrations and click + New integration.",
+      "Create the integration, open the Distribution tab, and toggle Make integration public.",
+      "Confirm installation scope carefully (immutable after creation) and fill in Organization, Privacy Policy, and Terms of Use URLs.",
+      "Add https://backend.composio.dev/api/v1/auth-apps/add under Redirect URIs.",
+      "Copy OAuth client ID and OAuth client secret into Composio BYO Auth Config and test workspace authorization."
+    ],
+    "verified_facts": [
+      "Unlisted Public Integrations work immediately via direct OAuth link without waiting for Notion Marketplace approval.",
+      "Installation scope settings in Notion's integration configuration are immutable after creation.",
+      "Public Notion Marketplace listing requires a security review."
+    ],
+    "uncertainties": [
+      "[Needs Live Verification] Current Notion Marketplace security review queue duration (estimated 1-3 weeks depending on requested capabilities)."
+    ],
+    "tested_live": false,
+    "sources": [
+      {
+        "title": "Notion Developers — Public Integrations Overview",
+        "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview"
+      },
+      {
+        "title": "Composio Docs — Managed Auth Overview",
+        "url": "https://docs.composio.dev/toolkits/managed-auth"
+      }
+    ],
+    "templates": []
+  },
+  {
+    "id": "slack",
+    "name": "Slack",
+    "category": "Team Messaging",
+    "difficulty": "Medium",
+    "setup_time": "~40 mins",
+    "setup_hours": 0.67,
+    "approval_wait": "Up to 10 business days prelim + up to 10 weeks functional review",
+    "approval_days": 70,
+    "managed_auth_status": "Composio Managed OAuth2 Available (Standard & Legacy Slack apps)",
+    "composio_decision": "Use Composio's Standard managed Slack app when you do not need message event triggers. Use Composio's Legacy managed app if you need all 4 message triggers and accept lower rate limits, or register a BYO Slack App via Manifest YAML for custom branding and full rate limits.",
+    "gotcha_2026": "Composio's Standard managed Slack app omits 4 message triggers due to Slack Marketplace restrictions, while Legacy retains all triggers at lower rate limits. For BYO Slack Marketplace distribution, expect up to 10 business days preliminary review plus up to 10 weeks functional/security review.",
+    "agent_can_do": [
+      "Generate complete Slack App Manifest YAML with bot scopes, user scopes, event subscriptions, and https://backend.composio.dev/api/v1/auth-apps/add",
+      "Audit bot token scopes against Slack Marketplace least-privilege rules",
+      "Draft Slack Marketplace functional test notes and Event Subscriptions verification endpoint"
+    ],
+    "human_must_do": [
+      "Log into api.slack.com/apps with Workspace Admin rights and import the Manifest YAML",
+      "Click Manage Distribution -> Activate Public Distribution after removing hardcoded tokens",
+      "Submit app to Slack Marketplace and respond to reviewer feedback over the 2-10 week cycle"
+    ],
+    "steps": [
+      "Decide between Composio Standard managed Slack app, Legacy managed Slack app (all triggers, lower rate limits), or BYO Slack App.",
+      "For BYO: visit https://api.slack.com/apps -> Create New App -> From an app manifest, and paste the YAML template below.",
+      "Verify Redirect URLs contains https://backend.composio.dev/api/v1/auth-apps/add under OAuth & Permissions.",
+      "Under Manage Distribution, resolve checklist items and activate Public Distribution for external workspaces.",
+      "Copy Client ID, Client Secret, and Signing Secret into Composio Auth Config; submit to Slack Marketplace if public directory listing is required."
+    ],
+    "verified_facts": [
+      "Slack Marketplace review guide specifies up to 10 business days for preliminary review and up to 10 weeks for functional review.",
+      "Composio exposes both Standard and Legacy managed Slack apps with distinct trigger and rate-limit trade-offs.",
+      "Slack App Manifests allow deterministic configuration of OAuth redirect URLs including https://backend.composio.dev/api/v1/auth-apps/add."
+    ],
+    "uncertainties": [
+      "[Needs Live Verification] Actual Slack Marketplace queue time for single-bot AI agent apps using only channels:history vs. im:history."
+    ],
+    "tested_live": false,
+    "sources": [
+      {
+        "title": "Slack Docs — Marketplace Review Guide",
+        "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"
+      },
+      {
+        "title": "Composio Docs — Managed Auth Overview",
+        "url": "https://docs.composio.dev/toolkits/managed-auth"
+      }
+    ],
+    "templates": [
+      {
+        "title": "Slack App Manifest (YAML)",
+        "format": "yaml",
+        "content": "display_information:\n  name: Composio Agent Connector\n  description: Connect your Slack workspace to AI agent workflows.\n  background_color: \"#1E293B\"\nfeatures:\n  bot_user:\n    display_name: Composio Agent\n    always_online: false\noauth_config:\n  redirect_urls:\n    - https://backend.composio.dev/api/v1/auth-apps/add\n  scopes:\n    bot:\n      - channels:read\n      - channels:history\n      - chat:write\n      - users:read\nsettings:\n  org_deploy_enabled: false\n  socket_mode_enabled: false\n  token_rotation_enabled: false"
+      }
+    ]
+  },
+  {
+    "id": "hubspot",
+    "name": "HubSpot",
+    "category": "CRM & Marketing",
+    "difficulty": "Hard",
+    "setup_time": "~60 mins",
+    "setup_hours": 1.0,
+    "approval_wait": "Allowlist Instant / Ecosystem Marketplace Review",
+    "approval_days": 30,
+    "managed_auth_status": "Composio Managed OAuth2 Available (hubspot)",
+    "composio_decision": "Strongly prefer Composio Managed Auth for prototypes and allowlisted customer installs. Choose BYO only when building a commercial HubSpot Ecosystem Marketplace app and you have Super Admin access to complete the 7-tab wizard.",
+    "gotcha_2026": "Legacy HubSpot public apps were sunsetted on June 23, 2026. All new public integrations must use HubSpot's modern Developer Platform project/CLI flow and complete the Super Admin 7-tab Marketplace listing wizard for public listing.",
+    "agent_can_do": [
+      "Scaffold HubSpot Developer Platform hs-app.json config with https://backend.composio.dev/api/v1/auth-apps/add",
+      "Map CRM object actions to granular scopes (crm.objects.contacts.read/write, oauth)",
+      "Generate allowlist install URLs for private beta customers prior to Marketplace review"
+    ],
+    "human_must_do": [
+      "Log into HubSpot Developer Account with Super Admin privileges",
+      "Deploy modern Developer Platform public app (legacy UI public apps sunsetted June 23, 2026)",
+      "Complete the 7-tab Marketplace listing wizard (pricing, support, security, screenshots, demo)"
+    ],
+    "steps": [
+      "Evaluate Composio Managed hubspot auth before starting a BYO Developer Platform build.",
+      "If BYO is required: install HubSpot CLI and initialize a modern Developer Platform public app (not legacy public apps).",
+      "Configure redirectUrls to include https://backend.composio.dev/api/v1/auth-apps/add and minimal CRM scopes.",
+      "Use HubSpot app allowlist settings for immediate testing on test portals and early B2B customers.",
+      "Have a Super Admin complete the 7-tab HubSpot App Marketplace review wizard for public listing."
+    ],
+    "verified_facts": [
+      "HubSpot legacy public apps were sunsetted on June 23, 2026.",
+      "New public apps require HubSpot's modern Developer Platform and a Super Admin 7-tab wizard for Marketplace review.",
+      "Composio callback URI is https://backend.composio.dev/api/v1/auth-apps/add."
+    ],
+    "uncertainties": [
+      "[Needs Live Verification] Exact HubSpot Ecosystem Marketplace review SLA in weeks after June 2026 legacy sunset."
+    ],
+    "tested_live": false,
+    "sources": [
+      {
+        "title": "HubSpot Developers — Legacy Public Apps Sunset Overview",
+        "url": "https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview"
+      },
+      {
+        "title": "Composio Docs — Managed Auth Overview",
+        "url": "https://docs.composio.dev/toolkits/managed-auth"
+      }
+    ],
+    "templates": []
+  },
+  {
+    "id": "google-gmail",
+    "name": "Google / Gmail",
+    "category": "Email & Workspace",
+    "difficulty": "Hard",
+    "setup_time": "~3 hours",
+    "setup_hours": 3.0,
+    "approval_wait": "4-6+ weeks + Annual CASA AL1/AL2 LOV Audit",
+    "approval_days": 45,
+    "managed_auth_status": "Composio Managed OAuth2 Available (gmail / google)",
+    "composio_decision": "Use Composio Managed Auth whenever possible—especially during development or if you want to avoid an immediate annual CASA Tier 2/AL2 security audit. Only build BYO Gmail OAuth if your company must own the Google Cloud consent screen brand and is budgeted for Trust & Safety review + annual CASA LOV certification.",
+    "gotcha_2026": "Gmail scopes (gmail.readonly, gmail.modify, gmail.send) are Google Restricted Scopes. Production B2B usage requires Google Trust & Safety OAuth verification (4-6+ weeks), an unedited 5-point YouTube demo video showing the client_id, and an annual CASA (AL1/AL2) OWASP ASVS assessment with a Letter of Validation (LOV).",
+    "agent_can_do": [
+      "Audit requested Gmail/Workspace scopes and strip unnecessary restricted scopes",
+      "Draft the Restricted Scope Justification narrative and 5-point YouTube demo video script",
+      "Configure Google Cloud OAuth authorized redirect URI https://backend.composio.dev/api/v1/auth-apps/add"
+    ],
+    "human_must_do": [
+      "Verify domain ownership in Google Search Console and configure Google Cloud OAuth Consent Screen",
+      "Record and upload the unlisted YouTube demo video showing OAuth consent screen URL + client_id",
+      "Contract with an authorized CASA lab (or complete CASA AL1/AL2 assessment) and upload annual Letter of Validation (LOV)"
+    ],
+    "steps": [
+      "Check Composio Managed gmail auth first; avoid BYO unless custom Google Cloud consent branding is mandatory.",
+      "For BYO: create a Google Cloud Project, enable the Gmail API, and configure OAuth Consent Screen (External).",
+      "Create OAuth 2.0 Web Client credentials with Authorized redirect URI set to https://backend.composio.dev/api/v1/auth-apps/add.",
+      "Add test users (up to 100 while in Testing mode) and verify Composio token exchange works.",
+      "Prepare Restricted Scope Justification + YouTube demo video, submit for Google Trust & Safety verification, and complete annual CASA AL1/AL2 LOV."
+    ],
+    "verified_facts": [
+      "Gmail API scopes such as gmail.readonly and gmail.modify are classified as Restricted Scopes by Google.",
+      "Restricted Scope verification requires Google Trust & Safety review plus annual CASA (AL1/AL2) OWASP ASVS Letter of Validation (LOV).",
+      "Composio BYO redirect URI is https://backend.composio.dev/api/v1/auth-apps/add."
+    ],
+    "uncertainties": [
+      "[Needs Live Verification] Third-party CASA AL2 lab pricing and exact turnaround time (typically 4-6+ weeks end-to-end)."
+    ],
+    "tested_live": false,
+    "sources": [
+      {
+        "title": "Google Identity — Restricted Scope Verification",
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+      },
+      {
+        "title": "Google Cloud Support — CASA Assessment Overview",
+        "url": "https://support.google.com/cloud/answer/13465431?hl=en"
+      },
+      {
+        "title": "Composio Docs — Managed Auth Overview",
+        "url": "https://docs.composio.dev/toolkits/managed-auth"
+      }
+    ],
+    "templates": [
+      {
+        "title": "Google Restricted Scope Justification & 5-Point YouTube Demo Script",
+        "format": "markdown",
+        "content": "### 1. Restricted Scope Justification (Paste into Google Cloud Verification Form)\n- **Requested Scopes:** `https://www.googleapis.com/auth/gmail.readonly`, `https://www.googleapis.com/auth/gmail.send`\n- **User-Facing Benefit:** Enables users to explicitly authorize an AI workflow assistant to summarize unread threads and draft/send replies on their behalf.\n- **Least-Privilege Guarantee:** Data is processed solely to fulfill user-initiated agent actions; Gmail data is never used to train generalized AI/ML models or sold to third parties (Google API Services User Data Policy Limited Use compliant).\n- **Redirect URI:** `https://backend.composio.dev/api/v1/auth-apps/add`\n\n### 2. 5-Point YouTube Demo Video Script (Unlisted, English, No Cuts)\n1. **App Homepage & Identity (0:00-0:20):** Show your live production homepage, privacy policy link, and click 'Connect Gmail'.\n2. **OAuth Consent Screen & Client ID (0:20-0:45):** Show the full browser address bar containing `client_id=<YOUR_CLIENT_ID>` and `redirect_uri=https://backend.composio.dev/api/v1/auth-apps/add`.\n3. **Scope Grant Screen (0:45-1:05):** Explicitly display each requested Gmail scope checkbox being approved by the test user.\n4. **End-to-End Feature Usage (1:05-1:45):** Return to your app and demonstrate each requested scope working live (e.g., reading a thread for `gmail.readonly`, sending a test message for `gmail.send`).\n5. **Disconnect / Revoke Flow (1:45-2:00):** Show how the user disconnects Gmail inside your app settings."
+      }
+    ]
+  }
+]

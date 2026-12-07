@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Composio OAuth Compass — OAuth Setup &amp; Approval Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen overflow-x-hidden antialiased">
+  <!-- Top Header & Navigation -->
+  <header class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center font-mono font-bold text-sm shrink-0 shadow-sm">
+              OC
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-base sm:text-lg font-semibold tracking-tight truncate">Composio OAuth Compass</h1>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-indigo-300 border border-slate-700">Dec 2026 Verified</span>
+              </div>
+              <p class="text-xs text-slate-400 truncate">Developer OAuth Setup Effort vs. Approval Wait Intelligence</p>
+            </div>
+          </div>
+          <span id="health-pill" class="inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>API Ready</span>
+          </span>
+        </div>
+
+        <!-- 3-Tab Navigation -->
+        <nav aria-label="Primary Tabs" class="flex items-center flex-wrap sm:flex-nowrap gap-1 bg-slate-900 p-1 rounded-lg border border-slate-800">
+          <button
+            type="button"
+            data-tab="library"
+            class="tab-btn px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-sm font-medium rounded-md transition whitespace-nowrap bg-indigo-600 text-white"
+          >
+            Library
+          </button>
+          <button
+            type="button"
+            data-tab="investigator"
+            class="tab-btn px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-sm font-medium rounded-md transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800"
+          >
+            Live Agent Investigator
+          </button>
+          <button
+            type="button"
+            data-tab="decisions"
+            class="tab-btn px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-sm font-medium rounded-md transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800"
+          >
+            Verification &amp; Decisions
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Global Error Banner (hidden by default) -->
+    <div id="global-banner" class="hidden mb-5 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800 flex items-center justify-between gap-3">
+      <span id="global-banner-text"></span>
+      <button type="button" id="dismiss-banner-btn" class="text-xs font-semibold underline shrink-0">Dismiss</button>
+    </div>
+
+    <!-- TAB 1: VERIFIED LIBRARY -->
+    <section id="tab-library" class="tab-panel space-y-6">
+      <!-- Top KPI Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Composio Catalog</p>
+          <p class="mt-1 text-2xl font-bold text-slate-900">687 <span class="text-sm font-normal text-slate-500">Toolkits</span></p>
+          <p class="mt-1 text-xs text-slate-600">100-app OAuth blueprint baseline</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs font-medium text-emerald-700 uppercase tracking-wider">Managed OAuth</p>
+          <p class="mt-1 text-2xl font-bold text-emerald-700">139 <span class="text-sm font-normal text-slate-500">Apps</span></p>
+          <p class="mt-1 text-xs text-slate-600">Zero registration for dev prototypes</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs font-medium text-amber-700 uppercase tracking-wider">Bring-Your-Own (BYO)</p>
+          <p class="mt-1 text-2xl font-bold text-amber-700">548 <span class="text-sm font-normal text-slate-500">Apps</span></p>
+          <p class="mt-1 text-xs text-slate-600">Requires developer portal OAuth setup</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs font-medium text-indigo-700 uppercase tracking-wider">Standard Callback URI</p>
+          <div class="mt-1.5 flex items-center gap-2">
+            <code class="text-[11px] bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200 truncate flex-1">https://backend.composio.dev/api/v1/auth-apps/add</code>
+            <button type="button" data-copy-uri="true" class="text-xs font-medium px-2.5 py-1 rounded bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 shrink-0">
+              Copy
+            </button>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">Used by all Composio BYO Auth Configs</p>
+        </div>
+      </div>
+
+      <!-- Chart.js Setup Effort vs Approval Wait Comparison -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-slate-900">Setup Effort (Hours) vs. Approval Wait (Days)</h2>
+            <p class="text-xs text-slate-500">Separating hands-on engineering setup from external provider review gates</p>
+          </div>
+          <span class="text-xs font-mono text-slate-500">6 Verified Baselines (Dec 2026)</span>
+        </div>
+        <div class="relative h-56 sm:h-64 w-full">
+          <canvas id="friction-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Search + Difficulty Filter Bar -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="relative flex-1">
+          <input
+            id="library-search"
+            type="search"
+            placeholder="Search verified providers (e.g., Slack, CASA, refresh tokens, sunset)..."
+            class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+          />
+        </div>
+        <div id="difficulty-filters" class="flex items-center gap-2 flex-wrap">
+          <button type="button" data-difficulty="All" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold border transition bg-slate-900 text-white border-slate-900">All (6)</button>
+          <button type="button" data-difficulty="Easy" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100">Easy</button>
+          <button type="button" data-difficulty="Medium" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100">Medium</button>
+          <button type="button" data-difficulty="Hard" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100">Hard</button>
+        </div>
+      </div>
+
+      <!-- Split Master-Detail View -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="guide-list" class="lg:col-span-4 space-y-3">
+          <div class="bg-white rounded-xl border border-slate-200 p-6 text-center text-sm text-slate-500">
+            Loading verified guides...
+          </div>
+        </div>
+        <div id="library-detail" class="lg:col-span-8">
+          <div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+            Select a provider from the list to inspect its setup effort, review gates, and Agent-vs-Human handoff.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIVE AGENT INVESTIGATOR -->
+    <section id="tab-investigator" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-semibold text-slate-900">Live Agent Investigator</h2>
+            <p class="mt-0.5 text-xs sm:text-sm text-slate-600">Submit any SaaS app name or official developer docs URL to check Composio Managed Auth, crawl docs, and synthesize a structured <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">OAuthGuide</code>.</p>
+          </div>
+          <span id="investigator-mode-badge" class="hidden text-xs font-mono px-2.5 py-1 rounded-full border"></span>
+        </div>
+
+        <form id="investigator-form" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+          <div class="md:col-span-6">
+            <label for="investigator-query" class="block text-xs font-semibold text-slate-700 mb-1">App Name or Developer Docs URL</label>
+            <input
+              id="investigator-query"
+              name="query"
+              type="text"
+              required
+              placeholder="e.g., Zendesk, Figma, or https://developer.zendesk.com/..."
+              class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            />
+          </div>
+          <div class="md:col-span-3">
+            <label for="investigator-use-case" class="block text-xs font-semibold text-slate-700 mb-1">Target Use Case</label>
+            <select
+              id="investigator-use-case"
+              name="use_case"
+              class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            >
+              <option value="b2b">B2B SaaS (Multi-tenant)</option>
+              <option value="internal">Internal Agent Tool</option>
+              <option value="triggers">Event Triggers / Webhooks</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <button
+              id="investigate-submit-btn"
+              type="submit"
+              class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed transition"
+            >
+              <svg id="investigate-spinner" class="hidden animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+              </svg>
+              <span id="investigate-btn-label">Investigate App</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Quick-Try Chips -->
+        <div class="flex items-center gap-2 flex-wrap pt-1">
+          <span class="text-xs font-medium text-slate-500">Quick try:</span>
+          <button type="button" data-quick-app="Figma" class="quick-chip text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition">Figma</button>
+          <button type="button" data-quick-app="Salesforce" class="quick-chip text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition">Salesforce</button>
+          <button type="button" data-quick-app="Jira" class="quick-chip text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition">Jira</button>
+          <button type="button" data-quick-app="Discord" class="quick-chip text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition">Discord</button>
+          <button type="button" data-quick-app="Zendesk" class="quick-chip text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition">Zendesk</button>
+        </div>
+      </div>
+
+      <!-- Friendly Investigator Error Banner -->
+      <div id="investigator-error" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"></div>
+
+      <!-- Live Terminal Trace Panel -->
+      <div id="investigator-trace-panel" class="rounded-xl border border-slate-800 bg-slate-950 text-slate-200 p-4 shadow-sm">
+        <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span class="ml-2 text-xs font-mono text-slate-400">agent_researcher.py · 4-stage pipeline trace</span>
+          </div>
+          <span id="trace-status" class="text-[11px] font-mono text-slate-400">Idle</span>
+        </div>
+        <div id="investigator-trace-lines" class="font-mono text-xs space-y-1.5 min-h-[56px] text-emerald-400">
+          <div class="text-slate-500">&gt; Submit an app name or docs URL above (or click a quick-try chip) to run the 4-stage pipeline.</div>
+        </div>
+      </div>
+
+      <!-- Rendered OAuthGuide Output -->
+      <div id="investigator-result"></div>
+    </section>
+
+    <!-- TAB 3: VERIFICATION & DECISIONS -->
+    <section id="tab-decisions" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-semibold text-slate-900">1. Setup Effort vs. Approval Wait Split</h3>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">A 25–40 minute developer console form can still block product launch for 2–10 weeks during marketplace or CASA security review. Separating <code class="text-xs bg-slate-100 px-1 rounded">setup_hours</code> from <code class="text-xs bg-slate-100 px-1 rounded">approval_days</code> lets teams plan sprint capacity and launch dates accurately.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-semibold text-slate-900">2. Composio Managed-First Triage</h3>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">Every guide queries <code class="text-xs bg-slate-100 px-1 rounded">composio_catalog.json</code> before recommending BYO registration. Teams use Composio's 139 managed OAuth apps for prototypes and internal agents, dropping to BYO only when B2B consent branding, custom rate limits, or missing triggers require it.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-semibold text-slate-900">3. Strict Agent vs. Human Boundaries</h3>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">AI agents automate scope mapping, YAML manifest generation, and callback URL configuration (<code class="text-xs bg-slate-100 px-1 rounded">https://backend.composio.dev/api/v1/auth-apps/add</code>), while humans retain 2FA logins, Super Admin roles, secret handling, and CASA lab audits.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-semibold text-slate-900">4. Evidence Honesty &amp; Pydantic Contract</h3>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">Both static guides and live LLM outputs enforce <code class="text-xs bg-slate-100 px-1 rounded">OAuthGuide</code>. Any unverified SLA or heuristic field is tagged <code class="text-xs bg-amber-100 text-amber-900 px-1 rounded">[Needs Live Verification]</code>, and <code class="text-xs bg-slate-100 px-1 rounded">tested_live</code> remains <code class="text-xs bg-slate-100 px-1 rounded">false</code> until real console registration is completed.</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-slate-200">
+          <h2 class="text-base font-semibold text-slate-900">6-Provider December 2026 Evidence Audit</h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-600">Verified breaking changes, token lifecycles, and review gates anchored to official December 2026 provider documentation.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4 font-semibold">Provider</th>
+                <th class="py-3 px-4 font-semibold">Setup vs. Wait</th>
+                <th class="py-3 px-4 font-semibold">Verified Dec 2026 Fact</th>
+                <th class="py-3 px-4 font-semibold">Blocker Artifact</th>
+                <th class="py-3 px-4 font-semibold">Source</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">GitHub</td>
+                <td class="py-3 px-4 font-mono text-xs">~10m / Instant</td>
+                <td class="py-3 px-4">Starting Jan 5, 2027, newly registered GitHub &amp; OAuth apps on GitHub.com only support expiring user access tokens.</td>
+                <td class="py-3 px-4 text-slate-500">None</td>
+                <td class="py-3 px-4"><a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">GitHub Docs &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">Linear</td>
+                <td class="py-3 px-4 font-mono text-xs">~15m / Instant</td>
+                <td class="py-3 px-4">Migrated to refresh tokens Apr 1, 2026; 24h auth-code tokens vs. 30-day <code class="font-mono text-xs">actor=app</code> tokens (no refresh).</td>
+                <td class="py-3 px-4 text-slate-500">None</td>
+                <td class="py-3 px-4"><a href="https://linear.app/developers/oauth-2-0-authentication" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">Linear Docs &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">Notion</td>
+                <td class="py-3 px-4 font-mono text-xs">~25m / Unlisted Instant or Sec Review</td>
+                <td class="py-3 px-4">Installation scope (Any workspace vs. selected) is immutable after creation; Marketplace requires security review.</td>
+                <td class="py-3 px-4 text-slate-500">None</td>
+                <td class="py-3 px-4"><a href="https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">Notion Docs &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">Slack</td>
+                <td class="py-3 px-4 font-mono text-xs">~40m / 10d prelim + 10w review</td>
+                <td class="py-3 px-4">Composio Standard managed app lacks 4 message triggers; Legacy has all triggers at lower rate limits.</td>
+                <td class="py-3 px-4 font-mono text-xs text-indigo-700">Manifest YAML</td>
+                <td class="py-3 px-4"><a href="https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">Slack Docs &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">HubSpot</td>
+                <td class="py-3 px-4 font-mono text-xs">~60m / Allowlist or Ecosystem Review</td>
+                <td class="py-3 px-4">Legacy public apps sunsetted June 23, 2026; requires modern Developer Platform + Super Admin 7-tab wizard.</td>
+                <td class="py-3 px-4 text-slate-500">None</td>
+                <td class="py-3 px-4"><a href="https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">HubSpot Docs &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">Google / Gmail</td>
+                <td class="py-3 px-4 font-mono text-xs">~3h / 4-6+ wks + Annual CASA</td>
+                <td class="py-3 px-4">Restricted scopes require Trust &amp; Safety verification, 5-point YouTube demo video, and annual CASA AL1/AL2 LOV audit.</td>
+                <td class="py-3 px-4 font-mono text-xs text-indigo-700">Scope Justification + Video Script</td>
+                <td class="py-3 px-4"><a href="https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">Google Docs &nearr;</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

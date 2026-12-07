@@ -1,0 +1,109 @@
+{
+  "source": "fallback",
+  "summary": {
+    "total_toolkits": 12,
+    "managed_oauth_count": 11,
+    "byo_oauth_count": 1,
+    "reference_totals": {
+      "total": 687,
+      "managed": 139,
+      "byo": 548
+    }
+  },
+  "toolkits": {
+    "github": {
+      "slug": "github",
+      "name": "GitHub",
+      "managed_oauth": true,
+      "schemes": [
+        "OAUTH2"
+      ]
+    },
+    "linear": {
+      "slug": "linear",
+      "name": "Linear",
+      "managed_oauth": true,
+      "schemes": [
+        "OAUTH2"
+      ]
+    },
+    "notion": {
+      "slug": "notion",
+      "name": "Notion",
+      "managed_oauth": true,
+      "schemes": [
+        "OAUTH2"
+      ]
+    },
+    "slack": {
+      "slug": "slack",
+      "name": "Slack",
+      "managed_oauth": true,
+      "schemes": [
+        "OAUTH2"
+      ]
+    },
+    "hubspot": {
+      "slug": "hubspot",
+      "name": "HubSpot",
+      "managed_oauth": true,
+      "schemes": [
+        "OAUTH2"
+      ]
+    },
+    "google": {
+      "slug": "google",
+      "name": "Google",
+      "managed_oauth": true,
+      "schemes": [
+        "OAUTH2"
+      ]
+    },
+    "gmail": {
+      "slug": "gmail",
+      "name": "Gmail",
+      "managed_oauth": true,
+      "schemes": [
+        "OAUTH2"
+      ]
+    },
+    "figma": {
+      "slug": "figma",
+      "name": "Figma",
+      "managed_oauth": true,
+      "schemes": [
+        "OAUTH2"
+      ]
+    },
+    "salesforce": {
+      "slug": "salesforce",
+      "name": "Salesforce",
+      "managed_oauth": true,
+      "schemes": [
+        "OAUTH2"
+      ]
+    },
+    "jira": {
+      "slug": "jira",
+      "name": "Jira",
+      "managed_oauth": true,
+      "schemes": [
+        "OAUTH2"
+      ]
+    },
+    "discord": {
+      "slug": "discord",
+      "name": "Discord",
+      "managed_oauth": false,
+      "schemes": []
+    },
+    "airtable": {
+      "slug": "airtable",
+      "name": "Airtable",
+      "managed_oauth": true,
+      "schemes": [
+        "OAUTH2"
+      ]
+    }
+  }
+}
