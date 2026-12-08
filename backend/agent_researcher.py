@@ -236,6 +236,8 @@ def _extract_json_block(text: str) -> Dict[str, Any]:
 
 
 async def _call_gemini(prompt: str) -> Optional[Dict[str, Any]]:
+    import asyncio
+
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         return None
@@ -246,14 +248,21 @@ async def _call_gemini(prompt: str) -> Optional[Dict[str, Any]]:
         "generationConfig": {
             "temperature": 0.1,
             "responseMimeType": "application/json",
+            "thinkingConfig": {"thinkingBudget": 0},
         },
     }
     async with httpx.AsyncClient(timeout=HTTP_TIMEOUT_SECONDS) as client:
-        resp = await client.post(url, params={"key": api_key}, json=payload)
-        resp.raise_for_status()
-        body = resp.json()
-    text = body["candidates"][0]["content"]["parts"][0]["text"]
-    return _extract_json_block(text)
+        for attempt in range(2):
+            resp = await client.post(url, params={"key": api_key}, json=payload)
+            if resp.status_code in (429, 503) and attempt == 0:
+                await asyncio.sleep(1.0)
+                continue
+            resp.raise_for_status()
+            body = resp.json()
+            parts = body["candidates"][0]["content"]["parts"]
+            text = "".join(part.get("text", "") for part in parts if not part.get("thought"))
+            return _extract_json_block(text)
+    return None
 
 
 async def _call_openai(prompt: str) -> Optional[Dict[str, Any]]:
