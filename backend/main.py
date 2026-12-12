@@ -4,8 +4,13 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query
@@ -18,7 +23,6 @@ from backend.schemas import InvestigateRequest, OAuthGuide
 
 load_dotenv()
 
-BASE_DIR = Path(__file__).resolve().parent.parent
 VERIFIED_GUIDES_PATH = BASE_DIR / "backend" / "data" / "verified_guides.json"
 CATALOG_PATH = BASE_DIR / "backend" / "data" / "composio_catalog.json"
 FRONTEND_DIR = BASE_DIR / "frontend"
