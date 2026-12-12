@@ -113,5 +113,5 @@ async def post_investigate(payload: InvestigateRequest) -> Dict[str, Any]:
     return await investigate_app(payload.query, payload.use_case)
 
 
-if FRONTEND_DIR.exists():
+if FRONTEND_DIR.exists() and not os.environ.get("VERCEL"):
     app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
