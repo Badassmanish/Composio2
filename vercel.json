@@ -20,6 +20,10 @@
       "dest": "/frontend/app.js"
     },
     {
+      "src": "/evidence.js",
+      "dest": "/frontend/evidence.js"
+    },
+    {
       "src": "/(.*)",
       "dest": "/frontend/index.html"
     }
