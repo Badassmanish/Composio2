@@ -186,6 +186,17 @@ def resolve(raw: str, fetcher: Optional[Fetcher] = None) -> Tuple[AppIdentity, L
                 )
         if page is not None and page.prose_chars > 200:
             candidates.append((rank, domain, page, attempt))
+        elif page is None and attempt.status_code == 200:
+            # The homepage is a JS shell, but the company answered. Keep it as a
+            # candidate so a live docs host on that domain can still win.
+            candidates.append(
+                (
+                    rank,
+                    domain,
+                    FetchedPage(url=f"https://{domain}", title=domain, prose_chars=300),
+                    attempt,
+                )
+            )
         # A host that answers but renders client-side still proves the app exists.
         # Treating that as "no such app" would be a false S6; it is an unreadable
         # docs surface, which is what S4 is for.
@@ -207,7 +218,13 @@ def resolve(raw: str, fetcher: Optional[Fetcher] = None) -> Tuple[AppIdentity, L
         for rank, domain, page, attempt in candidates:
             docs_live = _docs_host_live(domain, fetcher)
             scored.append((rank, domain, page, attempt, docs_live))
-        scored.sort(key=lambda item: (not item[4], -_developer_signal(item[2]), item[0]))
+        def _stays_on_domain(item) -> bool:
+            # A candidate that redirects to another host is that host's page: the
+            # domain that keeps its own homepage is the one that owns the name.
+            host = (urlparse(item[2].url).hostname or "").lower()
+            return host == item[1] or host == "www." + item[1]
+
+        scored.sort(key=lambda item: (not item[4], not _stays_on_domain(item), -_developer_signal(item[2]), item[0]))
         _rank, domain, page, _attempt, _docs_live = scored[0]
         return (
             AppIdentity(

@@ -386,3 +386,27 @@ def test_cloudflare_resolves_to_the_domain_with_docs_not_cloudflare_ai():
 def test_a_name_only_a_marketing_site_owns_still_resolves():
     fetcher = _DomainFetcher(pages={"https://acme.com": 900}, docs_hosts=set())
     assert _resolve_with(fetcher, "Acme").canonical_domain == "acme.com"
+
+
+def test_a_candidate_that_redirects_to_another_host_does_not_win():
+    """cloudflare.ai redirects to cloudflare.com/solutions/ai: same company, wrong label."""
+    from oauth_investigator.contracts import AttemptedURL, FetchedPage
+
+    class Redirecting(_DomainFetcher):
+        def fetch(self, url, **kwargs):
+            if url == "https://cloudflare.ai":
+                return (
+                    AttemptedURL(url=url, status_code=200, outcome="ok", tier="http"),
+                    FetchedPage(url="https://www.cloudflare.com/solutions/ai/", title="Cloudflare AI", prose_chars=900, text="OAuth API developer docs " * 20),
+                )
+            return super().fetch(url, **kwargs)
+
+    fetcher = Redirecting(
+        pages={
+            "https://cloudflare.com": 900,
+            "https://developers.cloudflare.com": 800,
+            "https://developers.cloudflare.ai": 800,
+        },
+        docs_hosts={"developers.cloudflare.com", "developers.cloudflare.ai"},
+    )
+    assert _resolve_with(fetcher, "Cloudflare").canonical_domain == "cloudflare.com"
