@@ -17,7 +17,7 @@ This tool answers those four questions per app, and shows its evidence.
 
 ### 1. Library
 
-The list on the left is 28 apps, each with a difficulty label, an estimated hands-on setup time, and the longest approval wait found in that provider's own documentation.
+The list on the left is 29 apps, each with a difficulty label, an estimated hands-on setup time, and the longest approval wait found in that provider's own documentation.
 
 Tap any app to open its guide on the right. You get:
 
@@ -68,7 +68,7 @@ A guide that names a review gate can never be Easy: those two statements would c
 - **Setup time is an estimate**, from the number of requirements found. It is labelled as an estimate everywhere it appears.
 - **Approval waits are quoted, not experienced.** Where the provider states no number, the guide says "wait not stated in docs" instead of borrowing one.
 - **Requirements are provider-specific only.** Registering a redirect URI and handling refresh tokens are true of every OAuth provider, so they are treated as standard steps, not as evidence about this one.
-- **Some providers cannot be read.** If their docs are rendered client-side or sit behind a login, the guide says so. Two providers were dropped from the library for exactly that reason rather than written from memory.
+- **Some providers cannot be read.** If their docs are rendered client-side, sit behind a login, or never state a requirement, the guide says so. Seven providers were dropped from the library rather than written from memory: QuickBooks and Xero because their documentation is client-side only, and Calendly, Datadog, Freshdesk, Servicenow and X because the stricter evidence rules left them with nothing to stand on.
 
 ## If something looks wrong
 

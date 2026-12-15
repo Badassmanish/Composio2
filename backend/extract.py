@@ -52,8 +52,26 @@ REVIEW_WORDS = re.compile(
 
 
 def split_sentences(text: str) -> List[str]:
+    """Split into sentences, joining fragments that a tag or line break cut in half.
+
+    Documentation HTML splits sentences constantly, so a naive split produced quotes
+    that stopped mid-thought ("The privacy policy must disclose the manner in which
+    your application"). A fragment is joined to its neighbour until it ends properly.
+    """
     parts = re.split(r"(?<=[.!?])\s+|\n+", text)
-    return [re.sub(r"\s+", " ", part).strip() for part in parts if part and len(part.strip()) > 30]
+    joined: List[str] = []
+    buffer = ""
+    for part in parts:
+        cleaned = re.sub(r"\s+", " ", part).strip()
+        if not cleaned:
+            continue
+        buffer = f"{buffer} {cleaned}".strip() if buffer else cleaned
+        if re.search(r"[.!?:]$", buffer) or len(buffer) > 320:
+            joined.append(buffer)
+            buffer = ""
+    if buffer:
+        joined.append(buffer)
+    return [item for item in joined if len(item) > 30]
 
 
 def find_quotes(
@@ -139,7 +157,8 @@ def find_wait(text: str) -> Tuple[Optional[int], Optional[str], Optional[str]]:
 
 NAV_NOISE = re.compile(
     r"(skip to (main )?content|sign in|get support|news and updates|on this page|copy page|"
-    r"previous page|next page|did this page help|developer documentation resources|search or ask)",
+    r"previous page|next page|did this page help|developer documentation resources|search or ask|"
+    r"outlined_flag|page summary)",
     re.IGNORECASE,
 )
 NEGATION = re.compile(r"(not required|no longer required|isn'?t required|does not require|don'?t need)", re.IGNORECASE)
@@ -173,6 +192,10 @@ def quote_is_usable(quote: str, topic: str) -> bool:
     if NAV_NOISE.search(text) or NEGATION.search(text) or TIMESTAMP.search(text):
         return False
     if text[0].islower():
+        return False
+    if re.match(r"^(if|when|where|unless)\b", text, re.IGNORECASE) or "you may have reached" in text.lower():
+        return False
+    if "#" in text or "see also" in text.lower() or "best practice" in text.lower():
         return False
     low = text.lower()
     if not any(obj in low for obj in TOPIC_OBJECT.get(topic, ())):
