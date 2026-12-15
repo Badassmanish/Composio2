@@ -65,13 +65,13 @@ def main() -> int:
         "<span class='tag'>no borrowed wait times</span><span class='tag'>single-file mobile output</span></p>"
     )
 
-    parts.append("<div class='note'><b>Where it lives.</b> The repository is <span class='mono'>oauth-investigator</span>, "
-                 "a new git repository on branch <span class='mono'>main</span> (commit 741a044), built from scratch to the "
-                 "guide rather than extended from the earlier repo. The runnable artifact is "
-                 "<span class='mono'>artifacts/library.html</span>: one self-contained file with the library, the cold runs, "
-                 "the traces and the ledger, no external requests. Nothing is deployed yet: hosting needs your Vercel account, "
-                 "and the brief says not to deploy before the scenario tests pass. The staged API for a free Vercel function is "
-                 "in <span class='mono'>api/index.py</span> with <span class='mono'>vercel.json</span>, ready to deploy.</div>")
+    parts.append("<div class='note'><b>Where it lives.</b> Live: <span class='mono'>https://composio2.vercel.app</span> "
+                 "(type an app name and it investigates). The full library, cold runs, traces and ledger: "
+                 "<span class='mono'>https://composio2.vercel.app/artifacts/library.html</span>. Source: "
+                 "<span class='mono'>https://github.com/Badassmanish/Composio2</span>, branch <span class='mono'>main</span>. "
+                 "The repo was built from scratch to the guide rather than extended from the earlier one; the previous main is "
+                 "kept at branch <span class='mono'>pre-rebuild-main</span>. Everything is one engine: the page, the API and the "
+                 "batch library call the same pipeline, so nothing in the report is replayed.</div>")
 
     parts.append("<h2>What was built</h2>")
     parts.append(
