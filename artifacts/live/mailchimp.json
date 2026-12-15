@@ -1,0 +1,222 @@
+[
+  {
+    "app": {
+      "raw_input": "Mailchimp",
+      "input_kind": "name",
+      "name": "Mailchimp",
+      "slug": "mailchimp",
+      "canonical_domain": "mailchimp.com",
+      "docs_hosts": [
+        "mailchimp.com"
+      ],
+      "allowed_roots": [
+        "mailchimp.com"
+      ],
+      "normalized_from": null,
+      "resolved": true,
+      "note": "resolved by domain probe to mailchimp.com"
+    },
+    "outcome": "S1",
+    "base_state": "S1",
+    "probe": {
+      "app_slug": "mailchimp",
+      "slug_checked": "mailchimp",
+      "url": "https://docs.composio.dev/toolkits/mailchimp.md",
+      "http_status": 200,
+      "managed_oauth": true,
+      "auth_schemes": [
+        "OAUTH2"
+      ],
+      "checked_at": "2026-12-15T13:48:13.322592Z",
+      "cache_hit": false,
+      "note": "read from the public toolkit page (markdown variant)"
+    },
+    "docs": {
+      "pages": [
+        {
+          "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+          "title": "Set up an OAuth app | Mailchimp | Developer",
+          "text": "> This page is for Mailchimp Marketing API.\n\n> For clean Markdown of any page, append .md to the page URL.\n> For a complete documentation index, see https://mailchimp.com/developer/llms.txt.\n\n# Set up an OAuth app\n\n> Register an application, implement the OAuth 2 flow on your server, and rotate a client secret.\n\nThis page walks through implementing OAuth 2 so your application can access the\nMarketing API on behalf of other Mailchimp users. For how the flow works and why\nit has the steps it does, see\n[OAuth 2](/developer/marketing/api-concepts/authentication/oauth-2).\n\n## What you'll need\n\n* A Mailchimp account\n* [An API key](/developer/marketing/build/get-started/generate-your-api-key),\n  if you want to test against your own account first\n* A **redirect URI** for your application, the URL Mailchimp sends users back\n  to after they authorize your application. It must be reachable by the user's\n  browser, but for local development `http://127.0.0.1:3000/...` is fine.\n\n## Register your application\n\nRegistering gives you the `client_id` and `client_secret` your server needs.\n\n1. Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. Click **Register An App**\n3. Fill out the **Register An App** form\n4. Click **Create**\n\nYou'll see the `client_id` and `client_secret` at the bottom of the page.\n\n> **Note**\n>\n> This is the only time you'll be able to see `client_secret`, so you'll need to\n> copy it and store it securely.\n\n## Implement the flow on your server\n\nThe sample below handles the whole flow: authenticating the user, exchanging the\ncode for an access token, then making a first authenticated request on their\nbehalf. Pick your language.\n\n**`TypeScript`**\n\n```typescript title=\"TypeScript\"\nconst express = require(\"express\");\nconst querystring = require(\"querystring\");\nconst bodyParser = require(\"body-parser\");\nconst fetch = require(\"node-fetch\");\nconst { URLSearchParams } = require(\"url\");\nconst { MailchimpClient } = require(\"@mailchimp/mailchimp-marketing\");\n\n// Basic express app setup\nconst app = express();\napp.use(bodyParser.json());\napp.use(\n  bodyParser.urlencoded({\n    extended: true\n  })\n);\n\n// You should always store your client id and secret in environment variables for security \u2014 the exception: sample code.\nconst MAILCHIMP_CLIENT_ID = \"YOUR_CLIENT_ID\";\nconst MAILCHIMP_CLIENT_SECRET =\n  \"YOUR_CLIENT_SECRET\";\nconst BASE_URL = \"http://127.0.0.1:3000\";\nconst OAUTH_CALLBACK = `${BASE_URL}/oauth/mailchimp/callback`;\n\n// 1. Navigate to http://127.0.0.1:3000 and click Login\napp.get(\"/\", function(req, res) {\n  res.send(\n    '<p>Welcome to the sample Mailchimp OAuth app! Click <a href=\"/auth/mailchimp\">here</a> to log in</p>'\n  );\n});\n\n// 2. The login link above will direct the user here, which will redirect\n// to Mailchimp's OAuth login page.\napp.get(\"/auth/mailchimp\", (req, res) => {\n  res.redirect(\n    `https://login.mailchimp.com/oauth2/authorize?${querystring.stringify({\n      response_type: \"code\",\n      client_id: MAILCHIMP_CLIENT_ID,\n      redirect_uri: OAUTH_CALLBACK\n    })}`\n  );\n});\n\n// 3. Once // 3. Once the user authorizes your app, Mailchimp will redirect the user to\n// this endpoint, along with a code you can use to exchange for the user's\n// access token.\napp.get(\"/oauth/mailchimp/callback\", async (req, res) => {\n  const {\n    query: { code }\n  } = req;\n\n  // Here we're exchanging the temporary code for the user's access token.\n  const tokenResponse = await fetch(\n    \"https://login.mailchimp.com/oauth2/token\",\n    {\n      method: \"POST\",\n      body: new URLSearchParams({\n        grant_type: \"authorization_code\",\n        client_id: MAILCHIMP_CLIENT_ID,\n        client_secret: MAILCHIMP_CLIENT_SECRET,\n        redirect_uri: OAUTH_CALLBACK,\n        code\n      })\n    }\n  );\n\n  const { access_token } = await tokenResponse.json();\n  console.log(access_token);\n\n  // Below, we're using the access token to make an authenticated request on\n  // behalf of the user who just granted OAuth access. You wouldn't keep this\n  // in your production code, but it's here to demonstrate how the call is\n  // made.\n\n  const mailchimp = new MailchimpClient({\n    token: access_token\n  });\n\n  const response = await mailchimp.ping.list();\n  console.log(response);\n\n  res.send(`\n    <p>This user's access token is ${access_token}.</p>\n\n    <p>When pinging the Mailchimp Marketing API's ping endpoint, the server responded:<p>\n\n    <code>${response}</code>\n  `);\n\n  // In reality, you'd want to store the access token somewhere in your\n  // application.\n  // fakeDB.getCurrentUser();\n  // fakeDB.storeMailchimpCredsForUser(user, {\n  //   access_token\n  // });\n});\n\napp.listen(3000, \"127.0.0.1\", function() {\n  console.log(\n    \"Server running on port 3000; visit http://127.0.0.1:3000\"\n  );\n});\n```\n\n**`PHP`**\n\n```php title=\"PHP\"\n<?php\nrequire_once('/path/to/vendor/autoload.php');\n\nuse Mailchimp\\MailchimpClient;\n\n// You should always store your client id and secret in environment variables for security.\n$mailchimp_client_id = getenv('MAILCHIMP_CLIENT_ID');\n$mailchimp_client_secret = getenv('MAILCHIMP_CLIENT_SECRET');\n$base_url = getenv('BASE_URL');\n$oauth_callback = \"$base_url/oauth/mailchimp/callback\";\n// 1. Navigate to http://127.0.0.1:3000 and click Login\nif (empty($_GET)) {\n  echo '<p>Welcome to the sample Mailchimp OAuth app! Click <a href=\"?login\">here</a> to log in</p>';\n}\n// 2. The login link above will direct the user here, which will redirect\n// to Mailchimp's OAuth login page.\nif (isset($_GET['login'])) {\n  header('Location: https://login.mailchimp.com/oauth2/authorize?'.http_build_query([\n    'response_type' => 'code',\n    'client_id' => $mailchimp_client_id,\n    'redirect_uri' => $oauth_callback,\n  ]));\n  exit();\n}\n// 3. Once the user authorizes your app, Mailchimp will redirect the user to\n// this endpoint, along with a code you can use to exchange for the user's\n// access token.\nif (isset($_GET['code'])) {\n  $url = 'https://login.mailchimp.com/oauth2/token';\n  $context = stream_context_create([\n    'http' => [\n      'header' => \"Content-type: application/x-www-form-urlencoded\\r\\n\",\n      'method' => 'POST',\n      'content' => http_build_query([\n        'grant_type' => \"authorization_code\",\n        'client_id' => $mailchimp_client_id,\n        'client_secret' => $mailchimp_client_secret,\n        'redirect_uri' => $oauth_callback,\n        'code' => $_GET['code'],\n      ]),\n    ],\n  ]);\n  $result = file_get_contents($url, false, $context);\n  $decoded = json_decode($result);\n  $access_token = $decoded->access_token;\n  // Below, we're using the access token to make an authenticated request on\n  // behalf of the user who just granted OAuth access. You wouldn't keep this\n  // in your production code, but it's here to demonstrate how the call is\n  // made.\n  $mailchimp = new MailchimpClient($access_token);\n  try {\n    $response = $mailchimp->ping->list();\n    echo \"<p>This user\\'s access token is $access_token.</p>\";\n    echo \"<p>When pinging the Mailchimp Marketing API\\'s ping endpoint, the server responded:<p>\";\n    echo \"<code>\" . json_encode($response) . \"</code>\";\n  } catch (exception $e) {\n    var_dump($e);\n  }\n  // In reality, you'd want to store the access token somewhere in your\n  // application.\n  // fakeDB.getCurrentUser();\n  // fakeDB.storeMailchimpCredsForUser(user, {\n  //   access_token\n  // });\n}\n```\n\n**`Ruby`**\n\n```ruby title=\"Ruby\"\nrequire 'mailchimp'\nrequire 'sinatra'\nrequire 'net/http'\n\nMAILCHIMP_CLIENT_ID = ENV['MAILCHIMP_CLIENT_ID']\nMAILCHIMP_CLIENT_SECRET = ENV['MAILCHIMP_CLIENT_SECRET']\nBASE_URL = \"http://127.0.0.1:3000\"\nOAUTH_CALLBACK = \"#{BASE_URL}/oauth/mailchimp/callback\"\n\n# Basic Sinatra setup\nconfigure do\n  set :port, 3000\nend\n\n# 1. Navigate to http://127.0.0.1:3000 and click Login\nget '/' do\n  \"<p>Welcome to the sample Mailchimp OAuth app! Click <a href='/auth/mailchimp'>here</a> to log in</p>\"\nend\n\n# 2. The login link above will direct the user here, which will redirect\n#    to Mailchimp's OAuth login page\nget '/auth/mailchimp' do\n  query_params = \"response_type=code&client_id=#{MAILCHIMP_CLIENT_ID}&redirect_uri=#{OAUTH_CALLBACK}\"\n  redirect to(\"https://login.mailchimp.com/oauth2/authorize?#{query_params}\")\nend\n\n# 3. Once the user authorizes your app, Mailchimp will redirect the user to\n#    this endpoint, along with a code you can use to exchange for the user's\n#    access token.\nget '/oauth/mailchimp/callback' do\n  code = params['code']\n  body = \"grant_type=authorization_code&client_id=#{MAILCHIMP_CLIENT_ID}&client_secret=#{MAILCHIMP_CLIENT_SECRET}&redirect_uri=#{OAUTH_CALLBACK}&code=#{code}\"\n  uri = URI(\"https://login.mailchimp.com/oauth2/token\")\n  response = JSON.parse(Net::HTTP.post(uri, body).body)\n  access_token = response['access_token']\n\n  mailchimp = Mailchimp::Client.new(token: access_token)\n\n  mailchimp_res = mailchimp.ping.list\n\n  \"\"\"\n    <p>This user's access token is #{access_token}.</p>\n\n    <p>When pinging the Mailchimp Marketing API's ping endpoint, the server responded:<p>\n\n    <code>#{mailchimp_res}</code>\n  \"\"\"\n\n  # In reality, you'd want to store the access token somewhere in your\n  # application.\n  # user = fake_db.get_current_user\n  # fake_db.store_mailchimp_creds_for_user(user, { access_token: access_token });\nend\n```\n\n**`Python`**\n\n```python title=\"Python\"\n#!/usr/bin/env python\n\nfrom urllib.parse import urlencode\nfrom operator import itemgetter\n\nimport json\nimport requests\nfrom flask import Flask, redirect, request\nfrom mailchimp_marketing import MailchimpClient\n\nBASE_URL = \"http://127.0.0.1:5000\"\nOAUTH_CALLBACK = \"{}/oauth/mailchimp/callback\".format(BASE_URL)\n\napp = Flask(__name__)\n\n@app.route('/')\ndef index():\n    return \"<p>Welcome to the sample Mailchimp OAuth app! Click <a href='/auth/mailchimp'>here</a> to log in</p>\"\n\n# 2. The login link above will direct the user here, which will redirect\n# to Mailchimp's OAuth login page.\n@app.route('/auth/mailchimp', methods=['GET'])\ndef auth():\n    # You should always store your client id and secret in environment variables for security \u2014 the exception: sample code.\n    MAILCHIMP_CLIENT_ID = \"YOUR_CLIENT_ID\"\n    oauth_base = \"https://login.mailchimp.com/oauth2/authorize?\"\n    return redirect(\"{}{}\".format(oauth_base,\n        urlencode({\n            \"response_type\": \"code\",\n            \"client_id\": MAILCHIMP_CLIENT_ID,\n            \"redirect_uri\": OAUTH_CALLBACK\n        })))\n\n# 3. Once the user authorizes your app, Mailchimp will redirect the user to\n# this endpoint, along with a code you can use to exchange for the user's\n# access token.\n@app.route('/oauth/mailchimp/callback', methods=['GET'])\ndef authCallback():\n    # You should always store your client id and secret in environment variables for security \u2014 the exception: sample code.\n    MAILCHIMP_CLIENT_ID = \"YOUR_CLIENT_ID\"\n    MAILCHIMP_CLIENT_SECRET = \"YOUR_CLIENT_SECRET\"\n\n    code = request.args['code']\n    app.logger.info('requesting token using %s code' % code)\n    # Here we're exchanging the temporary code for the user's access token.\n    tokenResponse = requests.post(\"https://login.mailchimp.com/oauth2/token\",\n              data={\n                  'grant_type': 'authorization_code',\n                  'client_id': MAILCHIMP_CLIENT_ID,\n                  'client_secret': MAILCHIMP_CLIENT_SECRET,\n                  'redirect_uri': OAUTH_CALLBACK,\n                  'code': code\n              })\n    app.logger.info('status_code: %s' % tokenResponse.status_code)\n    app.logger.info('response: %s' % tokenResponse.json())\n    access_token = itemgetter('access_token')(tokenResponse.json())\n\n    # Below, we're using the access token to make an authenticated request on\n    # behalf of the user who just granted OAuth access. You wouldn't keep this\n    # in your production code, but it's here to demonstrate how the call is\n    # made.\n\n    mailchimp = MailchimpClient(token=access_token)\n\n    response = mailchimp.ping.list()\n    app.logger.info('Ping response: %s' % json.dumps(response))\n\n    return \"\"\"<p>This user's access token is {}.</p>\n          <p>When pinging the Mailchimp Marketing API's ping endpoint, the server responded:<p>\n           <code>{}</code>\n          \"\"\".format(access_token, code)\n    # In reality, you'd want to store the access token somewhere in your\n    # application.\n    # fakeDB.getCurrentUser()\n    # fakeDB.storeMailchimpCredsForUser(user, {\n    #      access_token\n    # })\n\nif __name__ == '__main__':\n    app.run(debug=True, host='0.0.0.0')\n```\n\nThe code above completes the flow and produces an access token, then uses it to\ncall the [Ping endpoint](/developer/marketing/api/ping/list), a trivial request that confirms the\ntoken works. It doesn't persist anything; in a real application you'd store the\naccess token against your own user record.\n\nThe two URLs involved, if you're implementing this without the sample:\n\n* Redirect the user to `https://login.mailchimp.com/oauth2/authorize?response_type=code&client_id=YOUR_CLIENT_ID&redirect_uri=YOUR_REDIRECT_URI`\n* Exchange the returned `code` with a POST to `https://login.mailchimp.com/oauth2/token`\n\n## Rotate a client secret\n\nIf your `client_secret` is exposed, rotate it:\n\n1. Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account.\n2. Click **Edit** for the registered app you need to update.\n3. In the **Client secret** field, click **Rotate**.\n4. On the pop-up modal, type **ROTATE** and click **Rotate Client Secret**.\n\nYou'll see a modal with the `client_id` and the updated `client_secret`. Update\nyour application with the new secret; once rotation completes, requests signed\nwith the old one fail with a `401`.\n\n> **Note**\n>\n> This is the only time you'll be able to see the updated `client_secret`, so\n> you'll need to copy it and store it securely.\n\n## Next steps\n\n* [API structure](/developer/marketing/api-concepts/api-structure) \u2014 conventions you'll hit across the API\n* [Batch operations](/developer/marketing/api-concepts/batch-operations) \u2014 syncing contacts in bulk once you have a token\n* [Webhooks](/developer/marketing/api-concepts/webhooks) \u2014 keeping your platform in step with changes made in Mailchimp",
+          "prose_chars": 11734,
+          "text_url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app.md",
+          "tier": "markdown",
+          "content_hash": "b0ebe68e399c57ff",
+          "is_docs_host": true
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://mailchimp.com",
+          "tier": "http",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "",
+          "bytes_read": 416386,
+          "prose_chars": 10099,
+          "elapsed_ms": 126,
+          "final_url": "https://mailchimp.com"
+        },
+        {
+          "url": "https://mailchimp.com",
+          "tier": "http",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "",
+          "bytes_read": 416386,
+          "prose_chars": 10099,
+          "elapsed_ms": 126,
+          "final_url": "https://mailchimp.com"
+        },
+        {
+          "url": "https://www.mailchimp.com",
+          "tier": "http",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "final URL https://mailchimp.com/",
+          "bytes_read": 416387,
+          "prose_chars": 10100,
+          "elapsed_ms": 114,
+          "final_url": "https://mailchimp.com/"
+        },
+        {
+          "url": "https://mailchimp.com/llms.txt",
+          "tier": "discovery",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "",
+          "bytes_read": 433976,
+          "prose_chars": 375213,
+          "elapsed_ms": 36,
+          "final_url": "https://mailchimp.com/llms.txt"
+        },
+        {
+          "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app.md",
+          "tier": "markdown",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "markdown variant of https://mailchimp.com/developer/marketing/guides/access-user-data-oauth-2/",
+          "bytes_read": 14203,
+          "prose_chars": 11734,
+          "elapsed_ms": 745,
+          "final_url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app.md"
+        }
+      ],
+      "readable": true,
+      "block_reason": null,
+      "browser_tier_used": false,
+      "browser_tier_reason": "browser tier not available in this deployment: no Chromium binary and a per-request time limit below a page render. JS-only portals therefore degrade to S2/S4 with their attempted URLs listed."
+    },
+    "guide": {
+      "difficulty": {
+        "score": 1,
+        "label": "Easy",
+        "reasons": [
+          "No provider-specific review gate or extra requirement was found on the pages read."
+        ]
+      },
+      "requirements": [],
+      "gates": [],
+      "agent_can_do": [
+        "Read the provider's documentation and quote every obligation it states.",
+        "Draft the app description, scope justification and privacy-policy checklist.",
+        "Prepare the demo-video script and the reviewer-facing test instructions.",
+        "Poll the console for review status and diff the docs weekly for new gates."
+      ],
+      "human_must_do": [
+        "Create the OAuth app in the provider's console with your own account.",
+        "Accept the provider's developer agreement on behalf of the organisation.",
+        "Record the demo video and submit the app for review.",
+        "Answer reviewer questions and rotate the client secret yourself."
+      ],
+      "setup_estimate": "~15 mins"
+    },
+    "non_oauth_quote": null,
+    "facts": {
+      "numbers": [
+        "0",
+        "1"
+      ],
+      "entities": [
+        "Mailchimp",
+        "mailchimp.com"
+      ],
+      "requirement_count": 0,
+      "gate_count": 0,
+      "wait_display": "wait not stated in docs",
+      "managed_label": "Composio manages this app's OAuth credentials",
+      "app_name": "Mailchimp"
+    },
+    "summary": {
+      "text": "Mailchimp: Composio manages this app's OAuth credentials. No provider-specific requirement was found in mailchimp.com documentation. No review gate was found on the pages read; stated wait: wait not stated in docs. Difficulty Easy.",
+      "verified": true,
+      "reverted": false,
+      "rejected_tokens": []
+    },
+    "trace": [
+      {
+        "stage": "resolve",
+        "detail": "resolved by domain probe to mailchimp.com",
+        "elapsed_ms": 126,
+        "evidence": [
+          "mailchimp.com"
+        ]
+      },
+      {
+        "stage": "probe",
+        "detail": "Composio toolkit 'mailchimp' -> 200; managed OAuth: yes; auth schemes: OAUTH2",
+        "elapsed_ms": 368,
+        "evidence": [
+          "https://docs.composio.dev/toolkits/mailchimp.md"
+        ]
+      },
+      {
+        "stage": "docs",
+        "detail": "1 readable page(s) of 5 tried; block reason: none",
+        "elapsed_ms": 905,
+        "evidence": [
+          "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app"
+        ]
+      },
+      {
+        "stage": "extract",
+        "detail": "0 requirement(s), 0 gate(s), 0 candidate(s) rejected by the firewall, 19 generic-OAuth sentence(s) ignored",
+        "elapsed_ms": 11,
+        "evidence": []
+      },
+      {
+        "stage": "review_hop",
+        "detail": "no review or verification page linked from the pages read",
+        "elapsed_ms": 0,
+        "evidence": []
+      },
+      {
+        "stage": "decide",
+        "detail": "terminal state S1 (s1 managed readable)",
+        "elapsed_ms": 0,
+        "evidence": []
+      },
+      {
+        "stage": "verify",
+        "detail": "summary accepted: every number and entity is in the fact graph",
+        "elapsed_ms": 0,
+        "evidence": []
+      }
+    ],
+    "timing": {
+      "total_ms": 1413,
+      "stages": {
+        "resolve": 126,
+        "probe": 368,
+        "docs": 905,
+        "extract": 11,
+        "review_hop": 0
+      }
+    },
+    "uncertainties": [
+      "Nothing in the provider's own words described an extra requirement beyond standard OAuth; the guide says so rather than inventing one."
+    ],
+    "console_status": "console-test-pending",
+    "generated_at": "2026-12-15T13:48:14.609863Z",
+    "schema_version": "1.0"
+  }
+]

@@ -1,0 +1,328 @@
+[
+  {
+    "app": {
+      "raw_input": "Deel",
+      "input_kind": "name",
+      "name": "Deel",
+      "slug": "deel",
+      "canonical_domain": "deel.com",
+      "docs_hosts": [
+        "deel.com"
+      ],
+      "allowed_roots": [
+        "deel.com"
+      ],
+      "normalized_from": null,
+      "resolved": true,
+      "note": "the app's domain answered at deel.com (js_shell) but no readable docs were served"
+    },
+    "outcome": "S3",
+    "base_state": "S3",
+    "probe": {
+      "app_slug": "deel",
+      "slug_checked": "deel",
+      "url": "https://docs.composio.dev/toolkits/deel.md",
+      "http_status": 200,
+      "managed_oauth": false,
+      "auth_schemes": [
+        "OAUTH2"
+      ],
+      "checked_at": "2026-12-15T13:48:10.161565Z",
+      "cache_hit": false,
+      "note": "read from the public toolkit page (markdown variant)"
+    },
+    "docs": {
+      "pages": [
+        {
+          "url": "https://developer.deel.com/home",
+          "title": "Welcome | Deel | Documentation",
+          "text": "> For clean Markdown of any page, append .md to the page URL.\n> For a complete documentation index, see https://developer.deel.com/llms.txt.\n> For AI client integration (Claude Code, Cursor, etc.), connect to the MCP server at https://developer.deel.com/_mcp/server.\n\n# Welcome\n\n> Build powerful integrations with Deel's global workforce platform APIs\n\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,400,0,0\" />\n\nWelcome to\n\n# Deel Developer Documentation\n\nREST, webhooks, MCP, and a CLI for hiring, payroll, HR, and compliance.\nShip apps, automations, and embedded experiences on the workforce platform\n40,000+ companies run their global teams on.\n\n[bolt Quickstart](/api/quickstart)\n\n[menu_book API reference](/api/reference)\n\n**REST \u00b7 OpenAPI 3.0.1** **MCP \u00b7 Webhooks \u00b7 CLI**\n\n<input type=\"radio\" name=\"codetab\" id=\"code-ts\" />\n\n<input type=\"radio\" name=\"codetab\" id=\"code-py\" />\n\n<input type=\"radio\" name=\"codetab\" id=\"code-go\" />\n\n<input type=\"radio\" name=\"codetab\" id=\"code-java\" />\n\n<input type=\"radio\" name=\"codetab\" id=\"code-mcp\" />\n\n<input type=\"radio\" name=\"codetab\" id=\"code-cli\" />\n\ncurl\n\nTypeScript\n\nPython\n\nGo\n\nJava\n\nMCP\n\nCLI\n\n\\# Create a contractor contractPOST [https://api.letsdeel.com/rest/contracts](https://api.letsdeel.com/rest/contracts)Authorization: Bearer \\$DEEL_API_KEYContent-Type: application/json  \"data\":     \"title\": \"Senior Backend Engineer\",    \"type\": \"ongoing_time_based\",    \"country_code\": \"GB\",    \"start_date\": \"2026-02-01\",    \"worker\":       \"first_name\": \"Alex\",      \"last_name\": \"Rivera\",      \"expected_email\": \"[alex.r@acme.dev](mailto:alex.r@acme.dev)\"    ,    \"compensation_details\":       \"amount\": 8000,      \"currency_code\": \"GBP\",      \"frequency\": \"monthly\"\n\n---\n\n201 Created \u00b7 138ms  \"data\":     \"id\": \"ctr_7HqK2mJ...\",    \"status\": \"draft\",    \"type\": \"ongoing_time_based\",    \"country_code\": \"GB\"\n\n// Create a contractor contractconst response = await fetch(\"[https://api.letsdeel.com/rest/contracts](https://api.letsdeel.com/rest/contracts)\",   method: \"POST\",  headers:     \"Authorization\": \"Bearer \" + process.env.DEEL_API_KEY,    \"Content-Type\": \"application/json\",  ,    body: JSON.stringify(    data:       title: \"Senior Backend Engineer\",      type: \"ongoing_time_based\",      country_code: \"GB\",      start_date: \"2026-02-01\",      worker:         first_name: \"Alex\",        last_name: \"Rivera\",        expected_email: \"[alex.r@acme.dev](mailto:alex.r@acme.dev)\",      ,        compensation_details:         amount: 8000,        currency_code: \"GBP\",        frequency: \"monthly\",      ,    ,  ),);const contract = await response.json();console.log(contract.data.id);\u2192 ctr_7HqK2mJ...\n\n\\# Create a contractor contractimport osimport requestsresponse = requests.post(    \"[https://api.letsdeel.com/rest/contracts](https://api.letsdeel.com/rest/contracts)\",    headers=        \"Authorization\": \"Bearer \" + os.environ\\[\"DEEL_API_KEY\"],        \"Content-Type\": \"application/json\",    ,      json=        \"data\":             \"title\": \"Senior Backend Engineer\",            \"type\": \"ongoing_time_based\",            \"country_code\": \"GB\",            \"start_date\": \"2026-02-01\",            \"worker\":                 \"first_name\": \"Alex\",                \"last_name\": \"Rivera\",                \"expected_email\": \"[alex.r@acme.dev](mailto:alex.r@acme.dev)\",            ,              \"compensation_details\":                 \"amount\": 8000,                \"currency_code\": \"GBP\",                \"frequency\": \"monthly\",            ,        ,    ,  )contract = response.json()print(contract\\[\"data\"]\\[\"id\"])# \u2192 ctr_7HqK2mJ...\n\n// Create a contractor contractpayload, \\_ := json.Marshal(map\\[string]any    \"data\": map\\[string]any        \"title\":        \"Senior Backend Engineer\",        \"type\":         \"ongoing_time_based\",        \"country_code\": \"GB\",        \"start_date\":   \"2026-02-01\",        \"worker\": map\\[string]any            \"first_name\":     \"Alex\",            \"last_name\":      \"Rivera\",            \"expected_email\": \"[alex.r@acme.dev](mailto:alex.r@acme.dev)\",        ,          \"compensation_details\": map\\[string]any            \"amount\":        8000,            \"currency_code\": \"GBP\",            \"frequency\":     \"monthly\",        ,    ,);req, \\_ := http.NewRequest(\"POST\",    \"[https://api.letsdeel.com/rest/contracts](https://api.letsdeel.com/rest/contracts)\",    bytes.NewReader(payload))req.Header.Set(\"Authorization\", \"Bearer \"+os.Getenv(\"DEEL_API_KEY\"))req.Header.Set(\"Content-Type\", \"application/json\")resp, \\_ := http.DefaultClient.Do(req)// \u2192 201 Created\n\n// Create a contractor contractvar json = \"\"\"          \"data\":         \"title\":        \"Senior Backend Engineer\",        \"type\":         \"ongoing_time_based\",        \"country_code\": \"GB\",        \"start_date\":   \"2026-02-01\",        \"worker\":           \"first_name\":     \"Alex\",          \"last_name\":      \"Rivera\",          \"expected_email\": \"[alex.r@acme.dev](mailto:alex.r@acme.dev)\"        ,          \"compensation_details\":           \"amount\":        8000,          \"currency_code\": \"GBP\",          \"frequency\":     \"monthly\"                  \"\"\";var request = HttpRequest.newBuilder()    .uri(URI.create(\"[https://api.letsdeel.com/rest/contracts](https://api.letsdeel.com/rest/contracts)\"))    .header(\"Authorization\", \"Bearer \" + System.getenv(\"DEEL_API_KEY\"))    .header(\"Content-Type\", \"application/json\")    .POST(HttpRequest.BodyPublishers.ofString(json))    .build();HttpClient.newHttpClient()    .send(request, HttpResponse.BodyHandlers.ofString());// \u2192 201 Created\n\n\\# Connect Claude Desktop to Deel's MCP server# \\~/Library/Application Support/Claude/claude_desktop_config.json  \"mcpServers\":     \"deel\":       \"url\": \"[https://api.letsdeel.com/mcp](https://api.letsdeel.com/mcp)\"\n\n---\n\nClaude now has access to tools like:\u2022 org_person_list\u2022 contract_list\u2022 timeoff_request_create\u2022 eor_employment_cost_calculate\n\n\\# Create an invoice adjustment from the terminal deel adjustments create --invoice --env demo     --input type=BONUS,amount=500,contract_id=C123,description=\"Q3 bonus\",date_submitted=2026-09-01\n\n---\n\n\"data\":     \"adjustment_id\": \"adj_4Kp9...\",    \"status\": \"pending\",    \"is_created\": true  ,  \"meta\":  \"request_id\": \"8b1c1a2e-...\" # Agents discover any command before calling it deel adjustments create --invoice --help --json\n\n\u25cf 201 Created\n138 ms\n\n## Launch and integrate apps\n\n[smart_toy MCP Server](/mcp)\n\n## Connect AI agents to workforce data\n\nExpose contracts, people, payroll, and time data to Claude, ChatGPT, or your own agent with Deel's MCP server. OAuth, scoped access, and tool discovery out of the box.\n\nConnect Deel to your AI agent north_east\n\n[extension App Store](/api/partners/introduction)\n\n## Build an integration for the Deel App Store\n\nGet your integration in front of 40,000+ Deel customers. OAuth install flow, managed listings and review, and the Partner API \u2014 everything you need to drive adoption from day one.\n\nBuild & publish your Deel app north_east\n\n[public Deel Embedded](/api/embedded/eor-overview)\n\n## Global employment infrastructure, via API\n\nBuild global employment natively into your product \u2014 your team owns the UX, Deel stays invisible. Built on owned infrastructure across 130+ entities in 150+ countries. 50M API calls per month at 99.95% reliability.\n\nBuild with Embedded north_east\n\n## One platform for every integration\n\n<input type=\"radio\" name=\"showcase\" id=\"sc-hire\" />\n\n<input type=\"radio\" name=\"showcase\" id=\"sc-mobility\" />\n\n<input type=\"radio\" name=\"showcase\" id=\"sc-it\" />\n\n![Deel Payroll](https://website-media.deel.com/asset_continuous_compliance_d8585356b5.webp)![Deel Hire](https://website-media.deel.com/asset_deel_ai_static_2x_e19d55f446.webp)![Deel Mobility](https://website-media.deel.com/asset_reports_analytics_static_2x_c926120c0f.webp)![Deel IT](https://website-media.deel.com/asset_integrations_and_api_640w_71383c79f5.webp)\n\nDeel Payroll expand_more\n\nGlobally standardized payroll with local execution. Designed for multi-entity complexity and audit readiness without disrupting local in-country processes.\n\nDeel Hire expand_more\n\nExecute hiring and acquisitions immediately. Use EOR and Contractor models to launch teams in days, not months, while Deel owns the legal and compliance risk.\n\nDeel Mobility expand_more\n\nManage relocations and cross-border moves with structured processes and expert support, without operational disruption.\n\nDeel IT expand_more\n\nProvision, ship, secure, and manage devices globally with policy-based controls that fit enterprise workflows.\n\n## What will you build on Deel today?\n\n### Hire and pay global employees\n\n[![](/_fern-files/_img/3eecda7bb100cce2e8549060a9283c34741d81c736b03473ff053541d1afa1de.webp)](/api/employer-of-record)\n\n#### Enable global hiring workflows\n\nTurn a job offer into a fully onboarded employee in 150+ countries, with contracts, compliance, and payroll included.\n\nBuild a global hiring flow arrow_forward\n\n[![](/_fern-files/_img/49e484a7ed73bc300e1c54c604fdd76ea8f9b6f494cf2788696eb6e3b322acaa.webp)](/api/global-payroll)\n\n#### Automate payroll operations\n\nPush raises, bonuses, deductions, and expense reimbursements into payroll automatically. No spreadsheets, no missed deadlines.\n\nBuild a payroll inputs flow arrow_forward\n\n[![](/_fern-files/_img/b86eb45cfa2ce79b7babecdb98c0c8feeef53926cf21673004441de694e8123c.webp)](/api/global-payroll/time-tracking)\n\n#### Sync workforce cost and payroll data\n\nStream salary, tax, and employer cost data from Deel into your BI stack, giving finance teams visibility into global headcount spend by country, entity, or worker type.\n\nBuild a workforce cost feed arrow_forward\n\n### Pay and manage contractors\n\n[![](/_fern-files/_img/14a7548e011468158107e34e41e28c84be6d4655b747edea57245767daf9d021.webp)](/api/contractors)\n\n#### Automate contractor onboarding\n\nGenerate a compliant contract, collect a signature, and capture KYC and bank details before the worker logs their first hour.\n\nBuild contractor onboarding arrow_forward\n\n[![](/_fern-files/_img/649768035e409820055f1d887de0784ccc0ac0854ce005c6601c27ed58440459.webp)](/api/contractors/timesheets)\n\n#### Process contractor payments\n\nSubmit hours and receipts from your own product, route approvals, and push them straight through to the next payout.\n\nBuild a time & expense flow arrow_forward\n\n[![](/_fern-files/_img/c7ba3896d446bcba0d4aaeca86293d2304d10c3d8c5759a950a2256c91632d6c.webp)](api/common-use-cases/reimburse-contractor-expenses)\n\n#### Trigger real-time payments\n\nTrigger off-cycle payments, milestone payouts, and bonuses in 120+ currencies. No payroll cycle required.\n\nBuild a payments flow arrow_forward\n\n### Wire Deel into your stack\n\n[![](/_fern-files/_img/c61c8c74c7dc1dfaacec5b09a49108c31987fb1cdf26f5b4869ed1d4e50e1758.webp)](/api/hris)\n\n#### Sync workforce systems and identity\n\nTwo-way sync with your IdP or HRIS so a new hire shows up everywhere they need to, and a leaver disappears just as cleanly.\n\nSync people across systems arrow_forward\n\n[![](/_fern-files/_img/2296189e7e2d7ee3b770dba6cada4aa20df6c96f99929c83b7755293c80452b8.webp)](/api/platform/screenings)\n\n#### Automate compliance workflows\n\nRun background checks, right-to-work, screenings, and immigration cases through one API, and prove it to auditors later.\n\nAutomate compliance arrow_forward\n\n[![](/_fern-files/_img/8b6324e28d01a522df9526a162a2a49d2d7f76f694203a44679c7fe2eb6232fa.webp)](/api/webhooks/introduction)\n\n#### Trigger event driven automations\n\nSubscribe to contracts, payments, timesheets, and approvals. Trigger Slack alerts, Jira tickets, or your own logic the moment they change.\n\nBuild event-driven flows arrow_forward\n\n## Need anything else? We\u2019re here.\n\n[forum](https://stack.deel.com/)\n\n#### Join the community\n\nChat with other developers building on Deel in Deel Stack.\n\n[schedule](/api/changelog)\n\n#### Changelog\n\nEvery API change, shipped on the date it went live.\n\n[key](https://help.letsdeel.com/hc/en-gb/articles/8801712601233-How-To-Use-Deel-API)\n\n#### How to get API keys\n\nStep-by-step Help Center article. Keys are issued from the Deel app.\n\n### Trusted by 40,000+ companies, from startups to enterprise\n\n![Shopify](https://website-media.deel.com/logo_scroller_shopify_31f4749d8c.svg)![Klarna](https://website-media.deel.com/logo_scroller_klarna_e34cc41c5c.svg)![Reddit](https://website-media.deel.com/reddit_93629e804a.svg)![Jelly Belly](https://website-media.deel.com/logo_scroller_jellybelly_425a624ffc.svg)![Instacart](https://website-media.deel.com/logo_scroller_instacart_cfbc68d690.svg)![On Running](https://website-media.deel.com/logo_scroller_on_running_cff30fcd5e.svg)![](https://website-media.deel.com/logo_scroller_shopify_31f4749d8c.svg)![](https://website-media.deel.com/logo_scroller_klarna_e34cc41c5c.svg)![](https://website-media.deel.com/reddit_93629e804a.svg)![](https://website-media.deel.com/logo_scroller_jellybelly_425a624ffc.svg)![](https://website-media.deel.com/logo_scroller_instacart_cfbc68d690.svg)![](https://website-media.deel.com/logo_scroller_on_running_cff30fcd5e.svg)",
+          "prose_chars": 11062,
+          "text_url": "https://developer.deel.com/home.md",
+          "tier": "markdown",
+          "content_hash": "c7c2c758ba1ad9f7",
+          "is_docs_host": true
+        },
+        {
+          "url": "https://developer.deel.com/api/deprecated/quickstart",
+          "title": "Make your first API call | Deel | Documentation",
+          "text": "> This page is for API, version Deprecated.\n> For other versions, use one of these documentation indexes:\n> - 2026-01-01 (Stable) (default): https://developer.deel.com/api/stable/llms.txt\n> - Beta: https://developer.deel.com/api/beta/llms.txt\n> - Deprecated: https://developer.deel.com/api/deprecated/llms.txt\n\n> For clean Markdown of any page, append .md to the page URL.\n> For a complete documentation index, see https://developer.deel.com/llms.txt.\n> For AI client integration (Claude Code, Cursor, etc.), connect to the MCP server at https://developer.deel.com/_mcp/server.\n\n# Make your first API call\n\n> Create a sandbox, generate an API token, and make your first authenticated call to the Deel API.\n\nCreate a sandbox, generate a token, and make your first authenticated call. It takes about 5 minutes.\n\n## Prerequisites\n\n* A Deel account. If you don't have one, sign up at [app.deel.com](https://app.deel.com).\n* curl, or another HTTP client.\n\n> **Note**\n>\n> Creating API tokens, authorizing OAuth apps, and connecting Model Context Protocol (MCP) clients require a completed Customer Due Diligence (CDD) check for your organization. Tokens you already have keep working. If creation fails with `403`, contact your Deel representative.\n\n## Make your first call\n\n#### Create a sandbox\n\nThe sandbox has its own account and API tokens, and doesn't affect real data or payments.\n\n1. Sign in to [app.deel.com](https://app.deel.com) and go to **More**, then **Developer**.\n2. Open the **API Sandbox** tab and select **Create Sandbox**.\n3. Enter an email address and a password for the sandbox account, then select **Confirm**.\n\n> **Check**\n>\n> The **API Sandbox** tab shows your new sandbox account.\n\n#### Create a sandbox token\n\nSign in to the sandbox and generate an organization token with the `organizations:read` scope. See [Generating an API token](/api/authentication#generating-an-api-token).\n\nReplace `YOUR_API_TOKEN` in the command below with this token.\n\n> **Warning**\n>\n> Treat the token like a password. Store it in an environment variable or a secrets manager, never in source code.\n\n#### Retrieve your organization\n\nCall [`GET /organizations`](/api/reference/endpoints/organizations/get-organizations) on the sandbox base URL:\n\n**`Request`**\n\n```bash Request\ncurl --request GET 'https://api-staging.letsdeel.com/rest/organizations' \\\n  --header 'Authorization: Bearer YOUR_API_TOKEN'\n```\n\n**`Response (200 OK)`**\n\n```json Response (200 OK)\n{\n  \"data\": [\n    {\n      \"id\": \"3f6a2c1e-8b4d-4e7a-9c2f-5d1b7e9a0c46\",\n      \"name\": \"Acme Corporation\"\n    }\n  ]\n}\n```\n\n> **Check**\n>\n> The response returns `200 OK`, and `data` contains your sandbox organization's `id` and `name`.\n\n> **Error**\n>\n> `401 Unauthorized`: the token is missing or invalid. Check that you replaced `YOUR_API_TOKEN` with the token, and that you created the token in the sandbox.\n\n## What you built\n\nYou made an authenticated call to the sandbox. Every endpoint works the same way: the base URL, the token in the `Authorization` header, and the scopes the endpoint lists.\n\n## Next steps\n\n#### [Employer of Record](/api/employer-of-record/introduction)\n\nHire and manage employees in countries where you don't have a legal entity.\n\n#### [Contractors](/api/contractors/introduction)\n\nManage contractor contracts, invoices, and payments.\n\n#### [Set up webhooks](/api/webhooks/quickstart)\n\nReceive events when contracts, payments, and workers change.\n\n#### [Node.js sample app](https://github.com/letsdeel/public-api-samples/tree/dev/samples/create-ic-fixed-rate-contract)\n\nClone a full-stack example that creates a contractor contract.",
+          "prose_chars": 3072,
+          "text_url": "https://developer.deel.com/api/deprecated/quickstart.md",
+          "tier": "markdown",
+          "content_hash": "970e59686e213666",
+          "is_docs_host": true
+        },
+        {
+          "url": "https://developer.deel.com/api/beta/quickstart",
+          "title": "Make your first API call | Deel | Documentation",
+          "text": "> This page is for API, version Beta.\n> For other versions, use one of these documentation indexes:\n> - 2026-01-01 (Stable) (default): https://developer.deel.com/api/stable/llms.txt\n> - Beta: https://developer.deel.com/api/beta/llms.txt\n> - Deprecated: https://developer.deel.com/api/deprecated/llms.txt\n\n> For clean Markdown of any page, append .md to the page URL.\n> For a complete documentation index, see https://developer.deel.com/llms.txt.\n> For AI client integration (Claude Code, Cursor, etc.), connect to the MCP server at https://developer.deel.com/_mcp/server.\n\n# Make your first API call\n\n> Create a sandbox, generate an API token, and make your first authenticated call to the Deel API.\n\nCreate a sandbox, generate a token, and make your first authenticated call. It takes about 5 minutes.\n\n## Prerequisites\n\n* A Deel account. If you don't have one, sign up at [app.deel.com](https://app.deel.com).\n* curl, or another HTTP client.\n\n> **Note**\n>\n> Creating API tokens, authorizing OAuth apps, and connecting Model Context Protocol (MCP) clients require a completed Customer Due Diligence (CDD) check for your organization. Tokens you already have keep working. If creation fails with `403`, contact your Deel representative.\n\n## Make your first call\n\n#### Create a sandbox\n\nThe sandbox has its own account and API tokens, and doesn't affect real data or payments.\n\n1. Sign in to [app.deel.com](https://app.deel.com) and go to **More**, then **Developer**.\n2. Open the **API Sandbox** tab and select **Create Sandbox**.\n3. Enter an email address and a password for the sandbox account, then select **Confirm**.\n\n> **Check**\n>\n> The **API Sandbox** tab shows your new sandbox account.\n\n#### Create a sandbox token\n\nSign in to the sandbox and generate an organization token with the `organizations:read` scope. See [Generating an API token](/api/authentication#generating-an-api-token).\n\nReplace `YOUR_API_TOKEN` in the command below with this token.\n\n> **Warning**\n>\n> Treat the token like a password. Store it in an environment variable or a secrets manager, never in source code.\n\n#### Retrieve your organization\n\nCall [`GET /organizations`](/api/reference/endpoints/organizations/get-organizations) on the sandbox base URL:\n\n**`Request`**\n\n```bash Request\ncurl --request GET 'https://api-staging.letsdeel.com/rest/organizations' \\\n  --header 'Authorization: Bearer YOUR_API_TOKEN'\n```\n\n**`Response (200 OK)`**\n\n```json Response (200 OK)\n{\n  \"data\": [\n    {\n      \"id\": \"3f6a2c1e-8b4d-4e7a-9c2f-5d1b7e9a0c46\",\n      \"name\": \"Acme Corporation\"\n    }\n  ]\n}\n```\n\n> **Check**\n>\n> The response returns `200 OK`, and `data` contains your sandbox organization's `id` and `name`.\n\n> **Error**\n>\n> `401 Unauthorized`: the token is missing or invalid. Check that you replaced `YOUR_API_TOKEN` with the token, and that you created the token in the sandbox.\n\n## What you built\n\nYou made an authenticated call to the sandbox. Every endpoint works the same way: the base URL, the token in the `Authorization` header, and the scopes the endpoint lists.\n\n## Next steps\n\n#### [Employer of Record](/api/employer-of-record/introduction)\n\nHire and manage employees in countries where you don't have a legal entity.\n\n#### [Contractors](/api/contractors/introduction)\n\nManage contractor contracts, invoices, and payments.\n\n#### [Set up webhooks](/api/webhooks/quickstart)\n\nReceive events when contracts, payments, and workers change.\n\n#### [Node.js sample app](https://github.com/letsdeel/public-api-samples/tree/dev/samples/create-ic-fixed-rate-contract)\n\nClone a full-stack example that creates a contractor contract.",
+          "prose_chars": 3066,
+          "text_url": "https://developer.deel.com/api/beta/quickstart.md",
+          "tier": "markdown",
+          "content_hash": "d11c9cea1f4660f5",
+          "is_docs_host": true
+        },
+        {
+          "url": "https://developer.deel.com/api/contractors/timesheets",
+          "title": "Working with timesheets | Deel | Documentation",
+          "text": "> This page is for API, version 2026-01-01 (Stable) (default).\n> For other versions, use one of these documentation indexes:\n> - 2026-01-01 (Stable) (default): https://developer.deel.com/api/stable/llms.txt\n> - Beta: https://developer.deel.com/api/beta/llms.txt\n> - Deprecated: https://developer.deel.com/api/deprecated/llms.txt\n\n> For clean Markdown of any page, append .md to the page URL.\n> For a complete documentation index, see https://developer.deel.com/llms.txt.\n> For AI client integration (Claude Code, Cursor, etc.), connect to the MCP server at https://developer.deel.com/_mcp/server.\n\n# Working with timesheets\n\n> Learn how to create, manage, and track contractor timesheets using the API\n\n## Overview\n\nThe Timesheets API allows you to programmatically submit, review, and track hourly work for time-based contractor contracts. Both contractors and clients can create timesheets, which are then reviewed and included in the next invoice for the payment cycle.\n\nThis guide covers the complete timesheet workflow from creation through approval and payment tracking.\n\n## When to use this workflow\n\nUse the Timesheets API when you need to:\n\n* Submit hourly work logs for time-based contracts\n* Review and approve contractor-submitted timesheets\n* Track billable hours for project-based work\n* Automate timesheet creation from time-tracking systems\n* Manage hourly report presets for recurring work types\n\n## Prerequisites\n\nBefore you begin, ensure you have:\n\n* A valid API token with `timesheets:write` and `timesheets:read` scopes\n* The `contract_id` of the time-based contractor contract\n* Work details including date, hours worked, and description\n* (Optional) A timesheet preset ID if using predefined hourly rates\n\n> **Note**\n>\n> Timesheets can only be created for time-based contracts. Fixed-price and milestone contracts do not support timesheet submission.\n\n## Step-by-step workflow\n\nThis example demonstrates submitting 40 hours of backend development work for a contractor's weekly timesheet.\n\n### Identify the contract\n\nFirst, retrieve the contract ID for the time-based contractor. You can list contracts and filter by type.\n\n**`Python`**\n\n```python Python\nimport requests\nimport os\n\nresponse = requests.get(\n    'https://api.letsdeel.com/rest/contracts',\n    headers={\n        'Authorization': f'Bearer {os.getenv(\"DEEL_API_TOKEN\")}'\n    },\n    params={\n        'types': 'ongoing_time_based'\n    }\n)\n\ncontracts = response.json()['data']\ncontract_id = contracts[0]['id']\n```\n\n**`Node.js`**\n\n```javascript Node.js\nconst axios = require('axios');\n\nconst response = await axios.get(\n  'https://api.letsdeel.com/rest/contracts',\n  {\n    headers: {\n      'Authorization': `Bearer ${process.env.DEEL_API_TOKEN}`\n    },\n    params: {\n      types: 'ongoing_time_based'\n    }\n  }\n);\n\nconst contracts = response.data.data;\nconst contractId = contracts[0].id;\n```\n\nResponse:\n\n```json focus={4,8-10}\n{\n  \"data\": [\n    {\n      \"id\": \"c3f9a1d2\",\n      \"title\": \"Backend Developer - Hourly\",\n      \"type\": \"ongoing_time_based\",\n      \"status\": \"in_progress\",\n      \"worker\": {\n        \"full_name\": \"John Doe\"\n      }\n    }\n  ]\n}\n```\n\nSave the `id` field - this is your `contract_id` for timesheet creation.\n\n### Create a timesheet entry\n\nSubmit the hours worked with a clear description of the work performed.\n\n**`Python`**\n\n```python Python\nimport requests\nimport os\nfrom datetime import date\n\ntimesheet_data = {\n    \"data\": {\n        \"contract_id\": \"c3f9a1d2\",\n        \"quantity\": 40,\n        \"date\": str(date.today()),\n        \"description\": \"Backend API development - implemented user authentication endpoints and payment processing integration\"\n    }\n}\n\nresponse = requests.post(\n    'https://api.letsdeel.com/rest/timesheets',\n    headers={\n        'Authorization': f'Bearer {os.getenv(\"DEEL_API_TOKEN\")}',\n        'Content-Type': 'application/json'\n    },\n    json=timesheet_data\n)\n\ntimesheet = response.json()\n```\n\n**`Node.js`**\n\n```javascript Node.js\nconst axios = require('axios');\n\nconst timesheetData = {\n  data: {\n    contract_id: 'c3f9a1d2',\n    quantity: 40,\n    date: new Date().toISOString().split('T')[0],\n    description: 'Backend API development - implemented user authentication endpoints and payment processing integration'\n  }\n};\n\nconst response = await axios.post(\n  'https://api.letsdeel.com/rest/timesheets',\n  timesheetData,\n  {\n    headers: {\n      'Authorization': `Bearer ${process.env.DEEL_API_TOKEN}`,\n      'Content-Type': 'application/json'\n    }\n  }\n);\n\nconst timesheet = response.data;\n```\n\n> **Tip**\n>\n> Include specific details in the description to help reviewers understand the work performed. This aids in approval and provides context for invoicing.\n\nResponse:\n\n```json focus={3-5,7-8}\n{\n  \"data\": {\n    \"id\": \"ts_9876543210\",\n    \"contract_id\": \"c3f9a1d2\",\n    \"quantity\": 40,\n    \"date\": \"2026-02-05\",\n    \"description\": \"Backend API development - implemented user authentication endpoints and payment processing integration\",\n    \"status\": \"pending\",\n    \"created_at\": \"2026-02-05T14:30:00Z\"\n  }\n}\n```\n\nThe timesheet is now created with `pending` status, waiting for review.\n\n### Using hourly report presets\n\nFor recurring work types, create reusable presets with predefined rates and descriptions.\n\n**`Python`**\n\n```python Python\nimport requests\nimport os\n\npreset_data = {\n    \"data\": {\n        \"contract_id\": \"c3f9a1d2\",\n        \"title\": \"Backend Development\",\n        \"description\": \"Standard backend development work including API implementation, database optimization, and code reviews\",\n        \"rate\": 85.00\n    }\n}\n\nresponse = requests.post(\n    'https://api.letsdeel.com/rest/timesheets/presets',\n    headers={\n        'Authorization': f'Bearer {os.getenv(\"DEEL_API_TOKEN\")}',\n        'Content-Type': 'application/json'\n    },\n    json=preset_data\n)\n\npreset = response.json()\npreset_id = preset['data']['id']\n```\n\n**`Node.js`**\n\n```javascript Node.js\nconst axios = require('axios');\n\nconst presetData = {\n  data: {\n    contract_id: 'c3f9a1d2',\n    title: 'Backend Development',\n    description: 'Standard backend development work including API implementation, database optimization, and code reviews',\n    rate: 85.00\n  }\n};\n\nconst response = await axios.post(\n  'https://api.letsdeel.com/rest/timesheets/presets',\n  presetData,\n  {\n    headers: {\n      'Authorization': `Bearer ${process.env.DEEL_API_TOKEN}`,\n      'Content-Type': 'application/json'\n    }\n  }\n);\n\nconst preset = response.data;\nconst presetId = preset.data.id;\n```\n\nOnce created, use the preset ID when submitting timesheets:\n\n**`Python`**\n\n```python Python\ntimesheet_data = {\n    \"data\": {\n        \"contract_id\": \"c3f9a1d2\",\n        \"quantity\": 40,\n        \"date\": \"2026-02-05\",\n        \"hourly_report_preset_id\": preset_id\n    }\n}\n\nresponse = requests.post(\n    'https://api.letsdeel.com/rest/timesheets',\n    headers={\n        'Authorization': f'Bearer {os.getenv(\"DEEL_API_TOKEN\")}',\n        'Content-Type': 'application/json'\n    },\n    json=timesheet_data\n)\n```\n\n**`Node.js`**\n\n```javascript Node.js\nconst timesheetData = {\n  data: {\n    contract_id: 'c3f9a1d2',\n    quantity: 40,\n    date: '2026-02-05',\n    hourly_report_preset_id: presetId\n  }\n};\n\nconst response = await axios.post(\n  'https://api.letsdeel.com/rest/timesheets',\n  timesheetData,\n  {\n    headers: {\n      'Authorization': `Bearer ${process.env.DEEL_API_TOKEN}`,\n      'Content-Type': 'application/json'\n    }\n  }\n);\n```\n\nThe preset automatically applies the rate and description, streamlining timesheet submission.\n\n### Review and approve timesheets\n\nClients can review and approve submitted timesheets. This step moves them from `pending` to `approved` status.\n\n**`Python`**\n\n```python Python\nimport requests\nimport os\n\nreview_data = {\n    \"data\": {\n        \"status\": \"approved\",\n        \"reason\": \"Work verified and approved. Quality meets expectations.\"\n    }\n}\n\nresponse = requests.post(\n    f'https://api.letsdeel.com/rest/timesheets/ts_9876543210/reviews',\n    headers={\n        'Authorization': f'Bearer {os.getenv(\"DEEL_API_TOKEN\")}',\n        'Content-Type': 'application/json'\n    },\n    json=review_data\n)\n```\n\n**`Node.js`**\n\n```javascript Node.js\nconst axios = require('axios');\n\nconst reviewData = {\n  data: {\n    status: 'approved',\n    reason: 'Work verified and approved. Quality meets expectations.'\n  }\n};\n\nconst response = await axios.post(\n  'https://api.letsdeel.com/rest/timesheets/ts_9876543210/reviews',\n  reviewData,\n  {\n    headers: {\n      'Authorization': `Bearer ${process.env.DEEL_API_TOKEN}`,\n      'Content-Type': 'application/json'\n    }\n  }\n);\n```\n\n> **Note**\n>\n> The `reason` field is optional but recommended. It creates an audit trail and helps explain approval or rejection decisions.\n\nTo reject a timesheet, set `status` to `\"rejected\"`:\n\n```json\n{\n  \"data\": {\n    \"status\": \"rejected\",\n    \"reason\": \"Hours do not match project tracking system. Please verify and resubmit.\"\n  }\n}\n```\n\n### Retrieve timesheet details\n\nCheck the status and details of a specific timesheet.\n\n**`Python`**\n\n```python Python\nimport requests\nimport os\n\nresponse = requests.get(\n    'https://api.letsdeel.com/rest/timesheets/ts_9876543210',\n    headers={\n        'Authorization': f'Bearer {os.getenv(\"DEEL_API_TOKEN\")}'\n    }\n)\n\ntimesheet = response.json()\n```\n\n**`Node.js`**\n\n```javascript Node.js\nconst axios = require('axios');\n\nconst response = await axios.get(\n  'https://api.letsdeel.com/rest/timesheets/ts_9876543210',\n  {\n    headers: {\n      'Authorization': `Bearer ${process.env.DEEL_API_TOKEN}`\n    }\n  }\n);\n\nconst timesheet = response.data;\n```\n\nResponse:\n\n```json focus={4,8,20-24}\n{\n  \"data\": {\n    \"id\": \"ts_9876543210\",\n    \"status\": \"approved\",\n    \"contract_id\": \"c3f9a1d2\",\n    \"quantity\": 40,\n    \"date\": \"2026-02-05\",\n    \"description\": \"Backend API development - implemented user authentication endpoints and payment processing integration\",\n    \"created_at\": \"2026-02-05T14:30:00Z\",\n    \"contract\": {\n      \"id\": \"c3f9a1d2\",\n      \"title\": \"Backend Developer - Hourly\"\n    },\n    \"reported_by\": {\n      \"id\": \"user_123\",\n      \"full_name\": \"John Doe\"\n    },\n    \"reviewed_by\": {\n      \"id\": \"reviewer_456\",\n      \"full_name\": \"Michael Chen\",\n      \"reviewed_at\": \"2026-02-05T16:45:00Z\",\n      \"remarks\": \"Work verified and approved. Quality meets expectations.\"\n    },\n    \"hourly_report_preset\": {\n      \"id\": \"preset_789\",\n      \"rate\": 85.00,\n      \"title\": \"Backend Development\",\n      \"description\": \"Standard backend development work\"\n    }\n  }\n}\n```\n\n### Track payment status\n\nMonitor when approved timesheets are paid by checking the status periodically.\n\n**`Python`**\n\n```python Python\nimport requests\nimport os\n\nresponse = requests.get(\n    'https://api.letsdeel.com/rest/timesheets/ts_9876543210',\n    headers={\n        'Authorization': f'Bearer {os.getenv(\"DEEL_API_TOKEN\")}'\n    }\n)\n\nstatus = response.json()['data']['status']\n\nif status == 'paid':\n    print('Timesheet has been paid')\nelif status == 'approved':\n    print('Timesheet approved, pending payment')\nelif status == 'pending':\n    print('Timesheet awaiting review')\n```\n\n**`Node.js`**\n\n```javascript Node.js\nconst axios = require('axios');\n\nconst response = await axios.get(\n  'https://api.letsdeel.com/rest/timesheets/ts_9876543210',\n  {\n    headers: {\n      'Authorization': `Bearer ${process.env.DEEL_API_TOKEN}`\n    }\n  }\n);\n\nconst status = response.data.data.status;\n\nif (status === 'paid') {\n  console.log('Timesheet has been paid');\n} else if (status === 'approved') {\n  console.log('Timesheet approved, pending payment');\n} else if (status === 'pending') {\n  console.log('Timesheet awaiting review');\n}\n```\n\nOnce the invoice is paid, the timesheet status changes to `paid`.\n\n## Common scenarios\n\n### Scenario 1: Submitting multiple days of work\n\nFor contractors tracking work across multiple days, submit separate timesheet entries for each day.\n\n**`Python`**\n\n```python Python\nimport requests\nimport os\n\ndays_worked = [\n    {\"date\": \"2026-02-03\", \"hours\": 8, \"description\": \"Database schema design and migration scripts\"},\n    {\"date\": \"2026-02-04\", \"hours\": 9, \"description\": \"API endpoint implementation for user management\"},\n    {\"date\": \"2026-02-05\", \"hours\": 8, \"description\": \"Unit tests and integration tests for authentication\"},\n    {\"date\": \"2026-02-06\", \"hours\": 7.5, \"description\": \"Code review and bug fixes from QA testing\"},\n    {\"date\": \"2026-02-07\", \"hours\": 7.5, \"description\": \"Performance optimization and documentation\"}\n]\n\nfor day in days_worked:\n    timesheet_data = {\n        \"data\": {\n            \"contract_id\": \"c3f9a1d2\",\n            \"quantity\": day[\"hours\"],\n            \"date\": day[\"date\"],\n            \"description\": day[\"description\"]\n        }\n    }\n\n    response = requests.post(\n        'https://api.letsdeel.com/rest/timesheets',\n        headers={\n            'Authorization': f'Bearer {os.getenv(\"DEEL_API_TOKEN\")}',\n            'Content-Type': 'application/json'\n        },\n        json=timesheet_data\n    )\n\n    print(f\"Created timesheet for {day['date']}: {response.json()['data']['id']}\")\n```\n\n**`Node.js`**\n\n```javascript Node.js\nconst axios = require('axios');\n\nconst daysWorked = [\n  { date: '2026-02-03', hours: 8, description: 'Database schema design and migration scripts' },\n  { date: '2026-02-04', hours: 9, description: 'API endpoint implementation for user management' },\n  { date: '2026-02-05', hours: 8, description: 'Unit tests and integration tests for authentication' },\n  { date: '2026-02-06', hours: 7.5, description: 'Code review and bug fixes from QA testing' },\n  { date: '2026-02-07', hours: 7.5, description: 'Performance optimization and documentation' }\n];\n\nfor (const day of daysWorked) {\n  const timesheetData = {\n    data: {\n      contract_id: 'c3f9a1d2',\n      quantity: day.hours,\n      date: day.date,\n      description: day.description\n    }\n  };\n\n  const response = await axios.post(\n    'https://api.letsdeel.com/rest/timesheets',\n    timesheetData,\n    {\n      headers: {\n        'Authorization': `Bearer ${process.env.DEEL_API_TOKEN}`,\n        'Content-Type': 'application/json'\n      }\n    }\n  );\n\n  console.log(`Created timesheet for ${day.date}: ${response.data.data.id}`);\n}\n```\n\nThis creates individual timesheet entries for each day, making it easier to track daily work breakdown.\n\n### Scenario 2: Auto-approved timesheets\n\nFor pre-authorized work or trusted contractors, use auto-approval to bypass manual review.\n\n**`Python`**\n\n```python Python\nimport requests\nimport os\n\ntimesheet_data = {\n    \"data\": {\n        \"contract_id\": \"c3f9a1d2\",\n        \"quantity\": 40,\n        \"date\": \"2026-02-05\",\n        \"description\": \"Weekly maintenance and support work - per service agreement\",\n        \"is_auto_approved\": True\n    }\n}\n\nresponse = requests.post(\n    'https://api.letsdeel.com/rest/timesheets',\n    headers={\n        'Authorization': f'Bearer {os.getenv(\"DEEL_API_TOKEN\")}',\n        'Content-Type': 'application/json'\n    },\n    json=timesheet_data\n)\n```\n\n**`Node.js`**\n\n```javascript Node.js\nconst axios = require('axios');\n\nconst timesheetData = {\n  data: {\n    contract_id: 'c3f9a1d2',\n    quantity: 40,\n    date: '2026-02-05',\n    description: 'Weekly maintenance and support work - per service agreement',\n    is_auto_approved: true\n  }\n};\n\nconst response = await axios.post(\n  'https://api.letsdeel.com/rest/timesheets',\n  timesheetData,\n  {\n    headers: {\n      'Authorization': `Bearer ${process.env.DEEL_API_TOKEN}`,\n      'Content-Type': 'application/json'\n    }\n  }\n);\n```\n\nThe timesheet is created with `approved` status immediately, bypassing the manual review workflow.\n\n> **Warning**\n>\n> Only use auto-approval for pre-authorized work or established contractors with a proven track record. Manual review provides an important control point for verifying hours and work quality.\n\n### Scenario 3: Updating a timesheet before approval\n\nCorrect errors in pending timesheets before they are reviewed.\n\n**`Python`**\n\n```python Python\nimport requests\nimport os\n\nupdate_data = {\n    \"data\": {\n        \"quantity\": 38,\n        \"description\": \"Backend API development - implemented user authentication endpoints and payment processing integration (corrected hours)\"\n    }\n}\n\nresponse = requests.patch(\n    'https://api.letsdeel.com/rest/timesheets/ts_9876543210',\n    headers={\n        'Authorization': f'Bearer {os.getenv(\"DEEL_API_TOKEN\")}',\n        'Content-Type': 'application/json'\n    },\n    json=update_data\n)\n```\n\n**`Node.js`**\n\n```javascript Node.js\nconst axios = require('axios');\n\nconst updateData = {\n  data: {\n    quantity: 38,\n    description: 'Backend API development - implemented user authentication endpoints and payment processing integration (corrected hours)'\n  }\n};\n\nconst response = await axios.patch(\n  'https://api.letsdeel.com/rest/timesheets/ts_9876543210',\n  updateData,\n  {\n    headers: {\n      'Authorization': `Bearer ${process.env.DEEL_API_TOKEN}`,\n      'Content-Type': 'application/json'\n    }\n  }\n);\n```\n\n> **Note**\n>\n> You can only update timesheets in `pending` status. Once approved or paid, timesheets cannot be modified. If you need to correct an approved timesheet, contact Deel support or create an adjustment.\n\n### Scenario 4: Listing all timesheets for a contract\n\nRetrieve timesheet history for reporting and tracking purposes.\n\n**`Python`**\n\n```python Python\nimport requests\nimport os\n\nresponse = requests.get(\n    'https://api.letsdeel.com/rest/contracts/c3f9a1d2/timesheets',\n    headers={\n        'Authorization': f'Bearer {os.getenv(\"DEEL_API_TOKEN\")}'\n    },\n    params={\n        'limit': 50,\n        'statuses': 'approved,paid'\n    }\n)\n\ntimesheets = response.json()['data']\n\ntotal_hours = sum(ts['quantity'] for ts in timesheets)\nprint(f\"Total approved/paid hours: {total_hours}\")\n```\n\n**`Node.js`**\n\n```javascript Node.js\nconst axios = require('axios');\n\nconst response = await axios.get(\n  'https://api.letsdeel.com/rest/contracts/c3f9a1d2/timesheets',\n  {\n    headers: {\n      'Authorization': `Bearer ${process.env.DEEL_API_TOKEN}`\n    },\n    params: {\n      limit: 50,\n      statuses: 'approved,paid'\n    }\n  }\n);\n\nconst timesheets = response.data.data;\n\nconst totalHours = timesheets.reduce((sum, ts) => sum + ts.quantity, 0);\nconsole.log(`Total approved/paid hours: ${totalHours}`);\n```\n\nThis retrieves all approved and paid timesheets for the contract, allowing you to calculate total billable hours.\n\n## Best practices\n\n#### Detailed work descriptions\n\n* **Be specific**: Include what was accomplished, not just general work categories\n* **Link to deliverables**: Reference pull requests, tickets, or project milestones when applicable\n* **Use consistent formatting**: Establish a description template for your team\n* **Avoid vague entries**: \"Worked on project\" is less useful than \"Implemented OAuth2 authentication flow\"\n\n#### Timing and submission cadence\n\n* **Submit regularly**: Daily or weekly submissions prevent backlog and ensure accurate time tracking\n* **Respect payment cycles**: Submit timesheets early in the cycle to ensure inclusion in the current invoice\n* **Track in real-time**: Use time-tracking tools and sync to Deel API to maintain accuracy\n* **Review before submission**: Verify hours and descriptions before creating timesheets\n\n#### Preset management\n\n* **Create presets for common work**: Set up presets for recurring work types (development, design, consulting)\n* **Use descriptive titles**: Make preset titles clear and specific for easy selection\n* **Update rates regularly**: Keep preset rates current with contract amendments\n* **Document preset usage**: Maintain internal documentation on when to use each preset\n\n#### Approval workflow\n\n* **Review promptly**: Approve or reject timesheets within 24-48 hours to maintain contractor trust\n* **Provide clear feedback**: When rejecting, explain exactly what needs to be corrected\n* **Use auto-approval selectively**: Reserve for established contractors with proven accuracy\n* **Maintain audit trail**: Include approval reasons for compliance and record-keeping\n\n#### Error handling\n\n* **Validate contract type**: Ensure contracts are time-based before attempting timesheet creation\n* **Check scopes**: Verify your API token has required `timesheets:write` and `timesheets:read` scopes\n* **Handle rejections gracefully**: Implement retry logic for rate limits and temporary failures\n* **Log all operations**: Track timesheet IDs and statuses for debugging and reconciliation\n\n#### Reporting and analytics\n\n* **Track by status**: Regularly query pending timesheets to ensure timely reviews\n* **Monitor payment cycles**: Correlate timesheet submission dates with invoice generation\n* **Calculate utilization**: Use contract timesheet data to analyze contractor productivity\n* **Export for accounting**: Integrate timesheet data with finance systems for reconciliation\n\n## Troubleshooting\n\n#### Timesheet not appearing on invoice\n\nVerify that the timesheet is approved and that the submission date falls within the current payment cycle. If the invoice has already been generated, the timesheet will appear on the next invoice. Check the payment cycle dates using the contracts endpoint.\n\n#### Cannot create timesheet for contract\n\nTimesheets can only be created for `ongoing_time_based` or `fixed_term_time_based` contracts. Verify the contract type using [`GET /contracts/{contract_id}`](/api/endpoints/contracts/get-contract). For fixed-price contracts, use milestones or invoice adjustments instead.\n\n#### Insufficient scope error\n\nYour API token must have `timesheets:write` scope to create or update timesheets, and `timesheets:read` scope to retrieve them. Generate a new token with the required scopes in the Developer Center.\n\n#### Cannot update approved timesheet\n\nTimesheets can only be modified while in `pending` status. Once approved, they are locked for audit purposes. If you need to correct an approved timesheet, contact Deel support or create an invoice adjustment for the difference.\n\n#### Preset not found error\n\nEnsure the `hourly_report_preset_id` exists and belongs to the specified contract. Use [`GET /contracts/{contract_id}/timesheets/presets`](/api/endpoints/projects/get-contract-timesheets-presets) to list available presets for the contract. Presets are contract-specific and cannot be shared across contracts.\n\n#### Review rejected without reason\n\nWhen rejecting a timesheet, always include a `reason` field to explain the rejection. This helps the contractor understand what needs to be corrected. If a timesheet was rejected without reason, contact the reviewer or check the timesheet details for any reviewer remarks.\n\n## Next steps\n\n#### [Invoice adjustments](/api/contractors/invoice-adjustments)\n\nLearn how to add bonuses, reimbursements, and other adjustments to invoices\n\n#### [Webhooks](/api/webhooks/introduction)\n\nSet up webhooks to monitor timesheet status changes automatically\n\n#### [Authentication](/api/authentication)\n\nLearn how to authenticate API requests and manage token scopes",
+          "prose_chars": 18808,
+          "text_url": "https://developer.deel.com/api/contractors/timesheets.md",
+          "tier": "markdown",
+          "content_hash": "7a79a89d806f2e5d",
+          "is_docs_host": true
+        },
+        {
+          "url": "https://developer.deel.com/api/webhooks/introduction",
+          "title": "Introduction | Deel | Documentation",
+          "text": "> This page is for API, version 2026-01-01 (Stable) (default).\n> For other versions, use one of these documentation indexes:\n> - 2026-01-01 (Stable) (default): https://developer.deel.com/api/stable/llms.txt\n> - Beta: https://developer.deel.com/api/beta/llms.txt\n> - Deprecated: https://developer.deel.com/api/deprecated/llms.txt\n\n> For clean Markdown of any page, append .md to the page URL.\n> For a complete documentation index, see https://developer.deel.com/llms.txt.\n> For AI client integration (Claude Code, Cursor, etc.), connect to the MCP server at https://developer.deel.com/_mcp/server.\n\n# Introduction\n\n> Real-time notifications for key platform events\n\n## Overview\n\nDeel Webhooks deliver real-time notifications for key platform events, allowing you to build efficient and responsive integrations without relying on constant polling.\n\n* **Real-time Updates:** Receive notifications as events occur\n* **Secure Delivery:** Every payload is signed using SHA256\n* **Flexible Subscriptions:** Manage webhook subscriptions via API or Developer Center\n\n## Use Cases\n\nHere are a few examples of how you might use webhooks:\n\n#### Syncing Data\n\nAutomatically update your system when new contracts are created or modified in Deel.\n\n#### Real-time Notifications\n\nTrigger alerts or workflows in your internal tools when important events happen.\n\n#### Workflow Automation\n\nStart external processes based on specific events like contract signatures or payment completions.\n\n## Webhooks vs Polling\n\nChoosing between webhooks and polling depends on your application's requirements for data timeliness and resource efficiency.\n\n#### When to use webhooks\n\n**Recommended for:**\n\n* Applications requiring immediate notification when an event occurs\n* Reducing unnecessary API requests and server load\n* Event-driven architectures that can process asynchronous HTTP callbacks\n\n**Characteristics:**\n\n* Server pushes event data to your endpoint when triggered\n* Near real-time delivery with minimal delay\n* More efficient for infrequent or unpredictable updates\n* Endpoint setup and secure handling required\n\n#### When to use polling\n\n**Recommended for:**\n\n* One-time or scheduled initial data sync to align systems before using webhooks\n* Backup solution when webhook delivery is not possible due to technical limitations\n* Legacy systems unable to receive incoming HTTP requests\n* Critical scenarios where you need redundancy in event delivery\n\n**Characteristics:**\n\n* Client periodically checks the API for new data at scheduled intervals\n* Events are not detected in real time\u2014there is inherent delay based on the polling interval\n* Increased server load and API usage compared to webhooks\n* Simpler infrastructure\u2014public endpoints are not required\n\n> **Warning**\n>\n> Polling should not be used as the primary method for receiving updates from Deel. Always use webhooks when possible to ensure real-time, efficient, and reliable event notification.\n\n### Comparison\n\n| Method       | When to Use                          | Characteristics                 |\n| ------------ | ------------------------------------ | ------------------------------- |\n| **Polling**  | Frequent updates, non-real-time      | Resource-intensive, predictable |\n| **Webhooks** | Infrequent updates, real-time needed | Efficient, event-triggered      |\n\n## How Webhooks Work\n\nWhen an event occurs in your Deel account, Deel sends an HTTP POST request to your configured endpoint with details about what happened.\n\n### Webhook Structure\n\nEach webhook request contains:\n\n#### Headers\n\nEvery webhook includes these HTTP headers:\n\n| Header                   | Purpose                                                  |\n| ------------------------ | -------------------------------------------------------- |\n| `x-deel-signature`       | HMAC-SHA256 signature for verifying payload authenticity |\n| `x-deel-hmac-label`      | Identifies which signing key was used                    |\n| `x-deel-webhook-version` | API version used for serialization                       |\n\n#### Payload\n\nThe JSON payload structure:\n\n```json\n{\n  \"data\": {\n    \"meta\": {\n      \"event_type\": \"contract.created\",\n      \"organization_id\": \"your-org-id\"\n    },\n    \"resource\": [\n      {\n        // Event-specific data\n      }\n    ]\n  },\n  \"timestamp\": \"2025-02-05T15:39:38.070Z\"\n}\n```\n\n**Payload components:**\n\n* `meta`: Event metadata (type, organization details)\n* `resource`: Event-specific data (varies by event type)\n* `timestamp`: When the event occurred (ISO 8601)\n\n#### Security\n\nWebhooks are secured using HMAC-SHA256 signatures:\n\n1. Deel generates a signature using your webhook's secret key\n2. The signature is sent in the `x-deel-signature` header\n3. Your endpoint verifies the signature matches the payload\n\n**Signature computation:**\n\n```\nHMAC-SHA256(signing_key, \"POST\" + raw_payload_body)\n```\n\n> **Warning**\n>\n> Always verify signatures before processing webhooks to prevent malicious requests.\n\n## Available Events\n\nDeel supports a wide range of webhook events across different services.\n\n> **Tip**\n>\n> **Get the complete list**: Use the [`GET /webhooks/events/types`](/api/reference/endpoints/webhooks/get-webhook-events) API endpoint to retrieve all available event types and their descriptions.\n\n## Webhook Reliability\n\nDeel ensures webhook delivery through an automatic retry mechanism:\n\n### Retry Behavior\n\nIf your endpoint fails to respond with a 2xx status code, Deel will retry delivery:\n\n| Attempt      | Delay      | Status                    |\n| ------------ | ---------- | ------------------------- |\n| 1st retry    | 1 minute   | Active                    |\n| 2nd retry    | 2 minutes  | Active                    |\n| 3rd retry    | 4 minutes  | Active                    |\n| 4th retry    | 8 minutes  | Active                    |\n| 5th retry    | 16 minutes | Active                    |\n| 6th retry    | 32 minutes | Active                    |\n| 7th retry    | 1 hour     | Active                    |\n| 8th retry    | 2 hours    | Active                    |\n| 9th retry    | 4 hours    | Active                    |\n| 10th attempt | 16 hours   | Webhook disabled if fails |\n\n> **Warning**\n>\n> After **10 consecutive failures**, the webhook subscription is automatically disabled. You'll need to re-enable it manually through the API or Developer Center.\n\n### What Counts as a Failure?\n\n* Non-2xx HTTP status code (400, 401, 403, 500, etc.)\n* Connection timeout (endpoint doesn't respond within 30 seconds)\n* Network errors or unreachable endpoint\n\n## Best Practices\n\n#### Respond quickly\n\nReturn a `200 OK` response within 30 seconds (ideally under 5 seconds).\n\n**Why?** Prevents timeouts and retry storms. Process webhooks asynchronously if needed:\n\n```javascript\napp.post('/webhooks', async (req, res) => {\n  // Immediately acknowledge\n  res.status(200).send('OK');\n\n  // Process asynchronously\n  await queue.add('process-webhook', req.body);\n});\n```\n\n#### Handle duplicate events\n\nWebhooks may be delivered more than once due to network issues or retries.\n\n**Solution:** Make your handlers idempotent by tracking processed event IDs:\n\n```javascript\nconst eventId = webhook.data.meta.event_id;\n\nif (await db.isProcessed(eventId)) {\n  return; // Already processed\n}\n\nawait processEvent(webhook);\nawait db.markProcessed(eventId);\n```\n\n#### Subscribe selectively\n\nOnly subscribe to events your application needs.\n\n**Why?** Reduces unnecessary traffic and processing. You can always add more events later.\n\n#### Implement reconciliation\n\nDon't rely solely on webhooks. Run periodic reconciliation jobs to catch any missed events:\n\n```javascript\n// Daily sync to catch any gaps\ncron.schedule('0 0 * * *', async () => {\n  const lastSync = await getLastSyncTime();\n  const updates = await deelAPI.get('/contracts', {\n    params: { updated_after: lastSync }\n  });\n  await reconcileData(updates);\n});\n```\n\n## Get Started\n\nReady to set up webhooks? Choose your path:\n\n#### [Webhooks Quickstart](/api/webhooks/quickstart)\n\nProgrammatic setup with code examples in multiple languages\n\n#### [No Code](/api/webhooks/no-code)\n\nSet up webhooks using the visual Developer Center interface",
+          "prose_chars": 6490,
+          "text_url": "https://developer.deel.com/api/webhooks/introduction.md",
+          "tier": "markdown",
+          "content_hash": "0f7d8eb340ce77d4",
+          "is_docs_host": true
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://deel.com",
+          "tier": "http",
+          "status_code": 200,
+          "outcome": "js_shell",
+          "detail": "final URL https://www.deel.com/",
+          "bytes_read": 420989,
+          "prose_chars": 302,
+          "elapsed_ms": 201,
+          "final_url": "https://www.deel.com/"
+        },
+        {
+          "url": "https://deel.io",
+          "tier": "http",
+          "status_code": 200,
+          "outcome": "empty",
+          "detail": "",
+          "bytes_read": 114,
+          "prose_chars": 0,
+          "elapsed_ms": 52,
+          "final_url": "https://deel.io"
+        },
+        {
+          "url": "https://deel.ai",
+          "tier": "http",
+          "status_code": null,
+          "outcome": "timeout",
+          "detail": "timeout",
+          "bytes_read": 0,
+          "prose_chars": 0,
+          "elapsed_ms": 4553,
+          "final_url": "https://deel.ai"
+        },
+        {
+          "url": "https://deel.app",
+          "tier": "http",
+          "status_code": 200,
+          "outcome": "empty",
+          "detail": "",
+          "bytes_read": 114,
+          "prose_chars": 0,
+          "elapsed_ms": 54,
+          "final_url": "https://deel.app"
+        },
+        {
+          "url": "https://deel.co",
+          "tier": "http",
+          "status_code": 200,
+          "outcome": "js_shell",
+          "detail": "final URL https://www.deel.com/",
+          "bytes_read": 401384,
+          "prose_chars": 98,
+          "elapsed_ms": 142,
+          "final_url": "https://www.deel.com/"
+        },
+        {
+          "url": "https://developer.deel.com/home.md",
+          "tier": "markdown",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "markdown variant of https://developer.deel.com/docs/authentication",
+          "bytes_read": 13093,
+          "prose_chars": 11062,
+          "elapsed_ms": 720,
+          "final_url": "https://developer.deel.com/home.md"
+        },
+        {
+          "url": "https://developer.deel.com/api/beta/quickstart.md",
+          "tier": "markdown",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "markdown variant of https://developer.deel.com/api/beta/quickstart",
+          "bytes_read": 3609,
+          "prose_chars": 3066,
+          "elapsed_ms": 380,
+          "final_url": "https://developer.deel.com/api/beta/quickstart.md"
+        },
+        {
+          "url": "https://developer.deel.com/api/deprecated/quickstart.md",
+          "tier": "markdown",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "markdown variant of https://developer.deel.com/api/deprecated/quickstart",
+          "bytes_read": 3615,
+          "prose_chars": 3072,
+          "elapsed_ms": 422,
+          "final_url": "https://developer.deel.com/api/deprecated/quickstart.md"
+        },
+        {
+          "url": "https://developer.deel.com/api/contractors/timesheets.md",
+          "tier": "markdown",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "markdown variant of https://developer.deel.com/api/contractors/timesheets",
+          "bytes_read": 22984,
+          "prose_chars": 18808,
+          "elapsed_ms": 417,
+          "final_url": "https://developer.deel.com/api/contractors/timesheets.md"
+        },
+        {
+          "url": "https://developer.deel.com/api/webhooks/introduction.md",
+          "tier": "markdown",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "markdown variant of https://developer.deel.com/api/webhooks/introduction",
+          "bytes_read": 8150,
+          "prose_chars": 6490,
+          "elapsed_ms": 355,
+          "final_url": "https://developer.deel.com/api/webhooks/introduction.md"
+        }
+      ],
+      "readable": true,
+      "block_reason": null,
+      "browser_tier_used": false,
+      "browser_tier_reason": "browser tier not available in this deployment: no Chromium binary and a per-request time limit below a page render. JS-only portals therefore degrade to S2/S4 with their attempted URLs listed."
+    },
+    "guide": {
+      "difficulty": {
+        "score": 1,
+        "label": "Easy",
+        "reasons": [
+          "No provider-specific review gate or extra requirement was found on the pages read."
+        ]
+      },
+      "requirements": [],
+      "gates": [],
+      "agent_can_do": [
+        "Read the provider's documentation and quote every obligation it states.",
+        "Draft the app description, scope justification and privacy-policy checklist.",
+        "Prepare the demo-video script and the reviewer-facing test instructions.",
+        "Poll the console for review status and diff the docs weekly for new gates."
+      ],
+      "human_must_do": [
+        "Create the OAuth app in the provider's console with your own account.",
+        "Accept the provider's developer agreement on behalf of the organisation.",
+        "Record the demo video and submit the app for review.",
+        "Answer reviewer questions and rotate the client secret yourself."
+      ],
+      "setup_estimate": "~15 mins"
+    },
+    "non_oauth_quote": null,
+    "facts": {
+      "numbers": [
+        "0",
+        "5"
+      ],
+      "entities": [
+        "Deel",
+        "developer.deel.com"
+      ],
+      "requirement_count": 0,
+      "gate_count": 0,
+      "wait_display": "wait not stated in docs",
+      "managed_label": "you register your own OAuth app",
+      "app_name": "Deel"
+    },
+    "summary": {
+      "text": "Deel: you register your own OAuth app. No provider-specific requirement was found in developer.deel.com documentation. No review gate was found on the pages read; stated wait: wait not stated in docs. Difficulty Easy.",
+      "verified": true,
+      "reverted": false,
+      "rejected_tokens": []
+    },
+    "trace": [
+      {
+        "stage": "resolve",
+        "detail": "the app's domain answered at deel.com (js_shell) but no readable docs were served",
+        "elapsed_ms": 5004,
+        "evidence": [
+          "deel.com"
+        ]
+      },
+      {
+        "stage": "probe",
+        "detail": "Composio toolkit 'deel' -> 200; managed OAuth: no; auth schemes: OAUTH2",
+        "elapsed_ms": 895,
+        "evidence": [
+          "https://docs.composio.dev/toolkits/deel.md"
+        ]
+      },
+      {
+        "stage": "docs",
+        "detail": "3 readable page(s) of 8 tried; block reason: none",
+        "elapsed_ms": 1146,
+        "evidence": [
+          "https://developer.deel.com/home",
+          "https://developer.deel.com/api/deprecated/quickstart",
+          "https://developer.deel.com/api/beta/quickstart"
+        ]
+      },
+      {
+        "stage": "extract",
+        "detail": "0 requirement(s), 0 gate(s), 4 candidate(s) rejected by the firewall, 6 generic-OAuth sentence(s) ignored",
+        "elapsed_ms": 12,
+        "evidence": [
+          "no_obligation",
+          "no_obligation",
+          "no_obligation",
+          "no_obligation"
+        ]
+      },
+      {
+        "stage": "review_hop",
+        "detail": "2 review page(s) read of 2 tried",
+        "elapsed_ms": 809,
+        "evidence": [
+          "https://developer.deel.com/api/contractors/timesheets",
+          "https://developer.deel.com/api/webhooks/introduction"
+        ]
+      },
+      {
+        "stage": "decide",
+        "detail": "terminal state S3 (s3 byo readable)",
+        "elapsed_ms": 0,
+        "evidence": []
+      },
+      {
+        "stage": "verify",
+        "detail": "summary accepted: every number and entity is in the fact graph",
+        "elapsed_ms": 0,
+        "evidence": []
+      }
+    ],
+    "timing": {
+      "total_ms": 7868,
+      "stages": {
+        "resolve": 5004,
+        "probe": 895,
+        "docs": 1146,
+        "extract": 12,
+        "review_hop": 809
+      }
+    },
+    "uncertainties": [
+      "Browser tier unavailable: browser tier not available in this deployment: no Chromium binary and a per-request time limit below a page render. JS-only portals therefore degrade to S2/S4 with their attempted URLs listed.",
+      "Nothing in the provider's own words described an extra requirement beyond standard OAuth; the guide says so rather than inventing one."
+    ],
+    "console_status": "console-test-pending",
+    "generated_at": "2026-12-15T13:48:13.025260Z",
+    "schema_version": "1.0"
+  }
+]

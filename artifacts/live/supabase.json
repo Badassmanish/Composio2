@@ -1,0 +1,279 @@
+[
+  {
+    "app": {
+      "raw_input": "Supabase",
+      "input_kind": "name",
+      "name": "Supabase",
+      "slug": "supabase",
+      "canonical_domain": "supabase.com",
+      "docs_hosts": [
+        "supabase.com"
+      ],
+      "allowed_roots": [
+        "supabase.com"
+      ],
+      "normalized_from": null,
+      "resolved": true,
+      "note": "resolved by domain probe to supabase.com"
+    },
+    "outcome": "S1",
+    "base_state": "S1",
+    "probe": {
+      "app_slug": "supabase",
+      "slug_checked": "supabase",
+      "url": "https://docs.composio.dev/toolkits/supabase.md",
+      "http_status": 200,
+      "managed_oauth": true,
+      "auth_schemes": [
+        "OAUTH2",
+        "APIKEY"
+      ],
+      "checked_at": "2026-12-15T13:47:59.360350Z",
+      "cache_hit": false,
+      "note": "read from the public toolkit page (markdown variant)"
+    },
+    "docs": {
+      "pages": [
+        {
+          "url": "https://supabase.com/docs/guides/auth/custom-oauth-providers",
+          "title": "Custom OAuth/OIDC Providers | Supabase Docs",
+          "text": "> Note for AI agents: For other pages, see [llms.txt](https://supabase.com/docs/llms.txt).\n\n# Custom OAuth/OIDC Providers\n\nAdd any OAuth2 or OIDC-compatible identity provider to your Supabase project\n\nCustom OAuth/OIDC providers let you integrate any standards-compliant identity provider with Supabase Auth, beyond the ones Supabase supports out of the box.\n\nEach custom provider uses a `custom:` prefix in its identifier (for example, `custom:my-idp` or `custom:github-enterprise`). This prefix distinguishes custom providers from built-in providers.\n\nThere are two provider types:\n\n- **OAuth2**: for generic OAuth2 providers where you supply the authorization, token, and userinfo endpoints manually.\n- **OIDC**: for providers that support [OpenID Connect](https://openid.net/connect/) discovery. You supply only the issuer URL and endpoints are resolved automatically.\n\nNote: Free plan projects can add up to 3 custom providers. Pro plan and above have unlimited custom providers.\n\n## Creating a provider\n\nThe create form displays a read-only **Callback URL**. Copy this URL and configure it as the redirect/callback URI in your external identity provider before completing setup.\n\n### OAuth2 provider\n\nUse an OAuth2 provider when your identity provider does not support OpenID Connect discovery. You must supply the authorization, token, and userinfo endpoint URLs explicitly.\n\n**Dashboard**\n\n1. Go to [Auth Providers](https://supabase.com/dashboard/project/_/auth/providers) in the Dashboard.\n2. Click **New Provider**. Select **Manual configuration** as the configuration method.\n3. Enter a unique identifier (must start with `custom:`, for example `custom:my-oauth-provider`).\n4. Enter the provider's **Client ID** and **Client Secret**.\n5. Enter the **Authorization URL**, **Token URL**, and **UserInfo URL**.\n6. Click **Create and enable provider**.\n\n**JavaScript**\n\n```js\nconst { data, error } = await supabase.auth.admin.customProviders.createProvider({\n  provider_type: 'oauth2',\n  identifier: 'custom:my-oauth-provider',\n  name: 'My OAuth Provider',\n  client_id: 'your-client-id',\n  client_secret: 'your-client-secret',\n  authorization_url: 'https://provider.example.com/oauth/authorize',\n  token_url: 'https://provider.example.com/oauth/token',\n  userinfo_url: 'https://provider.example.com/oauth/userinfo',\n  scopes: ['profile', 'email'],\n})\n```\n\n### OIDC provider\n\nUse an OIDC provider when your identity provider supports OpenID Connect. Supply the `issuer` URL and the discovery document, JWKS, and endpoints are resolved automatically.\n\n**Dashboard**\n\n1. Go to [Auth Providers](https://supabase.com/dashboard/project/_/auth/providers) in the Dashboard.\n2. Click **New Provider**. Select **Auto-discovery (OIDC)** as the configuration method.\n3. Enter a unique identifier (must start with `custom:`, for example `custom:my-regional-provider`).\n4. Enter the provider's **Client ID** and **Client Secret**.\n5. Enter the **Issuer URL**. The discovery document and endpoints are resolved automatically.\n6. Click **Create and enable provider**.\n\n**JavaScript**\n\n```js\nconst { data, error } = await supabase.auth.admin.customProviders.createProvider({\n  provider_type: 'oidc',\n  identifier: 'custom:my-regional-provider',\n  name: 'Regional Provider',\n  client_id: 'your-client-id',\n  client_secret: 'your-client-secret',\n  issuer: 'https://auth.example.com',\n  scopes: ['openid', 'profile', 'email'],\n})\n```\n\nOIDC providers have the following automatic behavior:\n\n- The discovery document is fetched from `{issuer}/.well-known/openid-configuration` (or from `discovery_url` if set).\n- The `openid` scope is always included. It is automatically added if missing from the `scopes` array.\n- ID tokens are verified against the provider's JWKS (fetched from the discovery document's `jwks_uri`).\n\n## Provider identifiers\n\nEvery custom provider identifier must start with the `custom:` prefix. Identifiers are 2\u201350 characters, lowercase alphanumeric with hyphens and colons allowed. Examples:\n\n- `custom:my-provider`\n- `custom:github-enterprise`\n\n## User sign-in\n\nOnce a custom provider is created and enabled, users sign in via the standard OAuth authorize endpoint:\n\n```\nGET https://your-project.supabase.co/auth/v1/authorize?provider=custom:my-provider\n```\n\nOr using the Supabase client libraries:\n\n**JavaScript**\n\n```js\nconst { data, error } = await supabase.auth.signInWithOAuth({\n  provider: 'custom:my-provider',\n})\n```\n\n**Flutter**\n\n```dart\nawait supabase.auth.signInWithOAuth(\n  OAuthProvider('custom:my-provider'),\n);\n```\n\n**Swift**\n\n```swift\ntry await supabase.auth.signInWithOAuth(\n  provider: \"custom:my-provider\",\n  redirectTo: URL(string: \"my-custom-scheme://my-app-host\")\n)\n```\n\n**Kotlin**\n\n```kotlin\nsupabase.auth.signInWith(CustomProvider(\"custom:my-provider\"))\n```\n\n## Managing providers\n\n### List providers\n\n**Dashboard**\n\nGo to [Auth Providers](https://supabase.com/dashboard/project/_/auth/providers) in the Dashboard. All custom providers are listed under **Custom OAuth Providers**.\n\n**JavaScript**\n\n```js\n// List all custom providers\nconst { data, error } = await supabase.auth.admin.customProviders.listProviders()\n\n// Filter by provider type\nconst { data, error } = await supabase.auth.admin.customProviders.listProviders({\n  type: 'oidc',\n})\n```\n\n### Update a provider\n\nUpdate any provider fields except `provider_type` and `identifier`. Only provided fields are changed (partial update). To rotate a client secret, update only the `client_secret` field.\n\n**Dashboard**\n\n1. Go to [Auth Providers](https://supabase.com/dashboard/project/_/auth/providers) in the Dashboard.\n2. Click the three-dot menu (\u22ee) next to the provider and select **Update**.\n3. Modify the fields you want to change.\n4. Click **Update provider**.\n\n**JavaScript**\n\n```js\nconst { data, error } = await supabase.auth.admin.customProviders.updateProvider(\n  'custom:my-provider',\n  {\n    name: 'Updated Provider Name',\n    scopes: ['profile', 'email', 'groups'],\n    enabled: false,\n  }\n)\n```\n\n### Delete a provider\n\n**Dashboard**\n\n1. Go to [Auth Providers](https://supabase.com/dashboard/project/_/auth/providers) in the Dashboard.\n2. Click the three-dot menu (\u22ee) next to the provider and select **Delete**.\n3. Confirm the deletion.\n\n**JavaScript**\n\n```js\nconst { data, error } =\n  await supabase.auth.admin.customProviders.deleteProvider('custom:my-provider')\n```\n\n## Advanced configuration\n\n### PKCE\n\nPKCE (Proof Key for Code Exchange) is enabled by default (`pkce_enabled: true`) for all custom providers. The auth server automatically generates a code challenge and verifier during the authorization flow, protecting against authorization code interception attacks. This is handled entirely server-side, no client-side PKCE logic is needed.\n\nTo disable PKCE for a specific provider, set `pkce_enabled: false` when creating or updating it. This is not recommended unless the identity provider does not support PKCE.\n\n### Authorization params\n\nExtra query parameters appended to the provider's authorization URL during the OAuth flow. All values must be strings.\n\n```json\n{\n  \"prompt\": \"consent\",\n  \"access_type\": \"offline\",\n  \"login_hint\": \"user@example.com\"\n}\n```\n\nThe following reserved parameters are managed by the auth server and cannot be overridden: `client_id`, `client_secret`, `redirect_uri`, `response_type`, `state`, `code_challenge`, `code_challenge_method`, `code_verifier`, `nonce`.\n\n### Multi-platform apps\n\nIf your app uses different client IDs for different platforms (for example, web vs mobile), use `acceptable_client_ids` to list additional client IDs that should be accepted for audience validation in OIDC ID tokens:\n\n```js\nconst { data, error } = await supabase.auth.admin.customProviders.createProvider({\n  provider_type: 'oidc',\n  identifier: 'custom:multi-platform-app',\n  name: 'Multi-Platform App',\n  client_id: 'web-client-id',\n  client_secret: 'your-client-secret',\n  issuer: 'https://app.example.com',\n  scopes: ['openid', 'profile', 'email'],\n  acceptable_client_ids: ['ios-client-id', 'android-client-id'],\n})\n```\n\n### Email-optional providers\n\nBy default, providers must return an email address. Set `email_optional` to `true` when creating or updating a provider to allow sign-in without an email. This applies to both OAuth2 and OIDC providers.\n\n### OIDC-specific options\n\n| Field              | Type     | Default | Description                                                                           |\n| ------------------ | -------- | ------- | ------------------------------------------------------------------------------------- |\n| `discovery_url`    | `string` | `null`  | Override the discovery document URL if the provider uses a non-standard location.     |\n| `skip_nonce_check` | `bool`   | `false` | Skip nonce validation on ID tokens. Use only for providers that do not support nonce. |\n\n## Error reference\n\n| Error code                   | HTTP status | Description                                                                                |\n| ---------------------------- | ----------- | ------------------------------------------------------------------------------------------ |\n| `validation_failed`          | 400         | Invalid parameters: missing required fields, bad format, reserved params, or invalid URLs. |\n| `conflict`                   | 400         | A provider with the same identifier already exists.                                        |\n| `over_custom_provider_quota` | 400         | Maximum number of custom providers reached.                                                |\n| `custom_provider_not_found`  | 404         | No provider exists with the given identifier.                                              |\n",
+          "prose_chars": 8059,
+          "text_url": "https://supabase.com/docs/guides/auth/custom-oauth-providers.md",
+          "tier": "markdown",
+          "content_hash": "fc64c47afe40895a",
+          "is_docs_host": true
+        },
+        {
+          "url": "https://supabase.com/docs/guides/auth/oauth-server/mcp-authentication",
+          "title": "Model Context Protocol (MCP) Authentication | Supabase Docs",
+          "text": "> Note for AI agents: For other pages, see [llms.txt](https://supabase.com/docs/llms.txt).\n\n# Model Context Protocol (MCP) Authentication\n\nIntegrate Supabase Auth with MCP servers to authenticate AI agents using your existing user base\n\nThe Model Context Protocol (MCP) is an open standard for connecting AI agents and LLM tools to data sources and services. You can give your own app an MCP server that runs on Supabase and uses Supabase Auth's OAuth 2.1 capabilities to authenticate AI agents as your existing users. This page covers the authentication side. For the end-to-end walkthrough, including the Edge Function that hosts the server, see [Deploy MCP servers](https://supabase.com/docs/guides/ai-tools/byo-mcp).\n\n## Why use Supabase Auth for MCP?\n\nWhen building MCP servers that connect to your Supabase project, you can use your existing Supabase Auth infrastructure to authenticate AI agents:\n\n- **Use your existing user base** - No need to create separate authentication systems; AI agents authenticate as your existing users\n- **Standards-compliant OAuth 2.1** - Full implementation with PKCE that MCP clients expect\n- **Automatic discovery** - MCP clients auto-configure using Supabase's discovery endpoints\n- **Dynamic client registration** - MCP clients can register themselves automatically with your project\n- **Row Level Security** - Your existing RLS policies automatically apply to MCP clients\n- **User authorization** - Users explicitly approve AI agent access through your authorization flow\n- **Token management** - Automatic refresh token rotation and expiration handled by Supabase\n\n## How MCP authentication works\n\nWhen you build an MCP server that connects to your Supabase project, authentication flows through Supabase Auth:\n\n1. **Discovery**: The MCP client fetches your OAuth configuration from Supabase's discovery endpoint\n2. **Registration** (optional): The client registers itself as an OAuth client in your Supabase project\n3. **Authorization**: User is redirected to your authorization endpoint to approve the AI tool's access\n4. **Token exchange**: Supabase issues access and refresh tokens for the authenticated user\n5. **Authenticated access**: The MCP server can now make requests to your Supabase APIs on behalf of the user\n\nWith Supabase Auth, your MCP server can authenticate AI agents using your existing user accounts without building a separate authentication system.\n\nNote: MCP authentication has no separate charge. AI agents authenticate as your existing users, so their sign-ins count toward your project's [Monthly Active Users (MAUs)](https://supabase.com/docs/guides/platform/manage-your-usage/monthly-active-users). Supabase counts MAUs per distinct user, so multiple agents or MCP clients acting for the same user count as one MAU.\n\n## Prerequisites\n\nBefore setting up MCP authentication:\n\n- [Enable OAuth 2.1 server](https://supabase.com/docs/guides/auth/oauth-server/getting-started) in your Supabase project\n- Build an [authorization UI](https://supabase.com/docs/guides/auth/oauth-server/getting-started#build-your-authorization-ui)\n- (Optional) Enable dynamic client registration\n\n## Setting up your MCP server\n\nConfigure your MCP server to use your Supabase Auth server:\n\n```\nhttps://<project-ref>.supabase.co/auth/v1\n```\n\nReplace `<project-ref>` with your project reference ID from the Supabase dashboard.\n\nMCP clients will automatically discover your OAuth configuration from:\n\n```\nhttps://<project-ref>.supabase.co/.well-known/oauth-authorization-server/auth/v1\n```\n\n### OAuth client setup\n\nDepending on your MCP server implementation, you have two options:\n\n- **Pre-register an OAuth client** - Manually register your client by following the [Register an OAuth client](https://supabase.com/docs/guides/auth/oauth-server/getting-started#register-an-oauth-client) guide and use the client credentials in your MCP server\n- **Dynamic client registration** - Enable this in **Authentication** > **OAuth Server** in your Supabase dashboard to allow MCP clients to register themselves automatically without manual intervention\n\nCaution: Dynamic registration allows any MCP client to register with your project. Consider:\n\n- Requiring user approval for all clients\n- Monitoring registered clients regularly\n- Validating redirect URIs are from trusted domains\n\n## Building an MCP server with Supabase Auth\n\nWhen building your own MCP server, integrate with Supabase Auth to authenticate AI agents as your existing users and apply your RLS policies.\n\nOn Supabase Edge Functions, or any runtime with a `fetch`-style handler, [`@supabase/server`](https://supabase.com/docs/reference/server/introduction) does the OAuth plumbing for you. `withOAuthProtectedResource()` publishes the protected resource metadata and the `WWW-Authenticate` challenge that MCP clients use to find your Auth server; `withSupabase({ auth: 'user' })` verifies the token and gives your tools a client scoped to that user:\n\n```ts\nimport { pipeline } from 'npm:@supabase/middleware@1'\nimport { withOAuthProtectedResource, withSupabase } from 'npm:@supabase/server@1'\n\nDeno.serve(\n  pipeline(\n    [withOAuthProtectedResource(), withSupabase({ auth: 'user' })],\n    async (req, { supabase }) => {\n      // supabase is scoped to the signed-in user; hand it to your MCP tools\n      return mcpHandler(req, supabase)\n    }\n  )\n)\n```\n\nThe [MCP Server block](https://supabase.com/library/docs/headless/mcp) in the Supabase Library packages this as an installable Edge Function, and the [OAuth Consent block](https://supabase.com/library/docs/nextjs/oauth-consent) provides the consent screen. See [Deploy MCP servers](https://supabase.com/docs/guides/ai-tools/byo-mcp) for the full setup.\n\nNote: **Looking for an easier way to build MCP servers?**\n\n[FastMCP](https://gofastmcp.com) provides a streamlined way to build MCP servers with built-in Supabase Auth integration. FastMCP handles OAuth configuration, token management, and authentication flows automatically, letting you focus on building your AI agent's functionality. Check out their [Supabase integration guide](https://gofastmcp.com/integrations/supabase#supabase-fastmcp) to get started.\n\n## Handling MCP tokens in your application\n\nWhen your MCP server makes requests to your Supabase APIs on behalf of authenticated users, it will send access tokens issued by Supabase Auth, like any other OAuth client.\n\n### Validating MCP tokens\n\nUse the same token validation as other OAuth clients.\n\nSee [Token Security & RLS](https://supabase.com/docs/guides/auth/oauth-server/token-security) for more examples.\n\n## Security considerations\n\n### User approval\n\nAlways require explicit user approval for MCP clients:\n\n- Show clear information about what the AI agent can access\n- Display the client name and description\n- List the scopes being requested\n- Provide an option to deny access\n- Allow users to revoke access later\n\n## Troubleshooting\n\n### MCP client can't discover OAuth configuration\n\n**Problem**: Client shows \"OAuth discovery failed\" or similar error.\n\n**Solutions**:\n\n- Verify OAuth 2.1 is enabled in your project\n- Check that `/.well-known/oauth-authorization-server` returns valid JSON\n- Ensure your project URL is accessible\n\n### Dynamic registration fails\n\n**Problem**: Client receives 403 or 404 on registration endpoint.\n\n**Solutions**:\n\n- Enable dynamic client registration in project settings\n- Verify redirect URIs are valid, complete URLs (protocol, domain, path, and port)\n- Check for rate limiting on registration endpoint\n\n### Token exchange fails\n\n**Problem**: Client receives \"invalid\\_grant\" error.\n\n**Solutions**:\n\n- Verify authorization code hasn't expired (10 minutes)\n- Ensure code verifier matches code challenge\n- Check that redirect URI exactly matches registration\n- Confirm client\\_id is correct\n\n### RLS policies block MCP access\n\n**Problem**: MCP client can't access data despite valid token.\n\n**Solutions**:\n\n- Check RLS policies include the MCP client's `client_id`\n- Verify user has necessary permissions\n- Test with secret key to isolate RLS issues\n- Review [Token Security guide](https://supabase.com/docs/guides/auth/oauth-server/token-security)\n\n## Next steps\n\n- [Secure with RLS](https://supabase.com/docs/guides/auth/oauth-server/token-security) - Create granular policies for MCP clients\n- [OAuth flows](https://supabase.com/docs/guides/auth/oauth-server/oauth-flows) - Deep dive into OAuth implementation\n- [MCP Specification](https://modelcontextprotocol.io/docs) - Official MCP documentation\n",
+          "prose_chars": 7339,
+          "text_url": "https://supabase.com/docs/guides/auth/oauth-server/mcp-authentication.md",
+          "tier": "markdown",
+          "content_hash": "2db09781e3153d5e",
+          "is_docs_host": true
+        },
+        {
+          "url": "https://supabase.com/docs/guides/auth",
+          "title": "Auth | Supabase Docs",
+          "text": "> Note for AI agents: For other pages, see [llms.txt](https://supabase.com/docs/llms.txt).\n\n# Auth\n\nUse Supabase to authenticate and authorize your users.\n\nSupabase Auth makes it easy to implement authentication and authorization in your app. We provide client SDKs, API endpoints, and [pre-built web UI components](https://supabase.com/library?category=Authentication) to help you create and manage users.\n\nYour users can use many popular Auth methods, including [password](https://supabase.com/docs/guides/auth/passwords), [magic link](https://supabase.com/docs/guides/auth/auth-email-passwordless#with-magic-link), [one-time password (OTP)](https://supabase.com/docs/guides/auth/auth-email-passwordless#with-otp), [social sign-in](https://supabase.com/docs/guides/auth/social-sign-in), and [single sign-on (SSO)](https://supabase.com/docs/guides/auth/enterprise-sso).\n\n## About authentication and authorization\n\nAuthentication and authorization are the core responsibilities of any Auth system.\n\n- **Authentication** means checking that a user is who they say they are.\n- **Authorization** means checking what resources a user is allowed to access.\n\nSupabase Auth uses [JSON Web Tokens (JWTs)](https://supabase.com/docs/guides/auth/jwts) for authentication. For a complete reference of all JWT fields, see the [JWT Fields Reference](https://supabase.com/docs/guides/auth/jwt-fields). Auth integrates with Supabase's database features, making it easy to use [Row Level Security (RLS)](https://supabase.com/docs/guides/database/postgres/row-level-security) for authorization.\n\n## The Supabase ecosystem\n\nYou can use Supabase Auth as a standalone product, but it's also built to integrate with the Supabase ecosystem.\n\nAuth uses your project's Postgres database under the hood, storing user data and other Auth information in a special schema. You can connect this data to your own tables using triggers and foreign key references.\n\nAuth also enables access control to your database's automatically generated [REST API](https://supabase.com/docs/guides/api). When using Supabase SDKs, your data requests are automatically sent with the user's Auth Token. The Auth Token scopes database access on a row-by-row level when used along with [RLS policies](https://supabase.com/docs/guides/database/postgres/row-level-security).\n\n## Get started\n\nStart here if you're new to Supabase Auth:\n\n- **[Auth with email and password](https://supabase.com/docs/guides/auth/passwords):** Sign up and sign in users with email and password.\n- **[Server-side rendering](https://supabase.com/docs/guides/auth/server-side):** Create a Supabase client for SSR frameworks like Next.js and SvelteKit.\n- **[Which package to use](https://supabase.com/docs/guides/auth/choosing-a-server-package):** supabase-js vs @supabase/ssr vs @supabase/server \u2014 which to use on the server.\n- **[Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security):** Use RLS policies to authorize data access from the client.\n\n## Providers\n\nSupabase Auth works with many popular Auth methods, including social sign-in and phone sign-in with third-party providers. See the following sections for a list of supported third-party providers.\n\n### Social sign-in\n\n- [Apple](/docs/guides/auth/social-sign-in/auth-apple)\n- [Azure (Microsoft)](/docs/guides/auth/social-sign-in/auth-azure)\n- [Bitbucket](/docs/guides/auth/social-sign-in/auth-bitbucket)\n- [Discord](/docs/guides/auth/social-sign-in/auth-discord)\n- [Facebook](/docs/guides/auth/social-sign-in/auth-facebook)\n- [Figma](/docs/guides/auth/social-sign-in/auth-figma)\n- [GitHub](/docs/guides/auth/social-sign-in/auth-github)\n- [GitLab](/docs/guides/auth/social-sign-in/auth-gitlab)\n- [Google](/docs/guides/auth/social-sign-in/auth-google)\n- [Kakao](/docs/guides/auth/social-sign-in/auth-kakao)\n- [Keycloak](/docs/guides/auth/social-sign-in/auth-keycloak)\n- [LinkedIn](/docs/guides/auth/social-sign-in/auth-linkedin)\n- [Notion](/docs/guides/auth/social-sign-in/auth-notion)\n- [Slack](/docs/guides/auth/social-sign-in/auth-slack)\n- [Spotify](/docs/guides/auth/social-sign-in/auth-spotify)\n- [Twitter](/docs/guides/auth/social-sign-in/auth-twitter)\n- [Twitch](/docs/guides/auth/social-sign-in/auth-twitch)\n- [WorkOS](/docs/guides/auth/social-sign-in/auth-workos)\n- [Zoom](/docs/guides/auth/social-sign-in/auth-zoom)\n\nNote: To add a provider that isn't listed, use [Custom OAuth/OIDC Providers](https://supabase.com/docs/guides/auth/custom-oauth-providers). It works with any OAuth2 or OIDC-compatible identity provider.\n\n### Phone sign-in\n\n- [MessageBird](/docs/guides/auth/phone-login?showSmsProvider=MessageBird)\n- [Twilio](/docs/guides/auth/phone-login?showSmsProvider=Twilio)\n- [Vonage](/docs/guides/auth/phone-login?showSmsProvider=Vonage)\n\n## Pricing\n\nCharges apply to Monthly Active Users (MAU), Monthly Active Third-Party Users (Third-Party MAU), and Monthly Active SSO Users (SSO MAU) and Advanced MFA Add-ons. For a detailed breakdown of how these charges are calculated, refer to the following pages.\n\n- **[Pricing MAU](https://supabase.com/docs/guides/platform/manage-your-usage/monthly-active-users):** How MAU usage is measured and billed.\n- **[Pricing Third-Party MAU](https://supabase.com/docs/guides/platform/manage-your-usage/monthly-active-users-third-party):** How third-party auth MAU is measured and billed.\n- **[Pricing SSO MAU](https://supabase.com/docs/guides/platform/manage-your-usage/monthly-active-users-sso):** How SSO MAU usage is measured and billed.\n- **[Advanced MFA - Phone](https://supabase.com/docs/guides/platform/manage-your-usage/advanced-mfa-phone):** How Advanced MFA Phone add-on usage is measured and billed.\n\n## Next steps\n\nOnce you've covered the basics, these guides help with other use cases and features:\n\n- **[Email (Magic link or OTP)](https://supabase.com/docs/guides/auth/auth-email-passwordless):** Sign up and sign in users with a Magic Link or email OTP instead of a password.\n- **[Enterprise SSO](https://supabase.com/docs/guides/auth/enterprise-sso):** Add Single Sign-On for enterprise applications with SAML 2.0.\n- **[User sessions](https://supabase.com/docs/guides/auth/sessions):** Control session lifetime, refresh tokens, and multi-device sign-in behavior.\n- **[Third-party auth](https://supabase.com/docs/guides/auth/third-party/overview):** Use Clerk, Auth0, Firebase Auth, Cognito, or WorkOS JWTs with Supabase APIs.\n- **[Multi-factor authentication](https://supabase.com/docs/guides/auth/auth-mfa):** Add a second factor to user sign-in with TOTP or phone.\n- **[JWTs](https://supabase.com/docs/guides/auth/jwts):** Understand how Supabase Auth issues and validates JWTs.\n- **[Auth Hooks](https://supabase.com/docs/guides/auth/auth-hooks):** Customize Auth behavior with Postgres functions at key lifecycle points.\n",
+          "prose_chars": 6151,
+          "text_url": "https://supabase.com/docs/guides/auth.md",
+          "tier": "markdown",
+          "content_hash": "8f32ab114236593d",
+          "is_docs_host": true
+        },
+        {
+          "url": "https://supabase.com/docs/guides/auth/auth-hooks/mfa-verification-hook",
+          "title": "MFA Verification Hook | Supabase Docs",
+          "text": "> Note for AI agents: For other pages, see [llms.txt](https://supabase.com/docs/llms.txt).\n\n# MFA Verification Hook\n\nYou can add additional checks to the [Supabase MFA implementation](https://supabase.com/docs/guides/auth/auth-mfa) with hooks. For example, you can:\n\n- Limit the number of verification attempts performed over a period of time.\n- Sign out users who have too many invalid verification attempts.\n- Count, rate limit, or ban sign-ins.\n\n**Inputs**\n\nSupabase Auth will send a payload containing these fields to your hook:\n\n| Field         | Type      | Description                                                                                                                       |\n| ------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------- |\n| `factor_id`   | `string`  | Unique identifier for the MFA factor being verified                                                                               |\n| `factor_type` | `string`  | `totp` or `phone`                                                                                                                 |\n| `user_id`     | `string`  | Unique identifier for the user                                                                                                    |\n| `valid`       | `boolean` | Whether the verification attempt was valid. For TOTP, this means that the six digit code was correct (true) or incorrect (false). |\n\n**JSON**\n\n```json\n{\n  \"factor_id\": \"6eab6a69-7766-48bf-95d8-bd8f606894db\",\n  \"user_id\": \"3919cb6e-4215-4478-a960-6d3454326cec\",\n  \"valid\": true\n}\n```\n\n**JSON Schema**\n\n```json\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"user_id\": {\n      \"type\": \"string\",\n      \"x-faker\": \"random.uuid\"\n    },\n    \"valid\": {\n      \"type\": \"boolean\",\n      \"x-faker\": \"random.boolean\"\n    }\n  },\n  \"required\": [\"user_id\", \"valid\"]\n}\n```\n\n**Outputs**\n\nReturn this if your hook processed the input without errors.\n\n| Field      | Type     | Description                                                                                                                                                                                                           |\n| ---------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `decision` | `string` | The decision on whether to allow authentication to move forward. Use `reject` to deny the verification attempt and log the user out of all active sessions. Use `continue` to use the default Supabase Auth behavior. |\n| `message`  | `string` | The message to show the user if the decision was `reject`.                                                                                                                                                            |\n\n```json\n{\n  \"decision\": \"reject\",\n  \"message\": \"You have exceeded maximum number of MFA attempts.\"\n}\n```\n\n**SQL**\n\n**Limit failed MFA verification attempts**\n\nYour company requires that a user can input an incorrect MFA Verification code no more than once every 2 seconds.\n\nCreate a table to record the last time a user had an incorrect MFA verification attempt for a factor.\n\n```sql\ncreate table public.mfa_failed_verification_attempts (\n  user_id uuid not null,\n  factor_id uuid not null,\n  last_failed_at timestamp not null default now(),\n  primary key (user_id, factor_id)\n);\n```\n\nCreate a hook to read and write information to this table. For example:\n\n```sql\ncreate function public.hook_mfa_verification_attempt(event jsonb)\n  returns jsonb\n  language plpgsql\nas $$\n  declare\n    last_failed_at timestamp;\n  begin\n    if event->'valid' is true then\n      -- code is valid, accept it\n      return jsonb_build_object('decision', 'continue');\n    end if;\n\n    select last_failed_at into last_failed_at\n      from public.mfa_failed_verification_attempts\n      where\n        user_id = event->'user_id'\n          and\n        factor_id = event->'factor_id';\n\n    if last_failed_at is not null and now() - last_failed_at < interval '2 seconds' then\n      -- last attempt was done too quickly\n      return jsonb_build_object(\n        'error', jsonb_build_object(\n          'http_code', 429,\n          'message',   'Please wait a moment before trying again.'\n        )\n      );\n    end if;\n\n    -- record this failed attempt\n    insert into public.mfa_failed_verification_attempts\n      (\n        user_id,\n        factor_id,\n        last_failed_at\n      )\n      values\n      (\n        event->'user_id',\n        event->'factor_id',\n        now()\n      )\n      on conflict do update\n        set last_failed_at = now();\n\n    -- finally let Supabase Auth do the default behavior for a failed attempt\n    return jsonb_build_object('decision', 'continue');\n  end;\n$$;\n\n-- Assign appropriate permissions and revoke access\ngrant all\n  on table public.mfa_failed_verification_attempts\n  to supabase_auth_admin;\n\nrevoke all\n  on table public.mfa_failed_verification_attempts\n  from authenticated, anon, public;\n```\n",
+          "prose_chars": 3501,
+          "text_url": "https://supabase.com/docs/guides/auth/auth-hooks/mfa-verification-hook.md",
+          "tier": "markdown",
+          "content_hash": "36f41a2332fe81eb",
+          "is_docs_host": true
+        },
+        {
+          "url": "https://supabase.com/docs/guides/auth/auth-hooks/password-verification-hook",
+          "title": "Password Verification Hook | Supabase Docs",
+          "text": "> Note for AI agents: For other pages, see [llms.txt](https://supabase.com/docs/llms.txt).\n\n# Password Verification Hook\n\nYour company wishes to increase security beyond the requirements of the default password implementation in order to fulfill security or compliance requirements. You plan to track the status of a password sign-in attempt and take action via an email or a restriction on sign-ins where necessary.\n\nAs this hook runs on unauthenticated requests, malicious users can abuse the hook by calling it multiple times. Pay extra care when using the hook as you can unintentionally block legitimate users from accessing your application.\n\nCheck if a password is valid prior to taking any additional action to ensure the user is legitimate. Where possible, send an email or notification instead of blocking the user.\n\n**Inputs**\n\n| Field     | Type      | Description                                                                                     |\n| --------- | --------- | ----------------------------------------------------------------------------------------------- |\n| `user_id` | `string`  | Unique identifier for the user attempting to sign in. Correlate this to the `auth.users` table. |\n| `valid`   | `boolean` | Whether the password verification attempt was valid.                                            |\n\n**JSON**\n\n```json\n{\n  \"user_id\": \"3919cb6e-4215-4478-a960-6d3454326cec\",\n  \"valid\": true\n}\n```\n\n**JSON Schema**\n\n```json\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"user_id\": {\n      \"type\": \"string\",\n      \"x-faker\": \"random.uuid\"\n    },\n    \"valid\": {\n      \"type\": \"boolean\",\n      \"x-faker\": \"random.boolean\"\n    }\n  },\n  \"required\": [\"user_id\", \"valid\"]\n}\n```\n\n**Outputs**\n\nReturn these only if your hook processed the input without errors.\n\n| Field                | Type      | Description                                                                                                                                                                                                            |\n| -------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `decision`           | `string`  | The decision on whether to allow authentication to move forward. Use `reject` to deny the verification attempt and sign out the user of all active sessions. Use `continue` to use the default Supabase Auth behavior. |\n| `message`            | `string`  | The message to show the user if the decision was `reject`.                                                                                                                                                             |\n| `should_logout_user` | `boolean` | Whether to sign out the user if a `reject` decision is issued. Has no effect when a `continue` decision is issued.                                                                                                     |\n\n```json\n{\n  \"decision\": \"reject\",\n  \"message\": \"You have exceeded maximum number of password sign-in attempts.\",\n  \"should_logout_user\": \"false\"\n}\n```\n\n**SQL**\n\n**Limit failed password verification attempts**\n\nAs part of new security measures within the company, users can only input an incorrect password every 10 seconds and not more than that. You want to write a hook to enforce this.\n\nCreate a table to record each user's last incorrect password verification attempt.\n\n```sql\ncreate table public.password_failed_verification_attempts (\n  user_id uuid not null,\n  last_failed_at timestamp not null default now(),\n  primary key (user_id)\n);\n```\n\nCreate a hook to read and write information to this table. For example:\n\n```sql\ncreate function public.hook_password_verification_attempt(event jsonb)\nreturns jsonb\nlanguage plpgsql\nas $$\n  declare\n    last_failed_at timestamp;\n  begin\n    if event->'valid' is true then\n      -- password is valid, accept it\n      return jsonb_build_object('decision', 'continue');\n    end if;\n\n    select last_failed_at into last_failed_at\n      from public.password_failed_verification_attempts\n      where\n        user_id = event->'user_id';\n\n    if last_failed_at is not null and now() - last_failed_at < interval '10 seconds' then\n      -- last attempt was done too quickly\n      return jsonb_build_object(\n        'error', jsonb_build_object(\n          'http_code', 429,\n          'message',   'Please wait a moment before trying again.'\n        )\n      );\n    end if;\n\n    -- record this failed attempt\n    insert into public.password_failed_verification_attempts\n      (\n        user_id,\n        last_failed_at\n      )\n      values\n      (\n        event->'user_id',\n        now()\n      )\n      on conflict do update\n        set last_failed_at = now();\n\n    -- finally let Supabase Auth do the default behavior for a failed attempt\n    return jsonb_build_object('decision', 'continue');\n  end;\n$$;\n\n-- Assign appropriate permissions\ngrant all\n  on table public.password_failed_verification_attempts\n  to supabase_auth_admin;\n\nrevoke all\n  on table public.password_failed_verification_attempts\n  from authenticated, anon, public;\n```\n\n**Send email notification on failed password attempts**\n\nYou can notify a user via email instead of blocking the user. To do so, make use of [Supabase Vault](https://supabase.com/docs/guides/database/vault) to store the API Key of our mail provider and use [`pg_net`](https://supabase.com/docs/guides/database/extensions/pg_net) to send an HTTP request to our email provider to send the email. Ensure that you have configured a sender signature for the email account which you are sending emails from.\n\nFirst, create a table to track sign in attempts.\n\n```sql\ncreate table public.password_sign_in_attempts (\n  user_id uuid not null,\n  attempt_id uuid not null,\n  last_attempt_at timestamp not null default now(),\n  attempt_successful boolean not null,\n  primary key (user_id, attempt_id)\n);\n```\n\nNext, store the API key of our email API provider:\n\n```sql\nselect vault.create_secret('my_api_key', 'my_api_key_name', 'description_of_my_api_key');\n```\n\nCreate the hook:\n\n```sql\ncreate or replace function public.hook_notify_user_on_failed_attempts(event jsonb)\nreturns jsonb\nlanguage plpgsql\nas $$\n  declare\n    user_id uuid;\n    server_token text;\n    user_email_address text;\n    email_body jsonb;\n    response_id int; -- Variable to store the response ID\n    http_code int;\n    error_message jsonb;\n    attempt_count int;\n    max_attempts int := 5; -- Set the threshold for failed attempts\n  begin\n    user_id := (event->>'user_id')::uuid;\n\n    -- Record the attempt\n    insert into public.password_sign_in_attempts (user_id, attempt_id, last_attempt_at, attempt_successful)\n    values (user_id, (event->>'attempt_id')::uuid, now(), (event->>'valid')::boolean)\n    on conflict (user_id, attempt_id)\n    do update set last_attempt_at = now(), attempt_successful = (event->>'valid')::boolean;\n\n    -- Check failed attempts and fetch user email\n    select count(*), u.email into attempt_count, user_email_address\n    from public.password_sign_in_attempts a\n    join auth.users u on a.user_id = u.id\n    where a.user_id = user_id and attempt_successful = false and last_attempt_at > (now() - interval '1 day');\n\n    -- Notify user if the number of failed attempts exceeds the threshold\n    if attempt_count >= max_attempts then\n      -- Fetch the server token\n      select decrypted_secret into server_token from vault.decrypted_secrets where name = 'my_api_key_name';\n\n      -- Prepare the email body\n      email_body := format('{\n        \"from\": \"yoursenderemail@example.com\",\n        \"to\": \"%s\",\n        \"subject\": \"Security Alert: Repeated Login Attempts Detected\",\n        \"textbody\": \"We have detected repeated login attempts for your account. If this was not you, please secure your account.\",\n        \"htmlbody\": \"<html><body><strong>Security Alert:</strong> We have detected repeated login attempts for your account. If this was not you, please secure your account.</body></html>\",\n        \"messagestream\": \"outbound\"\n      }', user_email_address)::jsonb;\n\n      -- Perform the HTTP POST request using Postmark\n      select id into response_id from net.http_post(\n        'https://api.youremailprovider.com/email',\n        email_body,\n        'application/json',\n        array['Accept: application/json', 'X-Postmark-Server-Token: ' || server_token]\n      );\n\n      -- Fetch the response from net._http_response using the obtained id\n      select status_code, content into http_code, error_message from net._http_response where id = response_id;\n\n      -- Handle email sending errors\n      if http_code is null or (http_code < 200 or http_code >= 300) then\n        return jsonb_build_object(\n          'error', jsonb_build_object(\n            'http_code', coalesce(http_code, 0),\n            'message', coalesce(error_message ->> 'message', 'error sending email')\n          )\n        );\n      end if;\n    end if;\n\n    -- Continue with default behavior\n    return jsonb_build_object('decision', 'continue');\n  end;\n$$;\n\n-- Assign appropriate permissions\ngrant execute\n  on function public.hook_notify_user_on_failed_attempts\n  to supabase_auth_admin;\n\nrevoke execute\n  on function public.hook_notify_user_on_failed_attempts\n  from authenticated, anon, public;\n\ngrant all\n  on table public.password_sign_in_attempts\n  to supabase_auth_admin;\n\nrevoke all\n  on table public.password_sign_in_attempts\n  from authenticated, anon, public;\n```\n",
+          "prose_chars": 7207,
+          "text_url": "https://supabase.com/docs/guides/auth/auth-hooks/password-verification-hook.md",
+          "tier": "markdown",
+          "content_hash": "87cb8273e04b23c9",
+          "is_docs_host": true
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://supabase.com/index.md",
+          "tier": "markdown",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "markdown variant of https://supabase.com",
+          "bytes_read": 5212,
+          "prose_chars": 4096,
+          "elapsed_ms": 349,
+          "final_url": "https://supabase.com/index.md"
+        },
+        {
+          "url": "https://supabase.com/docs/guides/auth.md",
+          "tier": "markdown",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "markdown variant of https://supabase.com/docs/guides/auth",
+          "bytes_read": 6814,
+          "prose_chars": 6151,
+          "elapsed_ms": 216,
+          "final_url": "https://supabase.com/docs/guides/auth.md"
+        },
+        {
+          "url": "https://supabase.com/docs/guides/auth/oauth-server/mcp-authentication.md",
+          "tier": "markdown",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "markdown variant of https://supabase.com/docs/guides/auth/oauth-server/mcp-authentication",
+          "bytes_read": 8518,
+          "prose_chars": 7339,
+          "elapsed_ms": 275,
+          "final_url": "https://supabase.com/docs/guides/auth/oauth-server/mcp-authentication.md"
+        },
+        {
+          "url": "https://supabase.com/docs/guides/auth/custom-oauth-providers.md",
+          "tier": "markdown",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "markdown variant of https://supabase.com/docs/guides/auth/custom-oauth-providers",
+          "bytes_read": 9713,
+          "prose_chars": 8059,
+          "elapsed_ms": 317,
+          "final_url": "https://supabase.com/docs/guides/auth/custom-oauth-providers.md"
+        },
+        {
+          "url": "https://supabase.com/docs/guides/auth/auth-hooks/mfa-verification-hook.md",
+          "tier": "markdown",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "markdown variant of https://supabase.com/docs/guides/auth/auth-hooks/mfa-verification-hook",
+          "bytes_read": 5174,
+          "prose_chars": 3501,
+          "elapsed_ms": 209,
+          "final_url": "https://supabase.com/docs/guides/auth/auth-hooks/mfa-verification-hook.md"
+        },
+        {
+          "url": "https://supabase.com/docs/guides/auth/auth-hooks/password-verification-hook.md",
+          "tier": "markdown",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "markdown variant of https://supabase.com/docs/guides/auth/auth-hooks/password-verification-hook",
+          "bytes_read": 9570,
+          "prose_chars": 7207,
+          "elapsed_ms": 193,
+          "final_url": "https://supabase.com/docs/guides/auth/auth-hooks/password-verification-hook.md"
+        }
+      ],
+      "readable": true,
+      "block_reason": null,
+      "browser_tier_used": false,
+      "browser_tier_reason": "browser tier not available in this deployment: no Chromium binary and a per-request time limit below a page render. JS-only portals therefore degrade to S2/S4 with their attempted URLs listed."
+    },
+    "guide": {
+      "difficulty": {
+        "score": 1,
+        "label": "Easy",
+        "reasons": [
+          "No provider-specific review gate or extra requirement was found on the pages read."
+        ]
+      },
+      "requirements": [],
+      "gates": [],
+      "agent_can_do": [
+        "Read the provider's documentation and quote every obligation it states.",
+        "Draft the app description, scope justification and privacy-policy checklist.",
+        "Prepare the demo-video script and the reviewer-facing test instructions.",
+        "Poll the console for review status and diff the docs weekly for new gates."
+      ],
+      "human_must_do": [
+        "Create the OAuth app in the provider's console with your own account.",
+        "Accept the provider's developer agreement on behalf of the organisation.",
+        "Record the demo video and submit the app for review.",
+        "Answer reviewer questions and rotate the client secret yourself."
+      ],
+      "setup_estimate": "~15 mins"
+    },
+    "non_oauth_quote": null,
+    "facts": {
+      "numbers": [
+        "0",
+        "5"
+      ],
+      "entities": [
+        "Supabase",
+        "supabase.com"
+      ],
+      "requirement_count": 0,
+      "gate_count": 0,
+      "wait_display": "wait not stated in docs",
+      "managed_label": "Composio manages this app's OAuth credentials",
+      "app_name": "Supabase"
+    },
+    "summary": {
+      "text": "Supabase: Composio manages this app's OAuth credentials. No provider-specific requirement was found in supabase.com documentation. No review gate was found on the pages read; stated wait: wait not stated in docs. Difficulty Easy.",
+      "verified": true,
+      "reverted": false,
+      "rejected_tokens": []
+    },
+    "trace": [
+      {
+        "stage": "resolve",
+        "detail": "resolved by domain probe to supabase.com",
+        "elapsed_ms": 350,
+        "evidence": [
+          "supabase.com"
+        ]
+      },
+      {
+        "stage": "probe",
+        "detail": "Composio toolkit 'supabase' -> 200; managed OAuth: yes; auth schemes: OAUTH2, APIKEY",
+        "elapsed_ms": 644,
+        "evidence": [
+          "https://docs.composio.dev/toolkits/supabase.md"
+        ]
+      },
+      {
+        "stage": "docs",
+        "detail": "3 readable page(s) of 4 tried; block reason: none",
+        "elapsed_ms": 539,
+        "evidence": [
+          "https://supabase.com/docs/guides/auth/custom-oauth-providers",
+          "https://supabase.com/docs/guides/auth/oauth-server/mcp-authentication",
+          "https://supabase.com/docs/guides/auth"
+        ]
+      },
+      {
+        "stage": "extract",
+        "detail": "0 requirement(s), 0 gate(s), 0 candidate(s) rejected by the firewall, 18 generic-OAuth sentence(s) ignored",
+        "elapsed_ms": 16,
+        "evidence": []
+      },
+      {
+        "stage": "review_hop",
+        "detail": "2 review page(s) read of 2 tried",
+        "elapsed_ms": 434,
+        "evidence": [
+          "https://supabase.com/docs/guides/auth/auth-hooks/mfa-verification-hook",
+          "https://supabase.com/docs/guides/auth/auth-hooks/password-verification-hook"
+        ]
+      },
+      {
+        "stage": "decide",
+        "detail": "terminal state S1 (s1 managed readable)",
+        "elapsed_ms": 0,
+        "evidence": []
+      },
+      {
+        "stage": "verify",
+        "detail": "summary accepted: every number and entity is in the fact graph",
+        "elapsed_ms": 0,
+        "evidence": []
+      }
+    ],
+    "timing": {
+      "total_ms": 1985,
+      "stages": {
+        "resolve": 350,
+        "probe": 644,
+        "docs": 539,
+        "extract": 16,
+        "review_hop": 434
+      }
+    },
+    "uncertainties": [
+      "Nothing in the provider's own words described an extra requirement beyond standard OAuth; the guide says so rather than inventing one."
+    ],
+    "console_status": "console-test-pending",
+    "generated_at": "2026-12-15T13:48:00.995679Z",
+    "schema_version": "1.0"
+  }
+]

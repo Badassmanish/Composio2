@@ -1,0 +1,28 @@
+name: regenerate-library
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+    branches: [main]
+
+jobs:
+  library:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e . pytest
+      - name: scenario tests
+        run: pytest -q
+      - name: regenerate the library and the single-file artifact
+        run: |
+          python -m oauth_investigator.cli batch --out artifacts
+          python scripts/verify_citations.py artifacts/library.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oauth-library
+          path: artifacts/

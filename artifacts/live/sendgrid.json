@@ -1,0 +1,156 @@
+[
+  {
+    "app": {
+      "raw_input": "SendGrid",
+      "input_kind": "name",
+      "name": "SendGrid",
+      "slug": "sendgrid",
+      "canonical_domain": "sendgrid.com",
+      "docs_hosts": [
+        "sendgrid.com"
+      ],
+      "allowed_roots": [
+        "sendgrid.com"
+      ],
+      "normalized_from": null,
+      "resolved": true,
+      "note": "resolved by domain probe to sendgrid.com"
+    },
+    "outcome": "S5",
+    "base_state": "S5",
+    "probe": {
+      "app_slug": "sendgrid",
+      "slug_checked": "sendgrid",
+      "url": "https://docs.composio.dev/toolkits/sendgrid.md",
+      "http_status": 200,
+      "managed_oauth": false,
+      "auth_schemes": [
+        "APIKEY"
+      ],
+      "checked_at": "2026-12-15T13:45:03.699132Z",
+      "cache_hit": false,
+      "note": "read from the public toolkit page (markdown variant)"
+    },
+    "docs": {
+      "pages": [],
+      "attempts": [
+        {
+          "url": "https://sendgrid.com",
+          "tier": "http",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "final URL https://www.twilio.com/en-us/sendgrid",
+          "bytes_read": 408916,
+          "prose_chars": 7442,
+          "elapsed_ms": 869,
+          "final_url": "https://www.twilio.com/en-us/sendgrid"
+        },
+        {
+          "url": "https://sendgrid.com",
+          "tier": "http",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "final URL https://www.twilio.com/en-us/sendgrid",
+          "bytes_read": 408916,
+          "prose_chars": 7442,
+          "elapsed_ms": 869,
+          "final_url": "https://www.twilio.com/en-us/sendgrid"
+        },
+        {
+          "url": "https://www.sendgrid.com",
+          "tier": "http",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "final URL https://www.twilio.com/en-us/sendgrid",
+          "bytes_read": 408916,
+          "prose_chars": 7442,
+          "elapsed_ms": 820,
+          "final_url": "https://www.twilio.com/en-us/sendgrid"
+        },
+        {
+          "url": "https://sendgrid.com/llms.txt",
+          "tier": "discovery",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "",
+          "bytes_read": 408923,
+          "prose_chars": 7401,
+          "elapsed_ms": 155,
+          "final_url": "https://www.twilio.com/en-us/sendgrid"
+        }
+      ],
+      "readable": false,
+      "block_reason": "no_docs_surface",
+      "browser_tier_used": false,
+      "browser_tier_reason": "browser tier not available in this deployment: no Chromium binary and a per-request time limit below a page render. JS-only portals therefore degrade to S2/S4 with their attempted URLs listed."
+    },
+    "guide": null,
+    "non_oauth_quote": null,
+    "facts": {
+      "numbers": [
+        "0"
+      ],
+      "entities": [
+        "SendGrid",
+        "sendgrid.com"
+      ],
+      "requirement_count": 0,
+      "gate_count": 0,
+      "wait_display": "wait not stated in docs",
+      "managed_label": "you register your own OAuth app",
+      "app_name": "SendGrid"
+    },
+    "summary": null,
+    "trace": [
+      {
+        "stage": "resolve",
+        "detail": "resolved by domain probe to sendgrid.com",
+        "elapsed_ms": 869,
+        "evidence": [
+          "sendgrid.com"
+        ]
+      },
+      {
+        "stage": "probe",
+        "detail": "Composio toolkit 'sendgrid' -> 200; managed OAuth: no; auth schemes: APIKEY",
+        "elapsed_ms": 1574,
+        "evidence": [
+          "https://docs.composio.dev/toolkits/sendgrid.md"
+        ]
+      },
+      {
+        "stage": "docs",
+        "detail": "0 readable page(s) of 4 tried; block reason: no_docs_surface",
+        "elapsed_ms": 986,
+        "evidence": []
+      },
+      {
+        "stage": "extract",
+        "detail": "0 requirement(s), 0 gate(s), 0 candidate(s) rejected by the firewall, 0 generic-OAuth sentence(s) ignored",
+        "elapsed_ms": 0,
+        "evidence": []
+      },
+      {
+        "stage": "decide",
+        "detail": "terminal state S5 (s5 no docs)",
+        "elapsed_ms": 0,
+        "evidence": []
+      }
+    ],
+    "timing": {
+      "total_ms": 3431,
+      "stages": {
+        "resolve": 869,
+        "probe": 1574,
+        "docs": 986,
+        "extract": 0
+      }
+    },
+    "uncertainties": [
+      "No score is given: an app whose documentation could not be read is not an easy app. Every URL tried is listed with its status."
+    ],
+    "console_status": "console-test-pending",
+    "generated_at": "2026-12-15T13:45:06.260996Z",
+    "schema_version": "1.0"
+  }
+]

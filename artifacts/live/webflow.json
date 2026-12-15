@@ -1,0 +1,168 @@
+[
+  {
+    "app": {
+      "raw_input": "Webflow",
+      "input_kind": "name",
+      "name": "Webflow",
+      "slug": "webflow",
+      "canonical_domain": "webflow.com",
+      "docs_hosts": [
+        "webflow.com"
+      ],
+      "allowed_roots": [
+        "webflow.com"
+      ],
+      "normalized_from": null,
+      "resolved": true,
+      "note": "resolved by domain probe to webflow.com"
+    },
+    "outcome": "S5",
+    "base_state": "S5",
+    "probe": {
+      "app_slug": "webflow",
+      "slug_checked": "webflow",
+      "url": "https://docs.composio.dev/toolkits/webflow.md",
+      "http_status": 200,
+      "managed_oauth": false,
+      "auth_schemes": [
+        "OAUTH2",
+        "APIKEY"
+      ],
+      "checked_at": "2026-12-15T13:48:24.372403Z",
+      "cache_hit": false,
+      "note": "read from the public toolkit page (markdown variant)"
+    },
+    "docs": {
+      "pages": [],
+      "attempts": [
+        {
+          "url": "https://webflow.com",
+          "tier": "http",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "",
+          "bytes_read": 403623,
+          "prose_chars": 11962,
+          "elapsed_ms": 540,
+          "final_url": "https://webflow.com"
+        },
+        {
+          "url": "https://developers.webflow.com/data/docs/oauth",
+          "tier": "http",
+          "status_code": 404,
+          "outcome": "not_found",
+          "detail": "",
+          "bytes_read": 171161,
+          "prose_chars": 2167,
+          "elapsed_ms": 618,
+          "final_url": "https://developers.webflow.com/data/docs/oauth"
+        },
+        {
+          "url": "https://webflow.com",
+          "tier": "http",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "",
+          "bytes_read": 403623,
+          "prose_chars": 11962,
+          "elapsed_ms": 540,
+          "final_url": "https://webflow.com"
+        },
+        {
+          "url": "https://www.webflow.com",
+          "tier": "http",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "final URL https://webflow.com/",
+          "bytes_read": 433150,
+          "prose_chars": 12467,
+          "elapsed_ms": 724,
+          "final_url": "https://webflow.com/"
+        },
+        {
+          "url": "https://webflow.com/llms.txt",
+          "tier": "discovery",
+          "status_code": 200,
+          "outcome": "ok",
+          "detail": "",
+          "bytes_read": 13293,
+          "prose_chars": 11823,
+          "elapsed_ms": 290,
+          "final_url": "https://webflow.com/llms.txt"
+        }
+      ],
+      "readable": false,
+      "block_reason": "no_docs_surface",
+      "browser_tier_used": false,
+      "browser_tier_reason": "browser tier not available in this deployment: no Chromium binary and a per-request time limit below a page render. JS-only portals therefore degrade to S2/S4 with their attempted URLs listed."
+    },
+    "guide": null,
+    "non_oauth_quote": null,
+    "facts": {
+      "numbers": [
+        "0"
+      ],
+      "entities": [
+        "Webflow",
+        "webflow.com"
+      ],
+      "requirement_count": 0,
+      "gate_count": 0,
+      "wait_display": "wait not stated in docs",
+      "managed_label": "you register your own OAuth app",
+      "app_name": "Webflow"
+    },
+    "summary": null,
+    "trace": [
+      {
+        "stage": "resolve",
+        "detail": "resolved by domain probe to webflow.com",
+        "elapsed_ms": 541,
+        "evidence": [
+          "webflow.com"
+        ]
+      },
+      {
+        "stage": "probe",
+        "detail": "Composio toolkit 'webflow' -> 200; managed OAuth: no; auth schemes: OAUTH2, APIKEY",
+        "elapsed_ms": 226,
+        "evidence": [
+          "https://docs.composio.dev/toolkits/webflow.md"
+        ]
+      },
+      {
+        "stage": "docs",
+        "detail": "0 readable page(s) of 5 tried; block reason: no_docs_surface",
+        "elapsed_ms": 1639,
+        "evidence": []
+      },
+      {
+        "stage": "extract",
+        "detail": "0 requirement(s), 0 gate(s), 0 candidate(s) rejected by the firewall, 0 generic-OAuth sentence(s) ignored",
+        "elapsed_ms": 0,
+        "evidence": []
+      },
+      {
+        "stage": "decide",
+        "detail": "terminal state S5 (s5 no docs)",
+        "elapsed_ms": 0,
+        "evidence": []
+      }
+    ],
+    "timing": {
+      "total_ms": 2406,
+      "stages": {
+        "resolve": 541,
+        "probe": 226,
+        "docs": 1639,
+        "extract": 0
+      }
+    },
+    "uncertainties": [
+      "No score is given: an app whose documentation could not be read is not an easy app. Every URL tried is listed with its status."
+    ],
+    "console_status": "console-test-pending",
+    "generated_at": "2026-12-15T13:48:26.237988Z",
+    "schema_version": "1.0"
+  }
+]

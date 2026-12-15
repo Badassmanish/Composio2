@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OAuth Integration Investigator</title>
+<style>
+:root{--ink:#12161c;--muted:#5b6675;--line:#e2e6ec;--bg:#f6f7f9;--accent:#1f4fd8;--ok:#0b6b3a;--warn:#8a4b00;--bad:#a11b1b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:44rem;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:1.5rem;line-height:1.25;margin:0 0 6px}
+h2{font-size:1.05rem;margin:22px 0 8px}
+p,li,a,dd,dt{overflow-wrap:anywhere;word-break:break-word}
+.lede{color:var(--muted);margin:0 0 14px}
+form{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+input[type=text]{flex:1 1 14rem;min-height:48px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+button{min-height:48px;min-width:48px;padding:10px 16px;font-size:16px;font-weight:700;border:0;border-radius:10px;background:var(--accent);color:#fff}
+button[disabled]{opacity:.6}
+.hint{color:var(--muted);font-size:.85rem;margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.pill{display:inline-block;border-radius:999px;padding:3px 9px;font-size:.78rem;font-weight:700;background:#eef2ff;color:#1f3bb3}
+.console{display:inline-block;background:#fff4d6;color:#6b4b00;border:1px solid #e9d39a;border-radius:8px;padding:4px 8px;font-size:.78rem;font-weight:700}
+a.cite{display:block;min-height:44px;padding:10px 12px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:#fbfcfe;text-decoration:none;color:var(--ink);font-size:16px}
+a.cite .q{display:block;font-style:italic}
+a.cite .s{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem}
+details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:16px}
+.err{color:var(--bad);font-weight:600}
+.foot{color:var(--muted);font-size:.85rem;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>OAuth Integration Investigator</h1>
+  <p class="lede">Type an app name or paste a docs URL. It checks whether Composio already manages that app's OAuth, reads the provider's own documentation, and quotes what they require, with a link to each sentence. If the docs cannot be read it says so and lists every URL it tried.</p>
+
+  <form id="f">
+    <input id="q" type="text" name="q" placeholder="e.g. Plaid, Supabase, or a docs URL" autocomplete="off" enterkeyhint="go">
+    <button id="go" type="submit">Investigate</button>
+  </form>
+  <p class="hint">Zero API keys. Live fetch of the provider's docs. No OAuth app is registered, so every guide says console-test-pending.</p>
+
+  <div id="out"></div>
+
+  <p class="foot">The full 29-app library, the cold live runs, the audit traces and the error ledger are in the single-file report: <a href="/artifacts/library.html">/artifacts/library.html</a>. Source: this repository.</p>
+</div>
+<script>
+(function(){
+  var form=document.getElementById('f'), input=document.getElementById('q'), out=document.getElementById('out'), go=document.getElementById('go');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function cite(q){return '<a class="cite" href="'+esc(q.fragment_url)+'" target="_blank" rel="noopener"><span class="q">&ldquo;'+esc(q.text)+'&rdquo;</span><span class="s">'+esc((q.page_title||'')+' ')+'opens the sentence</span></a>';}
+  function render(r){
+    var h='<div class="card"><div class="row"><strong>'+esc(r.app.name||r.app.raw_input)+'</strong><span class="pill">'+esc(r.outcome)+' &middot; '+esc(r.outcome_label||'')+'</span><span class="console">console-test-pending</span></div>';
+    h+='<p class="mono">probe: '+esc(r.probe.url||'n/a')+' &rarr; '+esc(r.probe.http_status)+' &middot; managed: '+esc(r.probe.managed_oauth===true?'yes':(r.probe.managed_oauth===false?'no':'unknown'))+' &middot; auth: '+esc((r.probe.auth_schemes||[]).join(', ')||'none listed')+'</p>';
+    if(r.summary&&r.summary.verified){h+='<p>'+esc(r.summary.text)+'</p>';}
+    var g=r.guide;
+    if(g){
+      h+='<p><strong>'+esc(g.difficulty.label)+' '+esc(g.difficulty.score)+'/5</strong> &middot; setup '+esc(g.setup_estimate)+'</p>';
+      if(g.requirements&&g.requirements.length){h+='<h2>What the provider requires</h2>';g.requirements.forEach(function(q){h+='<div><strong>'+esc(q.name)+'</strong>'+cite(q.quote)+'</div>';});}
+      if(g.gates&&g.gates.length){h+='<h2>Review gates</h2>';g.gates.forEach(function(x){h+='<div><strong>'+esc(x.name)+'</strong><div class="hint">wait: '+esc(x.wait.phrase||'wait not stated in docs')+'</div>'+cite(x.quote)+'</div>';});}
+    } else {
+      h+='<p><strong>Unrated.</strong> No score. Every URL tried is below.</p>';
+    }
+    if(r.uncertainties&&r.uncertainties.length){h+='<h2>What is not established</h2><ul>';r.uncertainties.forEach(function(u){h+='<li>'+esc(u)+'</li>';});h+='</ul>';}
+    h+='<details><summary>Audit trace ('+(r.docs.attempts||[]).length+' URLs tried)</summary>';
+    (r.docs.attempts||[]).forEach(function(a){h+='<div class="mono">'+esc(a.outcome)+' '+esc(a.status_code==null?'':a.status_code)+' '+esc(a.url)+'</div>';});
+    h+='</details></div>';
+    return h;
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var q=(input.value||'').trim();
+    if(!q) return;
+    go.disabled=true; out.innerHTML='<div class="card">Investigating '+esc(q)+'&hellip; fetching the provider\'s docs.</div>';
+    fetch('/api/stage/read',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({query:q})})
+      .then(function(res){return res.json();})
+      .then(function(r){
+        if(r.error){out.innerHTML='<div class="card err">'+esc(r.error)+'</div>';return;}
+        out.innerHTML=render(r);
+      })
+      .catch(function(err){out.innerHTML='<div class="card err">Request failed: '+esc(err.message)+'. The live path runs on a free function with a short time limit; a slow provider can exceed it. Try again, or use the CLI.</div>';})
+      .then(function(){go.disabled=false;});
+  });
+})();
+</script>
+</body>
+</html>
