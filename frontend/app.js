@@ -772,7 +772,18 @@
 
       if (payload.guide && resultContainer) {
         liveState.currentGuide = payload.guide;
-        resultContainer.innerHTML = renderGuideDetailHtml(payload.guide);
+        const asked = payload.requested || trimmed;
+        const mismatch =
+          payload.guide.name &&
+          asked &&
+          !payload.guide.name.toLowerCase().includes(String(asked).toLowerCase()) &&
+          !String(asked).toLowerCase().includes(payload.guide.name.toLowerCase());
+        const banner = `<div class="mb-3 rounded-lg border px-3 py-2 text-xs ${
+          mismatch ? "border-rose-300 bg-rose-50 text-rose-800" : "border-slate-200 bg-slate-50 text-slate-600"
+        }">Requested: <span class="font-mono">${escapeHtml(asked)}</span> &middot; Guide: <span class="font-mono">${escapeHtml(
+          payload.guide.name
+        )}</span>${mismatch ? " &middot; these do not match, so treat this guide as suspect" : ""}</div>`;
+        resultContainer.innerHTML = banner + renderGuideDetailHtml(payload.guide);
         window.CompassHooks.onGuideRendered(payload.guide, resultContainer);
       }
     } catch (err) {

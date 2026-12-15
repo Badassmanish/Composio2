@@ -54,7 +54,7 @@ def category_for(slug: str) -> str:
 
 
 async def stage_resolve(query: str) -> Dict[str, Any]:
-    trace: List[str] = []
+    trace: List[str] = [f"Requested app: {query.strip()}"]
     slug = slugify_app(query)
     composio = await lookup_composio(query)
     trace.append(

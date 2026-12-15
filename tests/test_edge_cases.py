@@ -181,3 +181,65 @@ def test_live_library_has_no_unsourced_requirement() -> None:
             assert requirement.source_url in guide.docs_checked, f"{guide.id}: cited URL was not fetched"
             assert is_docs_page(requirement.source_url), f"{guide.id}: cited a non-documentation page"
             assert find_quotes(requirement.quote or "", r".", max_quotes=1) or requirement.quote, "quote must be non-empty"
+
+
+# 11. No state may survive between two requests for different apps ------------
+@pytest.mark.live
+def test_two_requests_in_one_process_do_not_share_state() -> None:
+    """Expected: a warm process answers the second app with the second app.
+
+    The deployed investigator once answered with the previous app. A serverless
+    instance is reused across requests, so this is the test that would have caught it.
+    """
+    from backend.pipeline import investigate_app
+
+    first = asyncio.run(investigate_app("Slack"))
+    second = asyncio.run(investigate_app("SAP"))
+
+    assert first["guide"]["name"].lower().startswith("slack")
+    assert second["guide"]["name"].lower().startswith("sap"), second["guide"]["name"]
+    assert first["guide"]["id"] != second["guide"]["id"]
+    assert second["trace"][0] == "Requested app: SAP"
+    first_hosts = {p["url"] for p in first["guide"]["probes"]}
+    second_hosts = {p["url"] for p in second["guide"]["probes"]}
+    assert not (first_hosts & second_hosts), "the two runs probed the same endpoints"
+
+
+@pytest.mark.live
+def test_same_app_twice_is_recomputed_not_replayed() -> None:
+    """Expected: running the same app twice produces two independent results."""
+    from backend.pipeline import investigate_app
+
+    first = asyncio.run(investigate_app("Airtable"))
+    second = asyncio.run(investigate_app("Airtable"))
+    assert first["guide"]["name"] == second["guide"]["name"]
+    assert first["guide"]["generated_at"] != second["guide"]["generated_at"]
+    assert first["guide"]["share_slug"] != second["guide"]["share_slug"]
+
+
+@pytest.mark.live
+def test_unrated_app_names_what_it_tried() -> None:
+    """Expected: an app with no readable docs is Unrated and says which URLs it tried."""
+    from backend.pipeline import investigate_app
+
+    result = asyncio.run(investigate_app("SAP"))
+    guide = result["guide"]
+    OAuthGuide.model_validate(guide)
+    assert guide["scored"] is False
+    assert guide["difficulty"] == "Unrated"
+    assert guide["name"].lower().startswith("sap"), "the guide must be about the app that was asked for"
+    assert "No provider documentation could be read" in guide["uncertainties"][0]
+    assert result["trace"][0] == "Requested app: SAP"
+
+
+def test_investigate_payload_echoes_the_request() -> None:
+    """Expected: the API echoes what was asked for, so the client can flag a mismatch."""
+    from fastapi.testclient import TestClient
+    from backend.main import app as fastapi_app
+
+    client = TestClient(fastapi_app)
+    response = client.post("/api/investigate", json={"query": "SAP", "use_case": "b2b"})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["requested"] == "SAP"
+    assert body["guide"]["name"].lower().startswith("sap")

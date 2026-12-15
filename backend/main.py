@@ -110,7 +110,9 @@ async def get_catalog_summary() -> Dict[str, Any]:
 
 @app.post("/api/investigate")
 async def post_investigate(payload: InvestigateRequest) -> Dict[str, Any]:
-    return await pipeline.investigate_app(payload.query, payload.use_case)
+    result = await pipeline.investigate_app(payload.query, payload.use_case)
+    result["requested"] = payload.query.strip()
+    return result
 
 
 @app.post("/api/investigate/resolve")
