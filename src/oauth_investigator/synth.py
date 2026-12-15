@@ -20,6 +20,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 from typing import Dict, List, Optional, Tuple
 
 import httpx
@@ -120,7 +121,7 @@ def verify_finding(finding: Finding, corpus: Corpus, allowed_numbers: set[str]) 
 def synthesize(
     result: InvestigationResult,
     corpus: Corpus,
-    timeout: float = 30.0,
+    timeout: float = 45.0,
 ) -> Synthesis:
     key = gemini_key()
     if not key:
@@ -146,11 +147,26 @@ def synthesize(
     data = None
     used_model = ""
     last_status = None
+    deadline = time.monotonic() + timeout
     try:
         with httpx.Client(timeout=timeout) as client:
             for model in GEMINI_MODELS:
                 for attempt in range(2):
-                    response = client.post(GEMINI_URL.format(model=model), params={"key": key}, json=payload)
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 2:
+                        break
+                    try:
+                        response = client.post(
+                            GEMINI_URL.format(model=model),
+                            params={"key": key},
+                            json=payload,
+                            timeout=min(timeout, remaining),
+                        )
+                    except httpx.HTTPError as exc:  # a slow or dropped model falls through to the next one
+                        last_status = type(exc).__name__
+                        if attempt == 0:
+                            continue
+                        break
                     last_status = response.status_code
                     if response.status_code == 200:
                         body = response.json()
@@ -164,7 +180,16 @@ def synthesize(
                 if data is not None:
                     break
     except Exception as exc:  # noqa: BLE001 - synthesis is an enhancement, never a dependency
-        return Synthesis(available=False, provider="gemini", model=used_model or GEMINI_MODEL, note=f"Synthesis failed ({type(exc).__name__}); showing extracted evidence only.")
+        return Synthesis(
+            available=False,
+            provider="gemini",
+            model=used_model or GEMINI_MODEL,
+            note=(
+                f"Synthesis failed ({type(exc).__name__}): the model did not answer within {int(timeout)}s on any model tried, "
+                "so the written sections (what you must configure, scopes, gotchas) are missing. "
+                "The verdict, quoted evidence and sources below come from the deterministic extraction, not from the model."
+            ),
+        )
     if data is None:
         return Synthesis(
             available=False,
