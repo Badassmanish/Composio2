@@ -98,6 +98,14 @@ def main() -> int:
         "</ol>"
     )
 
+    parts.append(
+        "<p><b>Auth types.</b> The guide is not OAuth-only. The auth type is read from the probe's schemes first and the "
+        "docs second (OAuth 2.0, API key, bearer token, basic, JWT, MCP server), it is shown as its own chip on the card, and "
+        "the sections are the same for every type: what to configure, what the credential needs, who must do it, and what "
+        "will get it rejected. S8, which used to end the run with &ldquo;no OAuth&rdquo;, now produces a real guide when the "
+        "docs can be read.</p>"
+    )
+
     parts.append("<h2>The 29-app library</h2>")
     parts.append(
         f"<p>{len(library)} guides in the library, produced by running the pipeline over the 29-app seed list: "
@@ -155,65 +163,81 @@ def main() -> int:
     )
 
     parts.append("<div class='pagebreak'></div>")
-    parts.append("<h2>Coverage on ten apps outside the seed list</h2>")
-    coverage_path = Path("artifacts/coverage.json")
-    if coverage_path.exists():
-        runs = json.loads(coverage_path.read_text())
-        apps = [row["app"] for row in runs[0]]
+    parts.append("<h2>Five apps, verified on the live deployment</h2>")
+    five_path = Path("artifacts/five_runs.json")
+    if five_path.exists():
+        five = json.loads(five_path.read_text())
         parts.append(
-            f"<p>{len(apps)} apps the seed list does not contain, run {len(runs)} times each against the live deployment. "
-            "States were identical across all three runs; what varies is how much the optional polish adds on top.</p>"
+            "<p>Run against https://composio2.vercel.app after the auth-type and resolution changes. "
+            "Two of the five are not OAuth at all, which is the point: the guide adapts to the auth type the app uses.</p>"
         )
-        parts.append("<table><tr><th>App</th><th>State</th><th>Findings, median (range)</th><th>Steps</th><th>Pages</th></tr>")
-        for app in apps:
-            rows = [row for run in runs for row in run if row["app"] == app]
-            findings = [row["findings"] for row in rows]
-            steps = [row["steps"] for row in rows]
-            pages = [row["pages"] for row in rows]
+        parts.append("<table><tr><th>App</th><th>State</th><th>Auth</th><th>Steps</th><th>Read + synthesize</th></tr>")
+        for row in five:
             parts.append(
                 "<tr>"
-                f"<td>{esc(app)}</td>"
-                f"<td>{esc(', '.join(row['outcome'] for row in rows))}</td>"
-                f"<td>{sorted(findings)[len(findings)//2]} ({min(findings)}-{max(findings)})</td>"
-                f"<td>{sorted(steps)[len(steps)//2]}</td>"
-                f"<td>{sorted(pages)[len(pages)//2]}</td>"
+                f"<td>{esc(row['app'])}</td>"
+                f"<td>{esc(row['outcome'])}</td>"
+                f"<td>{esc(row['auth_type'])}</td>"
+                f"<td>{row['steps']}</td>"
+                f"<td>{row['read_s']}s + {row['synth_s']}s</td>"
                 "</tr>"
             )
         parts.append("</table>")
-        all_rows = [row for run in runs for row in run]
-        with_sections = sum(1 for row in all_rows if row["sections"])
-        states_all = Counter(row["outcome"] for row in all_rows)
+        for row in five:
+            if row.get("summary"):
+                text = row["summary"]
+                cut = text.rfind(". ", 0, 300)
+                text = text[: cut + 1] if cut > 120 else text[:300]
+                parts.append(f"<p class='q'><b>{esc(row['app'])}.</b> {esc(text)}</p>")
+
+    parts.append("<h2>Coverage on ten apps outside the seed list</h2>")
+    latest_path = Path("artifacts/coverage_latest.json")
+    if latest_path.exists():
+        latest = json.loads(latest_path.read_text())
         parts.append(
-            f"<p>Across {len(all_rows)} runs: "
-            + ", ".join(f"{v} x {k}" for k, v in sorted(states_all.items()))
-            + f". At least one rendered section in {with_sections} of {len(all_rows)}. "
-            "Five apps land in S3 with a real guide; four (Harvest, Cronofy, Beamer, Grafana) still land in S5 with no docs "
-            "surface found on their own domain, and the page says exactly that rather than guessing.</p>"
+            "<p>One pass of ten apps the seed list does not contain, run after the resolution and auth-type changes. "
+            "The same ten were run three times earlier in the build; states were stable per app then, which is why one "
+            "pass is shown here and the spread is in <span class='mono'>artifacts/coverage.json</span>.</p>"
         )
+        parts.append("<table><tr><th>App</th><th>State</th><th>Auth</th><th>Findings</th><th>Steps</th><th>Pages</th></tr>")
+        for row in latest:
+            parts.append(
+                "<tr>"
+                f"<td>{esc(row['app'])}</td><td>{esc(row['outcome'])}</td><td>{esc(row['auth_type'])}</td>"
+                f"<td>{row['findings']}</td><td>{row['steps']}</td><td>{row['pages']}</td>"
+                "</tr>"
+            )
+        parts.append("</table>")
+        states_latest = Counter(row["outcome"] for row in latest)
+        with_sections = sum(1 for row in latest if row["sections"])
+        parts.append(
+            "<p>"
+            + ", ".join(f"{v} x {k}" for k, v in sorted(states_latest.items()))
+            + f". At least one rendered section in {with_sections} of {len(latest)}. "
+            "The earlier three-pass run of the same ten, before these changes, was 15 x S3, 12 x S5 and 3 x S4 across 30 runs; "
+            "Tally and Grafana, both S5 then, now produce a guide.</p>"
+        )
+
+    parts.append("<h2>Domain resolution: the company with the docs wins</h2>")
+    parts.append(
+        "<p>A name can belong to more than one company on different endings, and the first domain that answers is often the "
+        "wrong one. Resolution collects every candidate that answers, then prefers, in order: a domain with a live "
+        "<span class='mono'>docs.</span> or <span class='mono'>developers.</span> host; a candidate whose homepage stays on "
+        "its own domain instead of redirecting elsewhere; and a site that talks about OAuth, API or MCP. Two cases are now "
+        "regression tests.</p>"
+    )
+    parts.append(
+        "<ul>"
+        "<li><b>Tally.</b> tally.ai answered first and won, so every downstream claim was about the wrong company. tally.so "
+        "answers 200 behind a bot wall and has a live developers host, so it now wins, and the wall is read through the "
+        "extract instead of being dropped.</li>"
+        "<li><b>Cloudflare.</b> cloudflare.ai resolved as the app; it turns out to redirect to cloudflare.com/solutions/ai, the "
+        "same company under the wrong label. The candidate that keeps its own homepage and serves developers.cloudflare.com "
+        "now wins, and the guide reads Cloudflare's own docs.</li>"
+        "</ul>"
+    )
 
     parts.append("<div class='pagebreak'></div>")
-    parts.append("<h2>Cold live runs, apps outside the seed list</h2>")
-    parts.append("<p>Run live, not replayed: each took an app name the pipeline had never seen, resolved it, probed Composio, "
-                 "fetched the provider's docs and extracted obligations in one run.</p>")
-    for r in cold:
-        guide = r.get("guide") or {}
-        parts.append(f"<h3>{esc(r['app']['name'])} &rarr; {esc(r['outcome'])} &middot; {r['timing']['total_ms']} ms</h3>")
-        parts.append(
-            f"<p class='mono'>input: {esc(r['app']['raw_input'])} &rarr; {esc(r['app']['canonical_domain'] or 'unresolved')} &middot; "
-            f"probe: {esc(r['probe']['url'] or 'n/a')} &rarr; {esc(r['probe']['http_status'])} managed={esc(r['probe']['managed_oauth'])} "
-            f"auth={esc(', '.join(r['probe']['auth_schemes']) or 'none')}</p>"
-        )
-        parts.append(f"<p>Pages read: {len(r['docs']['pages'])}. URLs tried: {len(r['docs']['attempts'])}.</p>")
-        if guide.get("requirements"):
-            for q in guide["requirements"][:3]:
-                parts.append(f"<p class='q'>&ldquo;{esc(q['quote']['text'][:190])}&rdquo; <span class='mono'>&rarr; {esc(q['quote']['fragment_url'][:120])}</span></p>")
-        for x in guide.get("gates", [])[:2]:
-            wait = x["wait"].get("phrase") or "wait not stated in docs"
-            parts.append(f"<p>Gate: {esc(x['name'])} &middot; wait: {esc(wait)}</p>")
-        if not guide:
-            tried = "; ".join(f"{a['url']} ({a['outcome']} {a['status_code']})" for a in r["docs"]["attempts"][:4])
-            parts.append(f"<p>Unrated. Tried: <span class='mono'>{esc(tried)}</span></p>")
-
     parts.append("<h2>Error and correction ledger</h2>")
     parts.append("<p>Real false positives found and removed while rebuilding this. Each was a sentence the pipeline was "
                  "willing to publish and should not have been.</p>")
@@ -233,6 +257,8 @@ def main() -> int:
         "<li>A review gate on a page the pipeline never fetched is invisible to it; every guide lists what it read.</li>"
         "<li>The optional polish model is flaky on a free key: across the ten-app sweep it failed on roughly half the runs "
         "(HTTP 429, 503, and read timeouts). That no longer changes what the page contains, only how plainly it is worded.</li>"
+        "<li>Structure coverage is uneven: Cloudflare's docs are read and quoted, but its pages produced no configuration "
+        "steps the structure reader would keep, so that guide has findings and no task list.</li>"
         "<li>Extraction coverage, not fetch, is the remaining gap. A page can be read successfully and still state no "
         "obligation the firewall will quote; that is why four of the ten apps land in S5 with pages read and nothing quoted.</li>"
         "<li>The submission form is untouched: no PDF has been uploaded from here.</li>"
