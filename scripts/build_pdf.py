@@ -260,7 +260,7 @@ def main() -> int:
         "<li>Structure coverage is uneven: Cloudflare's docs are read and quoted, but its pages produced no configuration "
         "steps the structure reader would keep, so that guide has findings and no task list.</li>"
         "<li>Extraction coverage, not fetch, is the remaining gap. A page can be read successfully and still state no "
-        "obligation the firewall will quote; that is why four of the ten apps land in S5 with pages read and nothing quoted.</li>"
+        "obligation the firewall will quote. In the latest pass one of the ten still lands in S5 that way.</li>"
         "<li>The submission form is untouched: no PDF has been uploaded from here.</li>"
         "</ul>"
     )
