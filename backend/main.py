@@ -18,19 +18,26 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from backend.agent_researcher import investigate_app
-from backend.schemas import InvestigateRequest, OAuthGuide
+from backend import pipeline
+from backend.catalog import catalog_summary, lookup_composio
+from backend.schemas import (
+    CollectRequest,
+    InvestigateRequest,
+    OAuthGuide,
+    ProbeRequest,
+    ResolveRequest,
+    SynthesizeRequest,
+)
 
 load_dotenv()
 
 VERIFIED_GUIDES_PATH = BASE_DIR / "backend" / "data" / "verified_guides.json"
-CATALOG_PATH = BASE_DIR / "backend" / "data" / "composio_catalog.json"
 FRONTEND_DIR = BASE_DIR / "frontend"
 
 app = FastAPI(
     title="Composio OAuth Compass API",
-    description="Developer OAuth Setup & Approval Intelligence Platform",
-    version="1.0.0",
+    description="OAuth app setup and approval intelligence for agent builders",
+    version="2.0.0",
 )
 
 app.add_middleware(
@@ -43,29 +50,30 @@ app.add_middleware(
 
 
 def _load_verified_guides() -> List[OAuthGuide]:
-    try:
-        raw = json.loads(VERIFIED_GUIDES_PATH.read_text(encoding="utf-8"))
-        return [OAuthGuide.model_validate(item) for item in raw]
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Verified guides data invalid: {type(exc).__name__}")
+    if not VERIFIED_GUIDES_PATH.exists():
+        return []
+    raw = json.loads(VERIFIED_GUIDES_PATH.read_text(encoding="utf-8"))
+    guides: List[OAuthGuide] = []
+    for item in raw:
+        try:
+            guides.append(OAuthGuide.model_validate(item))
+        except Exception:
+            continue
+    return guides
 
 
 @app.get("/api/health")
-def health_check() -> Dict[str, Any]:
-    """Return service health, verified guide count, and live LLM availability."""
-    verified_count = 0
-    try:
-        verified_count = len(_load_verified_guides())
-    except HTTPException:
-        verified_count = 0
-
-    live_llm_enabled = bool(
-        os.environ.get("GEMINI_API_KEY", "").strip() or os.environ.get("OPENAI_API_KEY", "").strip()
-    )
+async def health_check() -> Dict[str, Any]:
+    guides = _load_verified_guides()
+    summary = await catalog_summary()
     return {
         "status": "ok",
-        "verified_count": verified_count,
-        "live_llm_enabled": live_llm_enabled,
+        "verified_count": len(guides),
+        "live_llm_enabled": bool(os.environ.get("GEMINI_API_KEY", "").strip()),
+        "search_key_enabled": bool(os.environ.get("TAVILY_API_KEY", "").strip()),
+        "composio_toolkit_links": summary.get("toolkit_links"),
+        "composio_index_checked_at": summary.get("checked_at"),
+        "evidence_mode": "live probes + fetched docs",
     }
 
 
@@ -73,7 +81,6 @@ def health_check() -> Dict[str, Any]:
 def get_guides(
     difficulty: Optional[str] = Query(default=None, description="Optional filter: Easy, Medium, or Hard"),
 ) -> List[OAuthGuide]:
-    """Return all verified OAuth guides, optionally filtered by difficulty."""
     guides = _load_verified_guides()
     if difficulty:
         normalized = difficulty.strip().lower()
@@ -81,36 +88,53 @@ def get_guides(
     return guides
 
 
+@app.get("/api/guides/{guide_id}", response_model=OAuthGuide)
+def get_guide(guide_id: str) -> OAuthGuide:
+    for guide in _load_verified_guides():
+        if guide.id == guide_id:
+            return guide
+    raise HTTPException(status_code=404, detail=f"No guide with id '{guide_id}'")
+
+
 @app.get("/api/catalog/{slug}")
-def get_catalog_entry(slug: str) -> JSONResponse:
-    """Return Managed vs. BYO OAuth status for a toolkit slug."""
-    normalized = slug.strip().lower()
-    if not CATALOG_PATH.exists():
-        return JSONResponse(status_code=404, content={"slug": normalized, "managed_oauth": None, "schemes": []})
-    try:
-        catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        raise HTTPException(status_code=500, detail="Catalog JSON corrupt")
+async def get_catalog_entry(slug: str) -> JSONResponse:
+    """Live Composio managed-vs-BYO check for a toolkit slug."""
+    entry = await lookup_composio(slug)
+    return JSONResponse(status_code=200, content=entry)
 
-    toolkits = catalog.get("toolkits", {})
-    entry = toolkits.get(normalized)
-    if not entry:
-        return JSONResponse(status_code=404, content={"slug": normalized, "managed_oauth": None, "schemes": []})
 
-    return JSONResponse(
-        status_code=200,
-        content={
-            "slug": entry.get("slug", normalized),
-            "managed_oauth": bool(entry.get("managed_oauth")),
-            "schemes": list(entry.get("schemes") or []),
-        },
-    )
+@app.get("/api/catalog")
+async def get_catalog_summary() -> Dict[str, Any]:
+    return await catalog_summary()
 
 
 @app.post("/api/investigate")
 async def post_investigate(payload: InvestigateRequest) -> Dict[str, Any]:
-    """Run live or fallback OAuth investigation for an app name or docs URL."""
-    return await investigate_app(payload.query, payload.use_case)
+    return await pipeline.investigate_app(payload.query, payload.use_case)
+
+
+@app.post("/api/investigate/resolve")
+async def post_resolve(payload: ResolveRequest) -> Dict[str, Any]:
+    return await pipeline.stage_resolve(payload.query)
+
+
+@app.post("/api/investigate/collect")
+async def post_collect(payload: CollectRequest) -> Dict[str, Any]:
+    return await pipeline.stage_collect(payload.app, payload.docs_urls)
+
+
+@app.post("/api/investigate/probe")
+async def post_probe(payload: ProbeRequest) -> Dict[str, Any]:
+    pages = [{"url": url, "text": ""} for url in payload.docs_urls]
+    # The client passes back page text for URL extraction; probes still run.
+    return await pipeline.stage_probe(payload.app, pages, authorize_url=payload.authorize_url)
+
+
+@app.post("/api/investigate/synthesize")
+async def post_synthesize(payload: SynthesizeRequest) -> Dict[str, Any]:
+    return await pipeline.stage_synthesize(
+        payload.app, payload.use_case, payload.composio, payload.pages, payload.probes
+    )
 
 
 if FRONTEND_DIR.exists() and not os.environ.get("VERCEL"):

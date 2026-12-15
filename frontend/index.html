@@ -79,18 +79,18 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
           <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Composio Catalog</p>
-          <p class="mt-1 text-2xl font-bold text-slate-900">687 <span class="text-sm font-normal text-slate-500">Toolkits</span></p>
-          <p class="mt-1 text-xs text-slate-600">100-app OAuth blueprint baseline</p>
+          <p class="mt-1 text-2xl font-bold text-slate-900">&mdash;</p>
+          <p class="mt-1 text-xs text-slate-600">Counting Composio&#39;s toolkit index&hellip;</p>
         </div>
         <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
           <p class="text-xs font-medium text-emerald-700 uppercase tracking-wider">Managed OAuth</p>
-          <p class="mt-1 text-2xl font-bold text-emerald-700">139 <span class="text-sm font-normal text-slate-500">Apps</span></p>
-          <p class="mt-1 text-xs text-slate-600">Zero registration for dev prototypes</p>
+          <p class="mt-1 text-2xl font-bold text-emerald-700">&mdash;</p>
+          <p class="mt-1 text-xs text-slate-600">Read live from each Composio toolkit page</p>
         </div>
         <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
           <p class="text-xs font-medium text-amber-700 uppercase tracking-wider">Bring-Your-Own (BYO)</p>
-          <p class="mt-1 text-2xl font-bold text-amber-700">548 <span class="text-sm font-normal text-slate-500">Apps</span></p>
-          <p class="mt-1 text-xs text-slate-600">Requires developer portal OAuth setup</p>
+          <p class="mt-1 text-2xl font-bold text-amber-700">&mdash;</p>
+          <p class="mt-1 text-xs text-slate-600">Guides that cover provider registration</p>
         </div>
         <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
           <p class="text-xs font-medium text-indigo-700 uppercase tracking-wider">Standard Callback URI</p>
@@ -111,7 +111,7 @@
             <h2 class="text-sm sm:text-base font-semibold text-slate-900">Setup Effort (Hours) vs. Approval Wait (Days)</h2>
             <p class="text-xs text-slate-500">Separating hands-on engineering setup from external provider review gates</p>
           </div>
-          <span class="text-xs font-mono text-slate-500">6 Verified Baselines (Dec 2026)</span>
+          <span class="text-xs font-mono text-slate-500">Loading guide set&hellip;</span>
         </div>
         <div class="relative h-56 sm:h-64 w-full">
           <canvas id="friction-chart"></canvas>
@@ -129,7 +129,7 @@
           />
         </div>
         <div id="difficulty-filters" class="flex items-center gap-2 flex-wrap">
-          <button type="button" data-difficulty="All" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold border transition bg-slate-900 text-white border-slate-900">All (6)</button>
+          <button type="button" data-difficulty="All" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold border transition bg-slate-900 text-white border-slate-900">All</button>
           <button type="button" data-difficulty="Easy" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100">Easy</button>
           <button type="button" data-difficulty="Medium" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100">Medium</button>
           <button type="button" data-difficulty="Hard" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100">Hard</button>
@@ -244,7 +244,7 @@
         </div>
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
           <h3 class="text-sm font-semibold text-slate-900">2. Composio Managed-First Triage</h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">Every guide queries <code class="text-xs bg-slate-100 px-1 rounded">composio_catalog.json</code> before recommending BYO registration. Teams use Composio's 139 managed OAuth apps for prototypes and internal agents, dropping to BYO only when B2B consent branding, custom rate limits, or missing triggers require it.</p>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">Every guide reads that app's page on Composio's own toolkit docs at request time, so the managed-versus-BYO answer cannot drift from the product. There is no stored count to go stale: the number on the cards above is counted from the guides the API just returned.</p>
         </div>
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
           <h3 class="text-sm font-semibold text-slate-900">3. Strict Agent vs. Human Boundaries</h3>
@@ -323,5 +323,6 @@
   </main>
 
   <script src="/app.js"></script>
+  <script src="/evidence.js"></script>
 </body>
 </html>
