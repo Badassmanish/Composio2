@@ -72,6 +72,16 @@ def parse_input(raw: str) -> Dict[str, object]:
     return {"kind": "name", "slug": slug, "name": text}
 
 
+_DEV_SIGNAL = re.compile(r"\b(oauth|api docs|developer|documentation|sdk|client id|integration)\b", re.IGNORECASE)
+
+
+def _developer_signal(page: FetchedPage) -> int:
+    """How much a candidate homepage looks like a company with an API to connect to."""
+    text = f"{page.title} {getattr(page, 'text', '')[:4000]}"
+    hits = len(set(match.group(0).lower() for match in _DEV_SIGNAL.finditer(text)))
+    return min(hits, 4)
+
+
 def resolve(raw: str, fetcher: Optional[Fetcher] = None) -> Tuple[AppIdentity, List[str], List[AttemptedURL]]:
     """Return the identity, the docs URLs to try, and any attempts made resolving."""
     parsed = parse_input(raw)
@@ -126,8 +136,12 @@ def resolve(raw: str, fetcher: Optional[Fetcher] = None) -> Tuple[AppIdentity, L
             [],
             attempts,
         )
+    # More than one company can own the name on a different ending, and the first
+    # one that answers is often the wrong company. Collect the ones that answer,
+    # then prefer the site that actually documents an API or an OAuth app.
+    candidates: List[Tuple[int, str, FetchedPage, AttemptedURL]] = []
     answered: Optional[Tuple[str, AttemptedURL]] = None
-    for domain in (f"{slug}.com", f"{slug}.io", f"{slug}.ai", f"{slug}.app", f"{slug}.co"):
+    for rank, domain in enumerate((f"{slug}.com", f"{slug}.io", f"{slug}.so", f"{slug}.ai", f"{slug}.app", f"{slug}.co")):
         try:
             attempt, page = fetcher.fetch(f"https://{domain}")
         except Exception as exc:  # noqa: BLE001 - an unresolvable probe is not a crash
@@ -137,21 +151,7 @@ def resolve(raw: str, fetcher: Optional[Fetcher] = None) -> Tuple[AppIdentity, L
             continue
         attempts.append(attempt)
         if page is not None and page.prose_chars > 200:
-            return (
-                AppIdentity(
-                    raw_input=raw,
-                    input_kind="name",
-                    name=_title_from_page(page, str(parsed["name"])),
-                    slug=slug,
-                    canonical_domain=domain,
-                    docs_hosts=[domain],
-                    allowed_roots=_roots(domain, seed_docs(slug), extra_domains(slug)),
-                    resolved=True,
-                    note=f"resolved by domain probe to {domain}",
-                ),
-                seed_docs(slug),
-                attempts,
-            )
+            candidates.append((rank, domain, page, attempt))
         # A host that answers but renders client-side still proves the app exists.
         # Treating that as "no such app" would be a false S6; it is an unreadable
         # docs surface, which is what S4 is for.
@@ -163,6 +163,28 @@ def resolve(raw: str, fetcher: Optional[Fetcher] = None) -> Tuple[AppIdentity, L
         )
         if answered is None and proves_existence:
             answered = (domain, attempt)
+
+    if candidates:
+        # Prefer the site that documents an API or an OAuth app over one that just
+        # answers; ties keep the earlier, more common ending.
+        _rank, domain, page, _attempt = sorted(
+            candidates, key=lambda item: (-_developer_signal(item[2]), item[0])
+        )[0]
+        return (
+            AppIdentity(
+                raw_input=raw,
+                input_kind="name",
+                name=_title_from_page(page, str(parsed["name"])),
+                slug=slug,
+                canonical_domain=domain,
+                docs_hosts=[domain],
+                allowed_roots=_roots(domain, seed_docs(slug), extra_domains(slug)),
+                resolved=True,
+                note=f"resolved by domain probe to {domain}",
+            ),
+            seed_docs(slug),
+            attempts,
+        )
 
     if answered is not None:
         domain, attempt = answered
