@@ -363,8 +363,6 @@ async def llm_polish(guide: Dict[str, Any]) -> Optional[Dict[str, str]]:
         out = {}
         if isinstance(data.get("gotcha_2026"), str) and 20 < len(data["gotcha_2026"]) < 400:
             out["gotcha_2026"] = data["gotcha_2026"].strip()
-        if isinstance(data.get("composio_decision"), str) and 20 < len(data["composio_decision"]) < 600:
-            out["composio_decision"] = data["composio_decision"].strip()
         return out or None
     except Exception:
         return None
@@ -384,6 +382,13 @@ async def stage_synthesize(
         f"scored {guide['difficulty_score']}/5 ({guide['difficulty']})."
     )
     polished = await llm_polish(guide)
+    if polished and "gotcha_2026" in polished:
+        # Reject a rewrite that contradicts what we actually observed.
+        text = polished["gotcha_2026"].lower()
+        managed = "available" in (guide.get("managed_auth_status") or "").lower()
+        if managed and ("not available" in text or "bring-your-own" in text or "bring your own" in text):
+            trace.append("Discarded a model rewrite that contradicted the managed-auth evidence.")
+            polished = None
     if polished:
         guide.update(polished)
         guide["method"] = guide["method"] + " + Gemini prose pass constrained to the extracted evidence"

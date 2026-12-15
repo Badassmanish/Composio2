@@ -306,21 +306,30 @@
     detail.appendChild(holder);
   }
 
-  function openFromHash() {
+  async function openFromHash() {
     const hash = location.hash || "";
     const match = hash.match(/guide=([^&]+)/);
     if (!match) return;
     const id = decodeURIComponent(match[1]);
     const guide = state.guides.find((g) => g.id === id);
     if (!guide) return;
-    const buttons = Array.from(document.querySelectorAll("#guide-list button"));
-    const target = buttons.find((button) => button.textContent.includes(guide.name));
-    if (target) target.click();
+    // The list renders after its own fetch, so click and then verify the detail
+    // panel actually switched. Without this the share link silently showed the
+    // first guide instead of the shared one.
+    for (let attempt = 0; attempt < 12; attempt += 1) {
+      const detail = document.getElementById("library-detail");
+      const heading = detail && detail.querySelector("h2");
+      if (heading && heading.textContent.trim() === guide.name) return;
+      const buttons = Array.from(document.querySelectorAll("#guide-list button"));
+      const target = buttons.find((button) => button.textContent.includes(guide.name));
+      if (target) target.click();
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
     await load();
-    openFromHash();
+    await openFromHash();
     const detail = document.getElementById("library-detail");
     if (detail) {
       new MutationObserver(() => annotateDetail()).observe(detail, { childList: true, subtree: true });
