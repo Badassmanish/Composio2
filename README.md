@@ -17,11 +17,14 @@ Working, run against live provider docs while building this:
 
 Not working, and visible rather than hidden:
 
-- **Docs portals that need a browser.** No Chromium in a free deployment, so JS-only and login-walled docs cannot be read. Those apps land in S2/S4/S5 with their attempted URLs listed. See "The one real gap" below.
+- **Docs portals that need a browser.** The deployment has no Chromium. Pages that answer plain HTTP with a JS shell or a 404 are re-read through Tavily's extract endpoint, which renders them server-side, and that text goes through the same firewall. It fixes page availability, not extraction coverage: a page that never states an obligation still yields no requirement.
 - **Anything behind a provider login.** Same cause, same handling.
 - **Review gates that live on a page it never fetched.** If the review policy is not on a page linked from the OAuth docs, the pipeline cannot see it. Every guide lists the pages it read so you can check.
 - **No console test.** No OAuth app was registered and no review submitted to build this, so every guide carries `console-test-pending`.
-- **The research layer is one search API and one model call.** Tavily finds the pages, Gemini reads the corpus and writes the section prose. If either key is missing the run still produces the deterministic result and says so in the trace.
+
+## Where the written sections come from
+
+The four sections - what you must configure, scopes, the review gate, gotchas - are built from the deterministic extractor (`src/oauth_investigator/sections.py`). Every requirement and review gate already carries a verbatim sentence and the URL it came from, so the page is complete with no model at all. Gemini is optional polish: it may restate those findings in plainer language, its claims still pass the verifier, and when it 429s or times out the page is the same minus the polish. Measured on production across ten apps outside the seed, the model failed on about half the runs and every run still rendered whatever the extractor had.
 
 ## The live app
 
