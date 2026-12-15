@@ -32,6 +32,7 @@ from .contracts import (
     Synthesis,
 )
 from .research import Corpus
+from .sections import deterministic_sections, merge
 
 # Ordered: first one that answers wins. Free-tier flash models occasionally return
 # 503 under load, so a single model would make synthesis look broken.
@@ -129,10 +130,19 @@ def synthesize(
             available=False,
             provider="none",
             model="",
-            note="No synthesis key is configured, so this run shows only what the deterministic extractor could quote.",
+            sections=deterministic_sections(result),
+            note="No synthesis key is configured, so the sections come from the deterministic extractor.",
         )
     if not corpus.sources:
-        return Synthesis(available=False, provider="gemini", model=GEMINI_MODEL, note="No sources were fetched, so there is nothing to synthesise.")
+        return Synthesis(
+            available=False,
+            provider="gemini",
+            model=GEMINI_MODEL,
+            sections=deterministic_sections(result),
+            note="No sources were fetched, so nothing was polished; the sections come from the deterministic extractor.",
+        )
+
+    base_sections = deterministic_sections(result)
 
     prompt = (
         f"FACT GRAPH\n{_facts_block(result)}\n\n"
@@ -184,10 +194,11 @@ def synthesize(
             available=False,
             provider="gemini",
             model=used_model or GEMINI_MODEL,
+            sections=base_sections,
             note=(
-                f"Synthesis failed ({type(exc).__name__}): the model did not answer within {int(timeout)}s on any model tried, "
+                f"Polish failed ({type(exc).__name__}): the model did not answer within {int(timeout)}s on any model tried, "
                 "so the written sections (what you must configure, scopes, gotchas) are missing. "
-                "The verdict, quoted evidence and sources below come from the deterministic extraction, not from the model."
+                "The verdict and sections below come from the deterministic extraction, not from the model."
             ),
         )
     if data is None:
@@ -195,7 +206,8 @@ def synthesize(
             available=False,
             provider="gemini",
             model=used_model or GEMINI_MODEL,
-            note=f"Gemini returned HTTP {last_status} on every model tried; showing extracted evidence only.",
+            sections=base_sections,
+            note=f"Polish failed (HTTP {last_status} on every model tried); the sections come from the deterministic extractor.",
         )
 
     allowed_numbers = set(result.facts.numbers)
@@ -225,7 +237,7 @@ def synthesize(
         available=True,
         provider="gemini",
         model=used_model or GEMINI_MODEL,
-        sections=sections,
+        sections=merge(sections, base_sections),
         unestablished=unestablished,
         dropped=dropped,
         note=f"{len(sections)} sections from {len(corpus.sources)} sources; {len(dropped)} claim(s) rejected by the verifier.",
