@@ -17,6 +17,7 @@ from __future__ import annotations
 from typing import List
 
 from .contracts import Finding, InvestigationResult, Section
+from .steps import steps_as_text
 
 # Which requirement topics belong in which section. Anything not named here is a
 # configuration step, which is the section a reader needs first.
@@ -72,6 +73,14 @@ def deterministic_sections(result: InvestigationResult) -> List[Section]:
         )
         if finding is not None:
             buckets[section].append(finding)
+
+    # The page's own structure: headings that name a task, the actions under them.
+    # These carry the page URL and no quote, which is a weaker claim than a
+    # requirement and renders as one.
+    for step in getattr(result, "steps", []) or []:
+        finding = _finding(steps_as_text(step), step.url, None)
+        if finding is not None:
+            buckets["configure"].append(finding)
 
     for gate in guide.gates:
         finding = _finding(

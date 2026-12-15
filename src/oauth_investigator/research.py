@@ -204,7 +204,7 @@ def _markdown_to_prose(text: str) -> str:
 TAVILY_EXTRACT_ENDPOINT = "https://api.tavily.com/extract"
 
 
-def tavily_extract(urls: Sequence[str], timeout: float = 8.0) -> Dict[str, str]:
+def tavily_extract(urls: Sequence[str], timeout: float = 8.0) -> Dict[str, tuple]:
     """Read pages server-side, including pages whose text only exists after JS runs.
 
     Plain HTTP gets a JS shell or a 404 on a modern docs portal. Tavily renders the
@@ -229,12 +229,13 @@ def tavily_extract(urls: Sequence[str], timeout: float = 8.0) -> Dict[str, str]:
         if response.status_code != 200:
             return {}
         data = response.json()
-        out: Dict[str, str] = {}
+        out: Dict[str, tuple] = {}
         for item in data.get("results", []) or []:
             url = (item.get("url") or "").strip()
-            text = _markdown_to_prose((item.get("raw_content") or "").strip())
+            markdown = (item.get("raw_content") or "").strip()
+            text = _markdown_to_prose(markdown)
             if url and len(text) > 400:
-                out[url] = text
+                out[url] = (text, markdown)
         return out
     except Exception:  # noqa: BLE001 - the extract is a fallback, never a dependency
         return {}

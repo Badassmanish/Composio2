@@ -35,6 +35,7 @@ from .contracts import (
     TraceStep,
     Timing,
 )
+from .steps import extract_steps
 from .extract import extract, score_difficulty, wait_display
 from .fetch import Fetcher
 from .rephrase import build_facts, render_summary, verify
@@ -369,6 +370,7 @@ def _finish(
     gates: Sequence = (),
     pages_read: int = 0,
 ) -> InvestigationResult:
+    steps = extract_steps(docs.pages)
     provider_host = ""
     if docs.pages:
         from urllib.parse import urlparse
@@ -412,4 +414,5 @@ def _finish(
         trace=trace,
         timing=Timing(total_ms=total, stages=stage_times),
         uncertainties=uncertainties,
+        steps=steps,
     )

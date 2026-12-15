@@ -27,6 +27,7 @@ from .contracts import AppIdentity, AttemptedURL, DocsRead, FetchedPage
 from .fetch import Fetcher
 from .policy import PolicyViolation, check_url, is_docs_host, registrable_domain
 from .research import tavily_extract
+from .steps import markdown_to_html
 from .seeds import by_slug, composio_slug, extra_domains, seed_docs
 
 MAX_PAGES = 6
@@ -340,7 +341,7 @@ def discover(
                 thin.append(attempt.url)
         if thin:
             extracted = tavily_extract(thin[:3])
-            for url, text in extracted.items():
+            for url, (text, markdown) in extracted.items():
                 page = FetchedPage(
                     url=url,
                     title=url,
@@ -349,6 +350,7 @@ def discover(
                     text_url=url,
                     tier="discovery",
                     is_docs_host=is_docs_host(url, provider_domains, extra_domains_t),
+                    raw=markdown_to_html(markdown),
                 )
                 got.append(page)
                 attempts.append(

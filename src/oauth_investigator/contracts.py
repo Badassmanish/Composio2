@@ -346,6 +346,17 @@ class Synthesis(BaseModel):
         return sum(len(section.findings) for section in self.sections)
 
 
+class Step(BaseModel):
+    """One task read from a docs page's structure: a heading, its actions, its URL."""
+
+    model_config = ConfigDict(frozen=True)
+
+    heading: str
+    items: List[str] = Field(default_factory=list)
+    code: Optional[str] = None
+    url: str
+
+
 class InvestigationResult(BaseModel):
     """The single object every run returns, batch or live."""
 
@@ -362,6 +373,7 @@ class InvestigationResult(BaseModel):
     trace: List[TraceStep] = Field(default_factory=list)
     timing: Timing = Field(default_factory=Timing)
     uncertainties: List[str] = Field(default_factory=list)
+    steps: List[Step] = Field(default_factory=list)
     console_status: Literal["console-test-pending"] = CONSOLE_STATUS
     generated_at: datetime = Field(default_factory=_utcnow)
     schema_version: str = "1.0"
