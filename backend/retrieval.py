@@ -206,6 +206,27 @@ async def resolve_docs(query: str) -> Dict[str, Any]:
                         live.append(page)
                         trace.append(f"Found the provider's docs index (llms.txt) and followed it to {llms_url}.")
 
+    # If what we hold is marketing pages with no OAuth language, try the usual
+    # developer subdomains before giving up. This is the difference between a
+    # useful guide for an obscure app and a page of nothing.
+    if not any("oauth" in (p.get("text") or "").lower() for p in live if p):
+        root = None
+        for page in live:
+            netloc = urlparse(page.get("url", "")).netloc.lower()
+            if netloc:
+                root = ".".join(netloc.split(".")[-2:])
+                break
+        if root:
+            candidates = [f"https://developer.{root}/", f"https://developers.{root}/", f"https://docs.{root}/", f"https://api.{root}/"]
+            async with httpx.AsyncClient(timeout=12.0, follow_redirects=True) as client:
+                found = await asyncio.gather(*[fetch_page(client, url) for url in candidates])
+            hits = [p for p in found if p and p.get("status") == 200 and "oauth" in (p.get("text") or "").lower()]
+            if hits:
+                trace.append(f"No OAuth language on the pages read; developer subdomain {_host_of(hits[0]['url'])} has it.")
+                live = hits[:2] + live
+            else:
+                trace.append("No OAuth language on the pages read, and no developer subdomain answered with any.")
+
     # Deduplicate, keep order, cap at 4 pages.
     seen = set()
     final: List[Dict[str, Any]] = []

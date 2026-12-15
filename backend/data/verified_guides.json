@@ -401,6 +401,152 @@
     "share_slug": "github-1797334920"
   },
   {
+    "id": "live-helpscout",
+    "name": "Help Scout",
+    "category": "SaaS Integration",
+    "difficulty": "Easy",
+    "setup_time": "~15 mins (estimate)",
+    "setup_hours": 0.25,
+    "approval_wait": "No approval gate found in the docs we read",
+    "approval_days": 0,
+    "managed_auth_status": "Not found in Composio toolkit docs",
+    "composio_decision": "Help Scout was not found in Composio's public toolkit docs under that name, so treat this as bring-your-own: register the OAuth app with the provider, then check Composio's dashboard for the toolkit under its exact slug.",
+    "gotcha_2026": "No single blocking surprise surfaced in the fetched docs.",
+    "agent_can_do": [
+      "Read Help Scout's OAuth docs and extract the authorize and token endpoints, redirect rules and scope list",
+      "Set the redirect URI to https://backend.composio.dev/api/v1/auth-apps/add in the provider console and in the Composio auth config",
+      "Generate the consent URL and a smoke test that exchanges the code and calls one read endpoint",
+      "Draft the scope justification and the review submission text from the integration's actual data use"
+    ],
+    "human_must_do": [
+      "Create or sign in to the Help Scout developer account, including any 2FA the console enforces",
+      "Accept the provider's developer terms on behalf of the company",
+      "Paste the client ID and secret into Composio, and keep the secret out of the repo"
+    ],
+    "steps": [
+      "Check whether Composio already provides a managed OAuth app for Help Scout (this guide read that page).",
+      "Open Help Scout's developer console and create an OAuth app.",
+      "Register the redirect URI https://backend.composio.dev/api/v1/auth-apps/add exactly as written.",
+      "Request the narrowest scopes that cover the workflow.",
+      "Exchange the authorization code for a token and call one read endpoint as a smoke test."
+    ],
+    "verified_facts": [
+      "1 provider documentation page(s) fetched and quoted for this guide.",
+      "No OAuth endpoint could be confirmed by a live probe; the endpoints below are documented, not tested."
+    ],
+    "uncertainties": [
+      "No OAuth endpoint answered a live probe; treat endpoint URLs as documented rather than tested.",
+      "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
+      "The fetched pages did not spell out the scope list; read the provider's scope reference before choosing.",
+      "Setup time is an estimate from the number of requirements found, not a measurement of a real registration.",
+      "No OAuth app was actually registered for this guide: no account was created and no consent screen was completed."
+    ],
+    "tested_live": false,
+    "sources": [
+      {
+        "title": "Composio toolkit: helpscout",
+        "url": "https://docs.composio.dev/toolkits/helpscout",
+        "checked_at": "2026-12-15T11:47:46Z",
+        "status": null
+      },
+      {
+        "title": "Help Scout: The AI-driven support platform for customer-first brands",
+        "url": "https://www.helpscout.com/",
+        "checked_at": "2026-12-15T11:47:47Z",
+        "status": null
+      }
+    ],
+    "templates": [],
+    "evidence_level": "documented",
+    "difficulty_score": 1,
+    "difficulty_reasons": [
+      "No authorize endpoint could be confirmed by a live probe, so the OAuth surface is unconfirmed."
+    ],
+    "evidence": [
+      {
+        "field": "managed_auth_status",
+        "claim": "Composio managed OAuth: not available",
+        "quote": null,
+        "source_url": "https://docs.composio.dev/toolkits/helpscout",
+        "source_kind": "composio_docs",
+        "checked_at": "2026-12-15T11:47:47Z"
+      },
+      {
+        "field": "probes",
+        "claim": "https://www.helpscout.com/oauth/authorize -> 404 (no endpoint at this URL)",
+        "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "source_url": "https://www.helpscout.com/oauth/authorize",
+        "source_kind": "probe",
+        "checked_at": "2026-12-15T11:47:47Z"
+      },
+      {
+        "field": "probes",
+        "claim": "https://www.helpscout.com/oauth2/authorize -> 404 (no endpoint at this URL)",
+        "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "source_url": "https://www.helpscout.com/oauth2/authorize",
+        "source_kind": "probe",
+        "checked_at": "2026-12-15T11:47:47Z"
+      },
+      {
+        "field": "probes",
+        "claim": "https://www.helpscout.com/authorize -> 404 (no endpoint at this URL)",
+        "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "source_url": "https://www.helpscout.com/authorize",
+        "source_kind": "probe",
+        "checked_at": "2026-12-15T11:47:47Z"
+      },
+      {
+        "field": "difficulty_score",
+        "claim": "Difficulty 1/5 (Easy)",
+        "quote": null,
+        "source_url": null,
+        "source_kind": "derived",
+        "checked_at": "2026-12-15T11:47:47Z"
+      }
+    ],
+    "probes": [
+      {
+        "url": "https://www.helpscout.com/oauth/authorize",
+        "method": "GET",
+        "status": 404,
+        "outcome": "no endpoint at this URL",
+        "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "checked_at": "2026-12-15T11:47:47Z"
+      },
+      {
+        "url": "https://www.helpscout.com/oauth2/authorize",
+        "method": "GET",
+        "status": 404,
+        "outcome": "no endpoint at this URL",
+        "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "checked_at": "2026-12-15T11:47:47Z"
+      },
+      {
+        "url": "https://www.helpscout.com/authorize",
+        "method": "GET",
+        "status": 404,
+        "outcome": "no endpoint at this URL",
+        "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "checked_at": "2026-12-15T11:47:47Z"
+      }
+    ],
+    "requirements": [],
+    "gates": [],
+    "blockers": [
+      {
+        "symptom": "redirect_uri_mismatch, or a blank error page after consent",
+        "cause": "The redirect URI in the request does not byte-match a registered URI (scheme, host, path, trailing slash).",
+        "fix": "Register https://backend.composio.dev/api/v1/auth-apps/add exactly, and use the same value in the authorise request."
+      }
+    ],
+    "docs_checked": [
+      "https://www.helpscout.com/"
+    ],
+    "generated_at": "2026-12-15T11:47:47Z",
+    "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
+    "share_slug": "helpscout-1797335267"
+  },
+  {
     "id": "live-linear",
     "name": "Linear",
     "category": "Issue Tracking",
