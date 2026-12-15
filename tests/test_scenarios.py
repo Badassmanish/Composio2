@@ -220,3 +220,32 @@ def test_s10_gate_without_wait_uses_the_literal_string():
     assert gate.wait.status == "not_stated"
     assert gate.wait.display == "wait not stated in docs"
     assert WAIT_NOT_STATED == "wait not stated in docs"
+
+
+class ExplodingFetcher(FakeFetcher):
+    """Every fetch raises the way a sandbox does when a name will not resolve."""
+
+    def __init__(self, error: Exception) -> None:
+        super().__init__({})
+        self.error = error
+
+    def fetch(self, url, provider_domains=(), extra_domains=(), allow_markdown_variant=True):
+        raise self.error
+
+    def get_text(self, url, accept="text/plain"):
+        raise self.error
+
+
+def test_a_resolution_failure_lands_in_a_state_not_a_crash():
+    deps = Deps(fetcher=ExplodingFetcher(OSError(16, "Device or resource busy")), catalog=FakeCatalog(True))  # type: ignore[arg-type]
+    result = investigate("SAP", deps)
+    assert result.outcome in {TerminalOutcome.S6_UNRESOLVED, TerminalOutcome.S2_MANAGED_BLOCKED, TerminalOutcome.S4_BYO_BLOCKED, TerminalOutcome.S5_NO_DOCS}
+    assert result.uncertainties
+
+
+def test_an_engine_exception_on_a_known_app_is_unrated_with_attempts():
+    deps = Deps(fetcher=ExplodingFetcher(RuntimeError("boom")), catalog=FakeCatalog(True))  # type: ignore[arg-type]
+    result = investigate("github", deps)
+    assert result.outcome is TerminalOutcome.S2_MANAGED_BLOCKED
+    assert result.docs.attempts, "an Unrated state must still list what was attempted"
+    assert any("RuntimeError" in item for item in result.uncertainties)

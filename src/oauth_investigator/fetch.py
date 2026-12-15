@@ -300,7 +300,8 @@ class Fetcher:
         try:
             check_url(url)
         except PolicyViolation as exc:
-            return attempt(url=url, tier=tier, outcome="policy_blocked", detail=exc.reason), None
+            outcome = "dns_error" if "DNS resolution failed" in exc.reason else "policy_blocked"
+            return attempt(url=url, tier=tier, outcome=outcome, detail=exc.reason), None  # type: ignore[arg-type]
 
         if self.respect_robots:
             allowed, note = self.robots.allows(url)
@@ -454,7 +455,8 @@ class Fetcher:
         try:
             check_url(url)
         except PolicyViolation as exc:
-            return AttemptedURL(url=url, tier="discovery", outcome="policy_blocked", detail=exc.reason), ""
+            outcome = "dns_error" if "DNS resolution failed" in exc.reason else "policy_blocked"
+            return AttemptedURL(url=url, tier="discovery", outcome=outcome, detail=exc.reason), ""  # type: ignore[arg-type]
         status, headers, body, final_url, size, error = self._get(url, accept)
         if error:
             return (

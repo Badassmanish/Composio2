@@ -23,6 +23,8 @@ from .contracts import InvestigationResult
 from .fetch import Fetcher, TTLCache
 from .machine import Deps, investigate
 from .render import render_artifact
+from .research import build_corpus
+from .synth import synthesize
 from .seeds import names as seed_names
 
 DEFAULT_OUT = Path("artifacts")
@@ -34,8 +36,12 @@ def make_deps() -> Deps:
     return Deps(fetcher=fetcher, catalog=ComposioCatalog(fetcher, cache=TTLCache(ttl_seconds=900)))
 
 
-def run_one(raw: str, deps: Deps, deadline_s: float = 52.0) -> InvestigationResult:
-    return investigate(raw, deps, deadline_s=deadline_s)
+def run_one(raw: str, deps: Deps, deadline_s: float = 52.0, research: bool = False) -> InvestigationResult:
+    result = investigate(raw, deps, deadline_s=deadline_s)
+    if research:
+        corpus = build_corpus(raw, result.docs.pages, tuple(result.app.allowed_roots), deps.fetcher)
+        result.synthesis = synthesize(result, corpus)
+    return result
 
 
 def run_batch(apps: Sequence[str], deps: Deps, workers: int = 3, deadline_s: float = 52.0) -> List[InvestigationResult]:
@@ -107,6 +113,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     live.add_argument("query")
     live.add_argument("--out", default=str(DEFAULT_OUT / "live"))
     live.add_argument("--deadline", type=float, default=52.0)
+    live.add_argument("--research", action="store_true", help="search the web and synthesise guidance from the sources")
 
     args = parser.parse_args(argv)
     deps = make_deps()
@@ -125,7 +132,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"\nwrote {artifact} ({artifact.stat().st_size} bytes) in {int(time.monotonic() - started)}s")
             print("states:", ", ".join(f"{k}={v}" for k, v in sorted(counts.items())))
             return 0
-        result = run_one(args.query, deps, deadline_s=args.deadline)
+        result = run_one(args.query, deps, deadline_s=args.deadline, research=args.research)
         slug = result.app.slug or "run"
         out.mkdir(parents=True, exist_ok=True)
         dump_results([result], out / f"{slug}.json")

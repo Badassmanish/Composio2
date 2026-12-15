@@ -127,8 +127,11 @@ def check_url(url: str, allow_private: bool = False) -> str:
         return url
     try:
         infos = socket.getaddrinfo(host, parsed.port or (443 if parsed.scheme == "https" else 80))
-    except socket.gaierror as exc:
-        raise PolicyViolation(url, f"DNS resolution failed ({exc.__class__.__name__})") from exc
+    except OSError as exc:
+        # gaierror is the normal shape; some sandboxes (Vercel's included) answer a
+        # missing name with EBUSY. Both mean the same thing: this host does not
+        # resolve, so nothing is fetched.
+        raise PolicyViolation(url, f"DNS resolution failed ({exc.__class__.__name__}: {exc})") from exc
     addresses = {info[4][0] for info in infos}
     if not addresses:
         raise PolicyViolation(url, "host did not resolve")

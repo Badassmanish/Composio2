@@ -172,6 +172,18 @@ def investigate(
         )
     docs.attempts = [*resolve_attempts, *docs.attempts]
     stage("docs", t0)
+    cache = getattr(deps.fetcher, "cache", None)
+    if cache is not None:
+        trace.append(
+            TraceStep(
+                stage="cache",
+                detail=(
+                    f"per-investigation fetch cache: {cache.hits} hit(s), {cache.misses} miss(es). "
+                    "Nothing is cached across requests and the library is never read."
+                ),
+                elapsed_ms=0,
+            )
+        )
     trace.append(
         TraceStep(
             stage="docs",
@@ -278,6 +290,17 @@ def investigate(
             )
         if extraction.gates and all(g.wait.status == "not_stated" for g in extraction.gates):
             uncertainties.append(f"No wait figure is stated in the provider's docs, so the guide reports '{WAIT_NOT_STATED}'.")
+
+    if outcome in (TerminalOutcome.S2_MANAGED_BLOCKED, TerminalOutcome.S4_BYO_BLOCKED, TerminalOutcome.S5_NO_DOCS) and not docs.attempts:
+        from .contracts import AttemptedURL
+
+        docs.attempts.append(
+            AttemptedURL(
+                url=identity.canonical_domain or raw,
+                outcome="blocked",
+                detail=f"no page could be attempted ({docs.block_reason or 'unknown'})",
+            )
+        )
 
     if outcome in (TerminalOutcome.S2_MANAGED_BLOCKED, TerminalOutcome.S4_BYO_BLOCKED, TerminalOutcome.S5_NO_DOCS):
         uncertainties.append(

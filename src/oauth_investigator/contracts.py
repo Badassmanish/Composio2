@@ -313,6 +313,39 @@ class ScoredGuide(BaseModel):
         return self
 
 
+class Finding(BaseModel):
+    """One synthesised sentence, tied to the source it came from."""
+
+    model_config = ConfigDict(frozen=True)
+
+    text: str
+    source_url: str
+    quote: Optional[str] = None
+
+
+class Section(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    name: str
+    findings: List[Finding] = Field(default_factory=list)
+
+
+class Synthesis(BaseModel):
+    """Gemini's reading of the corpus, with every claim verified against it."""
+
+    available: bool = False
+    provider: str = "none"
+    model: str = ""
+    sections: List[Section] = Field(default_factory=list)
+    unestablished: List[str] = Field(default_factory=list)
+    dropped: List[str] = Field(default_factory=list)
+    note: str = ""
+
+    @property
+    def finding_count(self) -> int:
+        return sum(len(section.findings) for section in self.sections)
+
+
 class InvestigationResult(BaseModel):
     """The single object every run returns, batch or live."""
 
@@ -325,6 +358,7 @@ class InvestigationResult(BaseModel):
     non_oauth_quote: Optional[EvidenceQuote] = None
     facts: FactGraph
     summary: Optional[Summary] = None
+    synthesis: Optional[Synthesis] = None
     trace: List[TraceStep] = Field(default_factory=list)
     timing: Timing = Field(default_factory=Timing)
     uncertainties: List[str] = Field(default_factory=list)

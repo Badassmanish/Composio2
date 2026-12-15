@@ -153,7 +153,13 @@ def resolve(raw: str, fetcher: Optional[Fetcher] = None) -> Tuple[AppIdentity, L
         # A host that answers but renders client-side still proves the app exists.
         # Treating that as "no such app" would be a false S6; it is an unreadable
         # docs surface, which is what S4 is for.
-        if answered is None and attempt.status_code == 200:
+        # A host proves the app exists only by answering something other than
+        # "no such page": a 403, a robots refusal, a rendered shell. A 404 means
+        # the domain is someone else's parking page, not this app.
+        proves_existence = attempt.outcome == "robots_disallowed" or (
+            attempt.status_code is not None and attempt.status_code not in (404, 410)
+        )
+        if answered is None and proves_existence:
             answered = (domain, attempt)
 
     if answered is not None:

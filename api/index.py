@@ -27,6 +27,30 @@ from oauth_investigator.cli import make_deps  # noqa: E402
 from oauth_investigator.machine import investigate  # noqa: E402
 from oauth_investigator.render import render_artifact  # noqa: E402
 from oauth_investigator.resolve import resolve  # noqa: E402
+from oauth_investigator.research import build_corpus  # noqa: E402
+from oauth_investigator.synth import synthesize  # noqa: E402
+from oauth_investigator.contracts import InvestigationResult, TraceStep  # noqa: E402
+from oauth_investigator.research import Corpus, Source  # noqa: E402
+
+
+def _corpus_from(data: dict) -> Corpus:
+    corpus = Corpus(
+        query=data.get("query", ""),
+        searched=bool(data.get("searched")),
+        search_provider=data.get("search_provider", "none"),
+        search_note=data.get("search_note", ""),
+    )
+    for item in data.get("sources", []):
+        corpus.sources.append(
+            Source(
+                url=item.get("url", ""),
+                title=item.get("title", ""),
+                text=item.get("text", ""),
+                kind=item.get("kind", "search-result"),
+                is_provider=bool(item.get("is_provider")),
+            )
+        )
+    return corpus
 
 
 def _query(path: str) -> dict:
@@ -84,11 +108,29 @@ class handler(BaseHTTPRequestHandler):  # noqa: N801 - Vercel's expected name
                     "attempts": [json.loads(a.model_dump_json()) for a in attempts],
                 }
             elif stage == "read":
-                result = investigate(payload.get("query", ""), deps, deadline_s=8.0)
+                query = payload.get("query", "")
+                result = investigate(query, deps, deadline_s=6.0)
+                corpus = build_corpus(query, result.docs.pages, tuple(result.app.allowed_roots), deps.fetcher)
+                result.trace.append(
+                    TraceStep(
+                        stage="research",
+                        detail=corpus.search_note + f" {len(corpus.sources)} source(s) in the corpus.",
+                        evidence=[source.url for source in corpus.sources][:8],
+                    )
+                )
+                body = json.loads(result.model_dump_json())
+                body["corpus"] = {
+                    **corpus.as_dict(),
+                    "sources": [
+                        {**source.as_dict(), "text": source.text[:4000]} for source in corpus.sources
+                    ],
+                }
+            elif stage == "synthesize":
+                result = InvestigationResult.model_validate(payload["result"])
+                corpus = _corpus_from(payload.get("corpus") or {})
+                result.synthesis = synthesize(result, corpus, timeout=6.0)
                 body = json.loads(result.model_dump_json())
             elif stage == "render":
-                from oauth_investigator.contracts import InvestigationResult
-
                 result = InvestigationResult.model_validate(payload["result"])
                 body = {"html": render_artifact([result])}
             else:
