@@ -26,7 +26,7 @@ from urllib.parse import urljoin, urlparse
 from .contracts import AppIdentity, AttemptedURL, DocsRead, FetchedPage
 from .fetch import Fetcher
 from .policy import PolicyViolation, check_url, is_docs_host, registrable_domain
-from .research import tavily_extract
+from .research import search, tavily_extract
 from .steps import markdown_to_html
 from .seeds import by_slug, composio_slug, extra_domains, seed_docs
 
@@ -403,6 +403,35 @@ def discover(
     pages = unique[:MAX_PAGES]
 
     readable_pages = [p for p in pages if p.is_docs_host and p.prose_chars >= 800]
+
+    if not readable_pages:
+        # Nothing on the guessed hosts answered. Ask search for the docs and read
+        # the answers through the extract, rather than reporting "no docs surface"
+        # for a provider whose docs simply live somewhere else.
+        results, _provider, _note = search(f"{identity.name or identity.raw_input} OAuth app developer documentation", timeout=6.0)
+        candidates = [
+            item["url"]
+            for item in results
+            if is_docs_host(item["url"], provider_domains, extra_domains_t)
+        ][:3]
+        if candidates:
+            for url, (text, markdown) in tavily_extract(candidates).items():
+                pages.append(
+                    FetchedPage(
+                        url=url,
+                        title=url,
+                        text=text,
+                        prose_chars=len(text),
+                        text_url=url,
+                        tier="discovery",
+                        is_docs_host=is_docs_host(url, provider_domains, extra_domains_t),
+                        raw=markdown_to_html(markdown),
+                    )
+                )
+                attempts.append(
+                    AttemptedURL(url=url, tier="discovery", status_code=200, outcome="ok", note="found by search, read via Tavily extract")
+                )
+            readable_pages = [p for p in pages if p.is_docs_host and p.prose_chars >= 800]
     blocking = [
         a
         for a in attempts
