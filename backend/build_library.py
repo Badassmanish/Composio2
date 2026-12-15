@@ -36,7 +36,7 @@ LIBRARY_APPS: List[str] = [
     "slack", "hubspot", "jira", "zoom", "intercom", "pipedrive",
     "monday", "shopify", "stripe", "salesforce", "google", "linkedin",
     "x", "docusign", "facebook", "microsoft",
-    "freshdesk", "twilio", "datadog", "gusto", "servicenow",
+    "freshdesk", "twilio", "datadog", "gusto", "servicenow", "canvas",
 ]
 
 

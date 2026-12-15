@@ -22,7 +22,7 @@ Most OAuth documentation answers none of these, because it is written per provid
 
 ## What it does
 
-**Library.** 29 apps spanning instant dev-mode setups (GitHub, Linear, Calendly) to review-gated ones (Slack, Google, Facebook, Jira, Shopify). Each guide carries a 1–5 difficulty score with its reasons, an estimated hands-on setup time, the longest documented approval wait, requirements with quotes, review gates with quotes, known blockers, an agent-versus-human split, and a table of what was read.
+**Library.** 29 apps (21 Easy, 8 Medium) spanning instant dev-mode setups (GitHub, Linear, Notion) to review-gated ones (Slack, Google, Facebook, Jira, Shopify). Each guide carries a 1–5 difficulty score with its reasons, an estimated hands-on setup time, the longest documented approval wait, requirements with quotes, review gates with quotes, known blockers, an agent-versus-human split, and a table of what was read.
 
 **Live generation.** Type any app name or docs URL and the agent runs in front of you:
 1. `resolve` — checks Composio's own toolkit page for the app, then finds the provider's developer docs
@@ -50,7 +50,7 @@ Starting at 1, add one for each of: six or more stated requirements, a review or
 
 ## What was verified, and what was not
 
-- **Verified by live probe:** the OAuth endpoint of 25 of the 28 library apps answered a request during the build, with the status recorded in each guide.
+- **Verified by live probe:** the OAuth endpoint of 25 of the 29 library apps answered a request during the build, with the status recorded in each guide.
 - **Verified by fetching:** every requirement and gate quote was read out of the provider's own documentation page at build time, with the URL stored next to the quote.
 - **Not verified:** no OAuth app was registered, no consent screen completed, no review submitted. `tested_live` is `false` on every guide and the UI says "console test pending" because that is the truth. Setup time is an estimate from the number of requirements found, and every guide says so in its own uncertainties.
 - **Excluded rather than faked:** QuickBooks and Xero serve their developer docs client-side only and returned no readable text. They are not in the library, because a guide written from memory is worse than a missing guide.
