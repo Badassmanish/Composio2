@@ -119,7 +119,7 @@ DEVIATIONS: List[Dict[str, str]] = [
     },
     {
         "guide": "Fetch tier 2: sandboxed headless Chromium / Browser Use for SPA portals.",
-        "build": "Tier 2 exists as a contract (Fetcher.browser_fetch) and reports browser_unavailable with a reason. Tier 1 is HTTP plus markdown variants (.md, llms.txt, alternate link) which covers most provider docs.",
+        "build": "Tier 1 is HTTP plus markdown variants (.md, llms.txt, alternate link). A page that answers as a JS shell or a 404 is re-read through Tavily's extract endpoint, which renders it server-side, and the text goes through the same firewall. Tier 2 still exists as a contract (Fetcher.browser_fetch) and reports browser_unavailable.",
         "why": "A free Vercel function has no Chromium and no page-render budget. Faking the tier would produce confident nonsense on JS-only docs.",
         "preserved": "Partly, and visibly: JS-only or login-walled docs become S2/S4 with every attempted URL and its status, which is the guide's own contract for that case.",
     },
@@ -137,7 +137,7 @@ DEVIATIONS: List[Dict[str, str]] = [
     },
     {
         "guide": "Review: Semgrep static rules and CodeRabbit PR triage.",
-        "build": "A pytest suite (52 tests) including the policy gateway tests that assert SSRF and host-allowlist refusals, plus the contract tests that make an invalid state unconstructible.",
+        "build": "A pytest suite (69 tests) including the policy gateway tests that assert SSRF and host-allowlist refusals, plus the contract tests that make an invalid state unconstructible.",
         "why": "CodeRabbit and hosted Semgrep are paid. The rules that matter here are assertions, not linter patterns.",
         "preserved": "Partly: automated review of the same invariants runs in CI-able tests; there is no third-party PR bot.",
     },
@@ -155,7 +155,7 @@ DEVIATIONS: List[Dict[str, str]] = [
     },
     {
         "guide": "Models: optional local Ollama rephraser with a claim verifier.",
-        "build": "Deterministic template only (rephrase.render_summary). The claim verifier still runs on every summary and reverts to verbatim quotes on any unsupported token.",
+        "build": "The sections are deterministic (sections.py, built from the extractor's requirements, gates and structure steps). Gemini is optional polish behind the same verifier: it may restate, never introduce, and its claims are dropped when the quote is not an exact substring of the fetched page.",
         "why": "No hosted model API is allowed and a local model adds nothing the template cannot do for four fixed questions.",
         "preserved": "Yes: the guide marks the model optional and requires the verifier either way.",
     },
@@ -167,7 +167,7 @@ DEVIATIONS: List[Dict[str, str]] = [
     },
     {
         "guide": "Deployment: live web runner on Vercel.",
-        "build": "The repo ships a stateless staged API (api/index.py + vercel.json) that runs inside free-plan limits, and a single-file HTML artifact that works offline. Nothing is deployed from here.",
+        "build": "Deployed on Vercel's free plan: https://composio2.vercel.app. The stateless staged API (api/index.py + vercel.json) splits read and synthesize because a free function cannot hold a 60s request; the page ships as one self-contained HTML file because the FastAPI preset publishes only what is committed in public/.",
         "why": "Deployment needs the owner's Vercel account; the brief also says not to deploy anything that has not passed the scenario tests.",
         "preserved": "The live path is real and was run cold on apps outside the seed list; the hosting step is the only part left to the owner.",
     },

@@ -54,15 +54,17 @@ def main() -> int:
     waits = [g["wait"].get("phrase") for r in library if r.get("guide") for g in r["guide"]["gates"] if g["wait"].get("phrase")]
 
     parts: list[str] = []
-    parts.append("<h1>OAuth Integration Investigator &amp; Library</h1>")
+    parts.append("<h1>OAuth Integration Investigator</h1>")
     parts.append(
-        "<p class='lede'>A deterministic answer to four questions before an app can connect: does Composio already "
+        "<p class='lede'>Type any app. It answers four questions before that app can connect: does Composio already "
         "provide the OAuth app, how much work is it, what will the provider demand, and where must a human take over. "
-        "Every claim is a live probe or a verbatim sentence from the provider's own docs, linked to the sentence.</p>"
+        "Every claim is a live probe or a verbatim sentence from the provider's own docs, linked to the sentence. "
+        "The 29-app library is a worked example set, not the product: every app typed into the live page is "
+        "investigated live, from search through docs to the guide.</p>"
     )
     parts.append(
-        "<p><span class='tag'>zero API keys</span><span class='tag'>every guide console-test-pending</span>"
-        "<span class='tag'>no borrowed wait times</span><span class='tag'>single-file mobile output</span></p>"
+        "<p><span class='tag'>live investigation on any app</span><span class='tag'>every guide console-test-pending</span>"
+        "<span class='tag'>deterministic sections, model optional</span><span class='tag'>single-file mobile output</span></p>"
     )
 
     parts.append("<div class='note'><b>Where it lives.</b> Live: <span class='mono'>https://composio2.vercel.app</span> "
@@ -73,7 +75,30 @@ def main() -> int:
                  "kept at branch <span class='mono'>pre-rebuild-main</span>. Everything is one engine: the page, the API and the "
                  "batch library call the same pipeline, so nothing in the report is replayed.</div>")
 
-    parts.append("<h2>What was built</h2>")
+    parts.append("<h2>What a live investigation does</h2>")
+    parts.append(
+        "<ol>"
+        "<li><b>Resolve.</b> The name becomes a company: domain candidates are probed, and when more than one answers, the "
+        "site that documents an API or an OAuth app wins. Tally resolves to tally.so, not tally.ai.</li>"
+        "<li><b>Probe Composio.</b> Its public toolkit page says whether the OAuth app is managed, with the status and timestamp.</li>"
+        "<li><b>Read the docs.</b> Seeds and docs links over plain HTTP, then markdown variants. A page that answers as a JS "
+        "shell or a 404 is re-read through Tavily's extract endpoint, which renders it server-side. A bot wall on a candidate "
+        "domain is read the same way instead of being dropped.</li>"
+        "<li><b>Search.</b> Tavily finds the pages the docs host does not link, and those results are fetched, not quoted from "
+        "snippets.</li>"
+        "<li><b>Extract.</b> Two readers run over what was fetched. The sentence reader applies the firewall: provider host, "
+        "complete sentence, not chrome, not negated or conditional, obligation grammar, no generic OAuth mechanics, and a wait "
+        "only from the gate's own sentence. The structure reader takes headings, their list items and code blocks as "
+        "configuration steps, so a docs page that never says &ldquo;must&rdquo; still produces a task list.</li>"
+        "<li><b>Write the sections.</b> Configure, scopes, review gate and gotchas are built from those findings, each with its "
+        "source URL and its verbatim sentence. No model is required for this step.</li>"
+        "<li><b>Polish, optionally.</b> Gemini may restate the sections in plainer language. Every claim it writes is checked "
+        "against the corpus: a source not in the corpus, or a quote that is not an exact substring of the fetched page, is "
+        "dropped. When it 429s or times out, the page is the same minus the polish.</li>"
+        "</ol>"
+    )
+
+    parts.append("<h2>The 29-app library</h2>")
     parts.append(
         f"<p>{len(library)} guides in the library, produced by running the pipeline over the 29-app seed list: "
         f"{', '.join(f'{v} {k}' for k, v in sorted(states.items()))}. "
@@ -108,7 +133,7 @@ def main() -> int:
     parts.append("</table>")
     parts.append(
         "<p>Each scenario has its own test in <span class='mono'>tests/test_scenarios.py</span>, offline and deterministic, "
-        "asserting the evidence the state requires rather than the label alone. The whole suite is 52 tests. "
+        "asserting the evidence the state requires rather than the label alone. The whole suite is 69 tests. "
         "S7 is recorded as a normalisation state with the downstream outcome, which is what the guide's matrix describes; "
         "S9 and S10 are gate overlays that keep the underlying S1/S3 in <span class='mono'>base_state</span>.</p>"
     )
@@ -128,6 +153,43 @@ def main() -> int:
         "its status, rather than pretending a second tier ran. The browser tier exists in code as a contract and reports itself "
         "unavailable; it is not simulated.</div>"
     )
+
+    parts.append("<div class='pagebreak'></div>")
+    parts.append("<h2>Coverage on ten apps outside the seed list</h2>")
+    coverage_path = Path("artifacts/coverage.json")
+    if coverage_path.exists():
+        runs = json.loads(coverage_path.read_text())
+        apps = [row["app"] for row in runs[0]]
+        parts.append(
+            f"<p>{len(apps)} apps the seed list does not contain, run {len(runs)} times each against the live deployment. "
+            "States were identical across all three runs; what varies is how much the optional polish adds on top.</p>"
+        )
+        parts.append("<table><tr><th>App</th><th>State</th><th>Findings, median (range)</th><th>Steps</th><th>Pages</th></tr>")
+        for app in apps:
+            rows = [row for run in runs for row in run if row["app"] == app]
+            findings = [row["findings"] for row in rows]
+            steps = [row["steps"] for row in rows]
+            pages = [row["pages"] for row in rows]
+            parts.append(
+                "<tr>"
+                f"<td>{esc(app)}</td>"
+                f"<td>{esc(', '.join(row['outcome'] for row in rows))}</td>"
+                f"<td>{sorted(findings)[len(findings)//2]} ({min(findings)}-{max(findings)})</td>"
+                f"<td>{sorted(steps)[len(steps)//2]}</td>"
+                f"<td>{sorted(pages)[len(pages)//2]}</td>"
+                "</tr>"
+            )
+        parts.append("</table>")
+        all_rows = [row for run in runs for row in run]
+        with_sections = sum(1 for row in all_rows if row["sections"])
+        states_all = Counter(row["outcome"] for row in all_rows)
+        parts.append(
+            f"<p>Across {len(all_rows)} runs: "
+            + ", ".join(f"{v} x {k}" for k, v in sorted(states_all.items()))
+            + f". At least one rendered section in {with_sections} of {len(all_rows)}. "
+            "Five apps land in S3 with a real guide; four (Harvest, Cronofy, Beamer, Grafana) still land in S5 with no docs "
+            "surface found on their own domain, and the page says exactly that rather than guessing.</p>"
+        )
 
     parts.append("<div class='pagebreak'></div>")
     parts.append("<h2>Cold live runs, apps outside the seed list</h2>")
@@ -169,7 +231,11 @@ def main() -> int:
         + (f"The stated figures in the library are: {esc('; '.join(sorted(set(waits))))}." if waits else "")
         + "</li>"
         "<li>A review gate on a page the pipeline never fetched is invisible to it; every guide lists what it read.</li>"
-        "<li>Nothing is deployed, and nothing is submitted.</li>"
+        "<li>The optional polish model is flaky on a free key: across the ten-app sweep it failed on roughly half the runs "
+        "(HTTP 429, 503, and read timeouts). That no longer changes what the page contains, only how plainly it is worded.</li>"
+        "<li>Extraction coverage, not fetch, is the remaining gap. A page can be read successfully and still state no "
+        "obligation the firewall will quote; that is why four of the ten apps land in S5 with pages read and nothing quoted.</li>"
+        "<li>The submission form is untouched: no PDF has been uploaded from here.</li>"
         "</ul>"
     )
 

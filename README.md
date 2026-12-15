@@ -105,7 +105,7 @@ A sentence can only become evidence if it passes all of these, in order. Each re
 python -m venv .venv && . .venv/bin/activate
 pip install -e . pytest
 
-pytest -q                                            # 52 tests, no network
+pytest -q                                            # 69 tests, no network
 python -m oauth_investigator.cli live "Supabase"      # one live run
 python -m oauth_investigator.cli batch --out artifacts
 python scripts/verify_citations.py artifacts/library.json   # every quote found on its page
@@ -113,7 +113,7 @@ python scripts/build_artifact.py                     # rebuild artifacts/library
 python scripts/build_pdf.py                          # the submission PDF
 ```
 
-Tests are offline and deterministic: `tests/test_scenarios.py` has one test per state asserting the evidence that state requires, `tests/test_evidence.py` covers the firewall rules, `tests/test_contracts.py` makes invalid states impossible to construct, `tests/test_policy.py` covers the SSRF gateway, `tests/test_render.py` covers the single-file output.
+Tests are offline and deterministic: `tests/test_scenarios.py` has one test per state asserting the evidence that state requires, `tests/test_evidence.py` covers the firewall rules, `tests/test_contracts.py` makes invalid states impossible to construct, `tests/test_policy.py` covers the SSRF gateway, `tests/test_render.py` covers the single-file output, and `tests/test_hardening.py` covers the extract fallback on a JS shell and a 404, the structure reader, the synthesis retry and its deterministic floor, the verifier's refusals, the no-search-provider path, cache scoping between investigations, and the four states the page renders.
 
 ## Free-tier deviations, and the one real gap
 
