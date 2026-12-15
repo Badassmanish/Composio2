@@ -26,6 +26,7 @@ from urllib.parse import urljoin, urlparse
 from .contracts import AppIdentity, AttemptedURL, DocsRead, FetchedPage
 from .fetch import Fetcher
 from .policy import PolicyViolation, check_url, is_docs_host, registrable_domain
+from .research import tavily_extract
 from .seeds import by_slug, composio_slug, extra_domains, seed_docs
 
 MAX_PAGES = 6
@@ -324,10 +325,34 @@ def discover(
                 )
             )
         got: List[FetchedPage] = []
+        thin: List[str] = []
         for attempt, page in results:
             attempts.append(attempt)
-            if page is not None:
+            if page is not None and page.prose_chars >= 800:
                 got.append(page)
+            elif attempt.outcome in ("js_shell", "not_found", "empty", "blocked", "timeout") or (
+                page is not None and page.prose_chars < 800
+            ):
+                # A modern docs portal answers plain HTTP with a JS shell or a 404.
+                # Tavily renders the page on its side, which is the only browser we
+                # have in a free deployment. Read it there and keep the same URL for
+                # citations, so the evidence firewall still applies.
+                thin.append(attempt.url)
+        if thin:
+            extracted = tavily_extract(thin[:3])
+            for url, text in extracted.items():
+                page = FetchedPage(
+                    url=url,
+                    title=url,
+                    text=text,
+                    prose_chars=len(text),
+                    text_url=url,
+                    tier="discovery",
+                )
+                got.append(page)
+                attempts.append(
+                    AttemptedURL(url=url, tier="discovery", status_code=200, outcome="ok", note="read via Tavily extract")
+                )
         return got
 
     seed_urls = [u for u in dict.fromkeys([*seeds]) if u]

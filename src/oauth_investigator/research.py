@@ -176,3 +176,42 @@ def build_corpus(
                 Source(url=url, title=result.get("title", url), text=result["content"], kind=kind + "-snippet", is_provider=is_provider)
             )
     return corpus
+
+
+TAVILY_EXTRACT_ENDPOINT = "https://api.tavily.com/extract"
+
+
+def tavily_extract(urls: Sequence[str], timeout: float = 8.0) -> Dict[str, str]:
+    """Read pages server-side, including pages whose text only exists after JS runs.
+
+    Plain HTTP gets a JS shell or a 404 on a modern docs portal. Tavily renders the
+    page on its own side and returns the text, which is the only way to read those
+    pages without a browser in the deployment. Returns {url: text}; an empty dict
+    means the extract failed and the caller keeps its honest degradation.
+    """
+    key = tavily_key()
+    if not key or not urls:
+        return {}
+    try:
+        with httpx.Client(timeout=timeout) as client:
+            response = client.post(
+                TAVILY_EXTRACT_ENDPOINT,
+                json={
+                    "api_key": key,
+                    "urls": list(urls)[:5],
+                    "extract_depth": "advanced",
+                    "format": "markdown",
+                },
+            )
+        if response.status_code != 200:
+            return {}
+        data = response.json()
+        out: Dict[str, str] = {}
+        for item in data.get("results", []) or []:
+            url = (item.get("url") or "").strip()
+            text = (item.get("raw_content") or "").strip()
+            if url and len(text) > 400:
+                out[url] = text
+        return out
+    except Exception:  # noqa: BLE001 - the extract is a fallback, never a dependency
+        return {}
