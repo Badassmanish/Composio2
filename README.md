@@ -21,7 +21,20 @@ Not working, and visible rather than hidden:
 - **Anything behind a provider login.** Same cause, same handling.
 - **Review gates that live on a page it never fetched.** If the review policy is not on a page linked from the OAuth docs, the pipeline cannot see it. Every guide lists the pages it read so you can check.
 - **No console test.** No OAuth app was registered and no review submitted to build this, so every guide carries `console-test-pending`.
-- **Nothing is deployed yet.** The staged API is written (`api/index.py`, `vercel.json`) and has not been hosted.
+- **The research layer is one search API and one model call.** Tavily finds the pages, Gemini reads the corpus and writes the section prose. If either key is missing the run still produces the deterministic result and says so in the trace.
+
+## The live app
+
+<https://composio2.vercel.app> is the deployed app: one page, four states, built with Vite, React and Tailwind on shadcn registry components.
+
+- **Empty.** The input, four example chips, and what the result will contain.
+- **Researching.** Staged progress with the live trace underneath, so a slow search looks like work rather than a hang.
+- **Result.** The verdict (managed or bring your own), what you must configure, scopes, the review gate, gotchas, and quoted evidence with a link to the exact sentence, then the sources and a collapsed audit trail.
+- **Failure.** What went wrong, in the pipeline's own words, and a retry.
+
+The page is served as a single self-contained HTML file: `scripts/inline.mjs` folds the built JS and CSS into `public/index.html` after `vite build`. That is not a style choice. Vercel's FastAPI preset publishes only the files that exist in the repository's `public/` directory, so a bundle written into `public/assets` at build time is not served and the page renders blank. Inlining also means the deployed page makes no external asset requests.
+
+Two stages, because a free function cannot hold a long request: `POST /api/stage/read` runs the investigation and returns the result plus the research corpus, and `POST /api/stage/synthesize` turns that corpus into section prose and returns the finished result. The function has `maxDuration` 60, the corpus is trimmed to about 6k characters, and synthesis output is capped. Measured on production: Airtable 2.9s + 2.5s, Calendly 5.7s + 8.2s.
 
 ## The live flow
 
@@ -132,4 +145,4 @@ A live example from the cold runs: Webflow returned S5 in 2.4 seconds — `devel
 - Setup time is an estimate from the number of requirements found, and is labelled as an estimate.
 - Approval waits are quoted from the docs, never experienced.
 - A review gate on a page the pipeline never fetched is invisible to it, which is why every guide lists what it read.
-- Nothing is deployed, and nothing is submitted.
+- The app is deployed and the submission form is untouched: no PDF has been uploaded.
