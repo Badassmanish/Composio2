@@ -348,6 +348,7 @@ def discover(
                     prose_chars=len(text),
                     text_url=url,
                     tier="discovery",
+                    is_docs_host=is_docs_host(url, provider_domains, extra_domains_t),
                 )
                 got.append(page)
                 attempts.append(
