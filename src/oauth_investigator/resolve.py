@@ -150,6 +150,20 @@ def resolve(raw: str, fetcher: Optional[Fetcher] = None) -> Tuple[AppIdentity, L
             )
             continue
         attempts.append(attempt)
+        if page is None and attempt.status_code == 200:
+            # A bot wall in front of the real site is not "no such app". Read it
+            # through the extract, which renders it from Tavily's side.
+            for url, (text, markdown) in tavily_extract([f"https://{domain}"]).items():
+                page = FetchedPage(
+                    url=url,
+                    title=url,
+                    text=text,
+                    prose_chars=len(text),
+                    text_url=url,
+                    tier="discovery",
+                    is_docs_host=True,
+                    raw=markdown_to_html(markdown),
+                )
         if page is not None and page.prose_chars > 200:
             candidates.append((rank, domain, page, attempt))
         # A host that answers but renders client-side still proves the app exists.
