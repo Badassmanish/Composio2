@@ -1,43 +1,125 @@
 # Composio OAuth Compass
 
-> **Developer OAuth Setup & Approval Intelligence Platform** — assess OAuth 2.0 setup effort, external review wait times, Composio Managed vs. BYO trade-offs, and Agent-vs-Human handoffs in 15 seconds.
+A working answer to the APM Integrations take-home: **given any app that supports OAuth, tell a developer how hard it is to get an OAuth app ready, how long the approval actually takes, what will block them, and which parts an agent can do for them.**
 
-## Live Demo & Deployment
+- Live app: <https://composio2.vercel.app>
+- Library of 28 apps, built by running the pipeline in this repo, not typed by hand
+- Every factual field carries either a live HTTP probe result or a quoted sentence from the provider's own docs
+- Works with **no API keys at all**. Keys only add prose polish.
 
-- **Local Verified URL:** `http://127.0.0.1:8000` (FastAPI API + Static Frontend served under one origin)
-- **Production Deployment (Vercel):** Configured via [`vercel.json`](vercel.json) so `/api/*` routes to `backend/main.py` and `/` serves `frontend/`. Set `TAVILY_API_KEY`, `GEMINI_API_KEY` (or `OPENAI_API_KEY`), and `COMPOSIO_API_KEY` in Vercel Project Environment Variables, then run `vercel --prod`.
+---
 
-## 3-Command Local Setup
+## The problem this solves
+
+An agent builder needs their users to connect an app. Before they launch they may have to register an OAuth app with the provider and get it approved. The real questions are not "how do I do OAuth" — they are:
+
+1. Do I need to register an app at all, or does Composio already provide a managed one?
+2. How much work is this, and is there a review wait I have to plan a launch around?
+3. What exactly will the provider require, and what will get me rejected?
+4. What can an agent do for me, and where do I have to take over?
+
+Most OAuth documentation answers none of these, because it is written per provider and assumes you already chose that provider. This app answers them per app, with the evidence attached.
+
+## What it does
+
+**Library.** 28 apps spanning instant dev-mode setups (GitHub, Linear, Calendly) to review-gated ones (Slack, Google, Facebook, Jira, Shopify). Each guide carries a 1–5 difficulty score with its reasons, an estimated hands-on setup time, the longest documented approval wait, requirements with quotes, review gates with quotes, known blockers, an agent-versus-human split, and a table of what was read.
+
+**Live generation.** Type any app name or docs URL and the agent runs in front of you:
+1. `resolve` — checks Composio's own toolkit page for the app, then finds the provider's developer docs
+2. `collect` — fetches those pages and keeps the text it will quote
+3. `probe` — calls the provider's OAuth discovery document and its authorize endpoint with an unregistered `client_id`, and records the HTTP status and error
+4. `synthesize` — extracts requirements and gates with quotes, scores difficulty, and (only if a Gemini key is set) rewrites two prose fields using nothing but the extracted evidence
+
+Each stage is a separate request, so the browser shows the agent working and no single request can time out.
+
+## Key decisions
+
+**Evidence before prose.** The extractor is deterministic regex and keyword-window work over fetched text. A language model is optional and only ever rephrases fields that already exist; it cannot introduce a fact. This is the direct answer to the brief's ask for "sound judgment about evidence" — a guide whose numbers came from a model's memory cannot be audited.
+
+**Probe, don't trust.** "This provider supports OAuth 2.0" is a claim. Calling its authorize endpoint with a fake client and getting `invalid_client` back is evidence. Probes record the URL, status, error and timestamp. A probe never creates an app, authorises a user, or touches an account: the rejection happens before any state exists. For apps in the library we start from a known endpoint as a *hypothesis*, and if it has moved the probe reports a dead URL rather than quietly believing the hint.
+
+**Live Composio lookup, no stored catalog.** The first question a developer has is whether they need to register anything. We read that app's page on `docs.composio.dev` at request time. There is no `composio_catalog.json` to go stale, and no hand-counted total to defend. The counts on the home screen are computed from the guides the API just returned, and the toolkit-page count is counted from Composio's own index with a timestamp and a link.
+
+**Keyless by default.** Retrieval uses curated docs seeds, then a crawl of the provider's own developer links, then the provider's `llms.txt` index when it publishes one. Tavily is used if a key is present, never required. Generation produces a complete guide with no LLM: the model pass only tightens wording.
+
+**Separate setup effort from approval wait.** A 30-minute form can still cost six weeks of review. They are different numbers on purpose, because they consume different things: engineering time versus launch schedule.
+
+## How difficulty is scored
+
+Starting at 1, add one for each of: six or more stated requirements, a review or verification gate, a business-verification or security-audit requirement, a documented wait of 14+ days. Capped at 5. 1–2 Easy, 3 Medium, 4–5 Hard. Every point is listed in the UI as a reason, so a reader can disagree with the number and see exactly where it came from.
+
+## What was verified, and what was not
+
+- **Verified by live probe:** the OAuth endpoint of 25 of the 28 library apps answered a request during the build, with the status recorded in each guide.
+- **Verified by fetching:** every requirement and gate quote was read out of the provider's own documentation page at build time, with the URL stored next to the quote.
+- **Not verified:** no OAuth app was registered, no consent screen completed, no review submitted. `tested_live` is `false` on every guide and the UI says "console test pending" because that is the truth. Setup time is an estimate from the number of requirements found, and every guide says so in its own uncertainties.
+- **Excluded rather than faked:** QuickBooks and Xero serve their developer docs client-side only and returned no readable text. They are not in the library, because a guide written from memory is worse than a missing guide.
+
+See [`docs/VERIFICATION_LOG.md`](docs/VERIFICATION_LOG.md) for the sample check the brief asks for: what the first automated pass got wrong, what I corrected, and what remains unverifiable without a real console session.
+
+## Running it
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-python3 backend/sync_composio.py --fallback
-uvicorn backend.main:app --reload
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn backend.main:app --reload      # http://127.0.0.1:8000
 ```
 
-Open `http://localhost:8000` in your browser. To enable live web search and LLM synthesis instead of heuristic fallback mode, export `TAVILY_API_KEY` and `GEMINI_API_KEY` (or `OPENAI_API_KEY`) in a local `.env` file (see [`.env.example`](.env.example)).
+Optional keys (neither is required):
 
-## Key Product Decisions
+```bash
+export GEMINI_API_KEY=...   # prose polish only
+export TAVILY_API_KEY=...   # docs discovery when a curated seed does not exist
+```
 
-1. **Setup Effort vs. Approval Wait Split:** Hands-on developer registration (`setup_hours`, e.g., `~40 mins`) is separated from external review latency (`approval_days`, e.g., Slack's up to 10 weeks or Google's 4–6+ weeks + annual CASA LOV audit).
-2. **Composio Managed-First Triage:** Every lookup checks [`backend/data/composio_catalog.json`](backend/data/composio_catalog.json) (139 Managed vs. 548 BYO across 687 toolkits) before recommending BYO app creation, surfacing trade-offs like Slack's Standard vs. Legacy managed apps.
-3. **Strict Agent-vs-Human Handoff:** Each guide separates automatable tasks (scope mapping, YAML manifests, callback URI `https://backend.composio.dev/api/v1/auth-apps/add`) from human-only steps (2FA logins, Super Admin roles, CASA labs).
-4. **Contract-First Honesty:** Both the 6 verified December 2026 guides and live `/api/investigate` outputs share one Pydantic v2 contract (`OAuthGuide` in [`backend/schemas.py`](backend/schemas.py)). Any unverified SLA or heuristic field is tagged `[Needs Live Verification]`.
+Rebuild the library by running the pipeline over the app list:
 
-## Verification Log
+```bash
+python -m backend.build_library                # all apps
+python -m backend.build_library zendesk figma  # specific apps
+python -m backend.build_library --merge asana  # add or refresh without dropping the rest
+```
 
-- **Automated Test Suite (`pytest tests/`):** Verified all 8 tests pass — Pydantic schema validation (`tests/test_schemas.py`), 6-guide baseline validation (`tests/test_verified_data.py`), and FastAPI endpoint tests for `/api/health`, `/api/guides`, `/api/catalog/{slug}`, and `/api/investigate` (`tests/test_api.py`).
-- **Localhost Browser Audit (`http://127.0.0.1:8000`):** Verified Chart.js Setup vs. Approval chart rendering, difficulty/search filtering, `localStorage` checklist persistence across reload, Markdown `.md` export, Slack/Google Blocker Template clipboard copy, Live Investigator 4-stage trace + Zendesk/Figma rendering, Verification & Decisions audit table, and zero console errors on desktop (`1280x800`) and mobile (`375x812`).
-- **Hands-On Console Test Status (`tested_live`):** All 6 baseline guides are grounded in official December 2026 provider documentation (`sources`), while `tested_live` remains `false` in [`backend/data/verified_guides.json`](backend/data/verified_guides.json) pending interactive 2FA developer console registration for:
-  - **GitHub:** Register test OAuth App (`https://backend.composio.dev/api/v1/auth-apps/add`) and confirm expiring user token settings ahead of the Jan 5, 2027 mandate.
-  - **Notion:** Create Public Integration, verify immutable installation scope setting before save, and test workspace consent redirect.
-  - **Slack:** Import the Slack App Manifest YAML at `api.slack.com/apps` and verify Public Distribution checklist behavior.
-  *(Flip `tested_live: true` per provider after logging firsthand console notes.)*
+Tests:
 
-## Known Limitations & 100-App Scaling Plan
+```bash
+pytest -q
+```
 
-- **Offline / Missing-Key Mode:** Without `TAVILY_API_KEY` and `GEMINI_API_KEY`/`OPENAI_API_KEY`, `/api/investigate` gracefully returns a heuristic `OAuthGuide` (`mode: "fallback"`) tagged `[Needs Live Verification]` rather than live-crawled doc synthesis.
-- **100-App Scaling Plan:**
-  1. Run `backend/sync_composio.py` with live `COMPOSIO_API_KEY` on a weekly cron to keep all 687+ Composio toolkits indexed.
-  2. Batch-run `investigate_app()` across the top 100 BYO SaaS apps using `TAVILY_API_KEY` + Gemini Structured Outputs to pre-populate candidate guides.
-  3. Gate every PR adding guides via `pytest tests/test_verified_data.py` and schedule periodic doc-link drift checks against `sources`.
+## API
+
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /api/health` | guide count, whether keys are present, Composio index count and when it was counted |
+| `GET /api/guides` | the library, optionally `?difficulty=Easy|Medium|Hard` |
+| `GET /api/guides/{id}` | one guide with its evidence |
+| `GET /api/catalog/{slug}` | live Composio managed-versus-BYO lookup for any app |
+| `POST /api/investigate` | one-shot generation for an app name or docs URL |
+| `POST /api/investigate/{resolve,collect,probe,synthesize}` | the same pipeline, stage by stage, for the live trace |
+
+## Limitations
+
+- Setup-time estimates are derived from requirement counts, not measured on a real registration.
+- Approval waits are whatever the provider's docs state near review language; several providers state no number, and those guides say "wait not stated" rather than inventing one.
+- The docs crawler reads HTML. Providers that render documentation entirely in JavaScript cannot be read, and the guide says so instead of filling the gap.
+- Reviews and audits change; every guide records when its sources were fetched, and the library is meant to be rebuilt rather than edited.
+- The live agent is strongest on apps with a public developer docs site. For a private or very new app it may find nothing, and it will say that rather than guess.
+
+## Layout
+
+```
+backend/
+  catalog.py        live Composio managed-OAuth lookup (no key)
+  retrieval.py      docs discovery + fetch (no key; Tavily optional)
+  probe.py          OAuth discovery + authorize endpoint probes
+  extract.py        deterministic evidence extraction and scoring
+  pipeline.py       resolve -> collect -> probe -> synthesize
+  build_library.py  runs the pipeline over the app list to build the library
+  schemas.py        Pydantic contract, evidence-first
+  data/             the generated library
+frontend/
+  index.html        UI shell
+  app.js            library, investigator and decisions tabs
+  evidence.js       evidence panel, live KPI counts, shareable guide links
+tests/              contract, extraction and endpoint tests
+```
