@@ -208,6 +208,25 @@ def quote_is_usable(quote: str, topic: str) -> bool:
     return any(word in low for word in context)
 
 
+def trim_quote(text: str, topic: str) -> str:
+    """Drop list labels and asides that ran into the sentence carrying the rule."""
+    objects = TOPIC_OBJECT.get(topic, ())
+    segments = re.split(r"(?<=[.!?])\s+(?=[A-Z])", text)
+    if len(segments) > 1:
+        for segment in reversed(segments):
+            low = segment.lower()
+            if any(obj in low for obj in objects) and ACTION_WORDS.search(segment):
+                return segment.strip()
+    # Run-on bullets with no full stop before the rule: cut at the obligation itself.
+    marker = re.search(r"(You (?:must|need to|should|will need to|have to)|It must|This must)\b", text)
+    if marker and marker.start() > 0:
+        candidate = text[marker.start():].strip()
+        low = candidate.lower()
+        if any(obj in low for obj in objects):
+            return candidate
+    return text.strip()
+
+
 def collect_requirements(pages: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], Dict[str, List[Dict[str, str]]]]:
     """Pull provider-specific requirements out of documentation pages, with quotes.
 
@@ -222,6 +241,7 @@ def collect_requirements(pages: List[Dict[str, Any]]) -> Tuple[List[Dict[str, An
         text = page.get("text", "")
         for topic, (pattern, require) in TOPIC_PATTERNS.items():
             for quote in find_quotes(text, pattern, require=require, max_quotes=3):
+                quote = trim_quote(quote, topic)
                 if not quote_is_usable(quote, topic):
                     continue
                 bucket = by_topic.setdefault(topic, [])
@@ -249,7 +269,14 @@ def collect_requirements(pages: List[Dict[str, Any]]) -> Tuple[List[Dict[str, An
                 "quote": hits[0]["quote"],
             }
         )
-    return requirements, by_topic
+    merged: List[Dict[str, Any]] = []
+    for requirement in requirements:
+        same = next((item for item in merged if item.get("quote") and item["quote"] == requirement.get("quote")), None)
+        if same:
+            same["name"] = f"{same['name']} and {requirement['name'].split(' ', 1)[-1].lower()}"
+            continue
+        merged.append(requirement)
+    return merged, by_topic
 
 
 UNIVERSAL_PATTERNS = {
@@ -284,7 +311,10 @@ def collect_gates(pages: List[Dict[str, Any]], by_topic: Dict[str, List[Dict[str
     for page in pages:
         text = page.get("text", "")
         days, phrase, quote = find_wait(text)
-        if days is None or not quote or not quote_is_usable(quote, "app_review"):
+        if days is None or not quote:
+            continue
+        quote = trim_quote(quote, "app_review")
+        if not quote_is_usable(quote, "app_review"):
             continue
         max_days = max(max_days, days)
         gates.append(

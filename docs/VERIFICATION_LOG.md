@@ -2,7 +2,7 @@
 
 The brief asks for a sample of the guidance checked against real sources, and for what was learned, corrected, or could not be verified. This is that record.
 
-Regenerated 2026-12-15 from the shipped library, after the extraction rules changed. Every quote below is one the current extractor accepts and that a reader can check at the URL beside it. Earlier drafts of this section quoted sentences the current rules reject, which is why the sample is smaller and some counts differ from the first draft.
+Regenerated 2026-12-15 from the shipped library, after the extraction rules changed. Every quote below is one the current extractor accepts and that a reader can check at the URL beside it.
 
 **What survives the standard.** Of the 29 guides in the library, 5 carry a provider-specific requirement with a usable quote and 5 carry a review gate. The rest carry probe evidence and documented OAuth mechanics but no provider-specific requirement, and their guides say so rather than padding the list.
 
@@ -13,7 +13,7 @@ Regenerated 2026-12-15 from the shipped library, after the extraction rules chan
 - **Gate: Provider review or verification** - quoted wait: 10 weeks
   - Submission timeline ​ Currently, the preliminary part of the review takes up to 10 business days to receive feedback, while the functional review takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes.
   - source: https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/
-- **Live probe:** `https://slack.com/oauth/v2/authorize` returned HTTP 200 at 2026-12-15T12:12:03Z (endpoint live, returned a page)
+- **Live probe:** `https://slack.com/oauth/v2/authorize` returned HTTP 200 at 2026-12-15T12:16:18Z (endpoint live, returned a page)
 
 ### Google - Medium (3/5), evidence level `probed`
 
@@ -32,7 +32,7 @@ Regenerated 2026-12-15 from the shipped library, after the extraction rules chan
 - **Gate: Security review or audit** - no wait stated in the fetched text
   - Apps accessing restricted data from or through a third-party server must undergo an annual security assessment by a Google-approved third party.
   - source: https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification
-- **Live probe:** `https://accounts.google.com/.well-known/openid-configuration` returned HTTP 200 at 2026-12-15T12:12:28Z (OAuth discovery document published)
+- **Live probe:** `https://accounts.google.com/.well-known/openid-configuration` returned HTTP 200 at 2026-12-15T12:16:43Z (OAuth discovery document published)
 
 ### Shopify - Medium (3/5), evidence level `documented`
 
@@ -45,34 +45,31 @@ Regenerated 2026-12-15 from the shipped library, after the extraction rules chan
 
 ### Airtable - Easy (1/5), evidence level `probed`
 
-- **Requirement: Publish a privacy policy**
+- **Requirement: Publish a privacy policy and terms of service**
   - Most properties are optional, but note that the Privacy policy URL and Terms of service URL must be provided before sharing your OAuth integration with other users - if you have not provided them, other users will not be able to authorize your integration.
   - source: https://airtable.com/developers/web/guides/oauth-integrations.md
-- **Requirement: Publish terms of service**
-  - Most properties are optional, but note that the Privacy policy URL and Terms of service URL must be provided before sharing your OAuth integration with other users - if you have not provided them, other users will not be able to authorize your integration.
-  - source: https://airtable.com/developers/web/guides/oauth-integrations.md
-- **Live probe:** `https://airtable.com/.well-known/oauth-authorization-server` returned HTTP 200 at 2026-12-15T12:11:53Z (OAuth discovery document published)
+- **Live probe:** `https://airtable.com/.well-known/oauth-authorization-server` returned HTTP 200 at 2026-12-15T12:16:10Z (OAuth discovery document published)
 
 ### Hubspot - Easy (1/5), evidence level `probed`
 
 - **Requirement: Plan for admin consent**
-  - A developer account An app associated with your developer account A HubSpot account to install your app in (you can use an existing account or create a test account ) You must be a Super Admin to install an app in a HubSpot account.
+  - You must be a Super Admin to install an app in a HubSpot account.
   - source: https://developers.hubspot.com/docs/apps/legacy-apps/authentication/oauth-quickstart-guide
-- **Live probe:** `https://api.hubspot.com/.well-known/oauth-authorization-server` returned HTTP 200 at 2026-12-15T12:12:05Z (OAuth discovery document published)
+- **Live probe:** `https://api.hubspot.com/.well-known/oauth-authorization-server` returned HTTP 200 at 2026-12-15T12:16:19Z (OAuth discovery document published)
 
 ### Figma - Medium (3/5), evidence level `probed`
 
 - **Gate: Provider app review** - no wait stated in the fetched text
   - Enter all the steps that are required for in order for the OAuth app reviewer to successfully test your application and understand its features.
   - source: https://developers.figma.com/docs/rest-api/oauth-apps/
-- **Live probe:** `https://figma.com/.well-known/openid-configuration` returned HTTP 200 at 2026-12-15T12:11:47Z (OAuth discovery document published)
+- **Live probe:** `https://figma.com/.well-known/openid-configuration` returned HTTP 200 at 2026-12-15T12:16:05Z (OAuth discovery document published)
 
 ### Dropbox - Medium (3/5), evidence level `probed`
 
 - **Gate: Provider app review** - no wait stated in the fetched text
   - Requesting more scope and content access than required may result in end users not accepting your OAuth request and could impact your app review process.
   - source: https://docs.dropboxapi.com/dropbox-api/docs/oauth
-- **Live probe:** `https://docs.dropboxapi.com/.well-known/oauth-authorization-server` returned HTTP 200 at 2026-12-15T12:11:57Z (OAuth discovery document published)
+- **Live probe:** `https://docs.dropboxapi.com/.well-known/oauth-authorization-server` returned HTTP 200 at 2026-12-15T12:16:13Z (OAuth discovery document published)
 
 ## 2. Corrections the first pass forced
 
@@ -80,13 +77,15 @@ Regenerated 2026-12-15 from the shipped library, after the extraction rules chan
 
 **Universal OAuth mechanics were listed as provider requirements.** Redirect URIs, HTTPS, scopes and token refresh appeared as requirements on almost every guide, and they are true of every provider. *Fixed:* They are gone from requirements and counted separately only to show the docs were read.
 
-**Quotes that said the opposite were used as support.** Facebook's App Review gate was supported by "If your app will only be used by app users who have a role on the app itself, App Review is not required." *Fixed:* Negations, conditionals, navigation chrome, mid-sentence fragments, timestamps and off-topic sentences are rejected before a requirement or gate is created. Facebook now carries probe evidence only.
+**Quotes that said the opposite were used as support.** Facebook's App Review gate was supported by "If your app will only be used by app users who have a role on the app itself, App Review is not required." *Fixed:* Negations, conditionals, navigation chrome, mid-sentence fragments, timestamps and off-topic sentences are rejected. Facebook now carries probe evidence only.
 
 **A documentation timestamp was read as an approval wait.** Gusto reported a 26-day approval wait taken from "Updated 26 days ago". *Fixed:* Waits are ignored in sentences mentioning tokens, validity, updates or relative dates, and capped at 180 days.
 
-**Sentences were being cut mid-thought.** Google's privacy-policy quote stopped at "...the manner in which your application". *Fixed:* Fragments split by HTML tags are rejoined until the sentence ends, so a quote now reads as a complete statement.
+**Sentences were cut mid-thought and list labels ran into the rule.** Google's privacy-policy quote stopped at "...the manner in which your application"; HubSpot's admin-consent quote began "A developer account An app associated with your developer account...". *Fixed:* Fragments are rejoined until the sentence ends, and a quote is trimmed to the clause that carries the obligation ("You must be a Super Admin to install an app in a HubSpot account.").
 
-**A review gate and an Easy score coexisted.** Google was scored 4/5 in one build and 3/5 in another while the page said Hard. *Fixed:* A guide that names a review gate cannot score Easy, and the library is regenerated rather than edited, so a score always comes from the same rules as its reasons.
+**One sentence produced two requirements.** Airtable's privacy-policy and terms-of-service requirements cited the same sentence, which read as duplication. *Fixed:* Requirements sharing a quote are merged into one, named for what the sentence actually says: "Publish a privacy policy and terms of service".
+
+**A review gate and an Easy score coexisted.** Google was scored 4/5 in one build and 3/5 in another while the page said Hard. *Fixed:* A guide that names a review gate cannot score Easy, and the library is regenerated rather than edited.
 
 **Composio's toolkit slug is not always the app name.** `docs.composio.dev/toolkits/google` does not exist, so Google's guide said Composio had no managed app while Composio manages it as `gmail`. *Fixed:* An alias map resolves google to gmail, x to twitter, meta to facebook, microsoft to outlook.
 

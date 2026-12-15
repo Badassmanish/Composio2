@@ -4,8 +4,8 @@
     "name": "Airtable",
     "category": "Databases",
     "difficulty": "Easy",
-    "setup_time": "~25 mins (estimate)",
-    "setup_hours": 0.41,
+    "setup_time": "~20 mins (estimate)",
+    "setup_hours": 0.33,
     "approval_wait": "No approval gate found in the docs we read",
     "approval_days": 0,
     "managed_auth_status": "Composio-managed OAuth available (airtable)",
@@ -33,7 +33,7 @@
     "verified_facts": [
       "Composio toolkit page for 'airtable' fetched 2026-12-15T11:53:12Z: managed OAuth available (schemes: OAUTH2)",
       "2 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:11:53Z: https://airtable.com/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published)."
+      "Live probe at 2026-12-15T12:16:10Z: https://airtable.com/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -52,13 +52,13 @@
       {
         "title": "Airtable Web API",
         "url": "https://airtable.com/developers/web/guides/oauth-integrations",
-        "checked_at": "2026-12-15T12:11:53Z",
+        "checked_at": "2026-12-15T12:16:10Z",
         "status": null
       },
       {
         "title": "https://airtable.com/developers/web/guides/oauth-integrations.md",
         "url": "https://airtable.com/developers/web/guides/oauth-integrations.md",
-        "checked_at": "2026-12-15T12:11:53Z",
+        "checked_at": "2026-12-15T12:16:10Z",
         "status": null
       }
     ],
@@ -77,23 +77,15 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 API Key Frequently Asked Questions How do I set up custom OAuth credentials for Airtable? Use your own Airtable OAuth integration when you want users to see your app's name on the consent screen and control the credentials yourself. Crea",
         "source_url": "https://docs.composio.dev/toolkits/airtable",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:11:53Z"
+        "checked_at": "2026-12-15T12:16:10Z"
       },
       {
         "field": "requirements",
-        "claim": "Publish a privacy policy",
+        "claim": "Publish a privacy policy and terms of service",
         "quote": "Most properties are optional, but note that the Privacy policy URL and Terms of service URL must be provided before sharing your OAuth integration with other users - if you have not provided them, other users will not be able to authorize your integration.",
         "source_url": "https://airtable.com/developers/web/guides/oauth-integrations.md",
         "source_kind": "provider_docs",
-        "checked_at": "2026-12-15T12:11:53Z"
-      },
-      {
-        "field": "requirements",
-        "claim": "Publish terms of service",
-        "quote": "Most properties are optional, but note that the Privacy policy URL and Terms of service URL must be provided before sharing your OAuth integration with other users - if you have not provided them, other users will not be able to authorize your integration.",
-        "source_url": "https://airtable.com/developers/web/guides/oauth-integrations.md",
-        "source_kind": "provider_docs",
-        "checked_at": "2026-12-15T12:11:53Z"
+        "checked_at": "2026-12-15T12:16:10Z"
       },
       {
         "field": "probes",
@@ -101,7 +93,7 @@
         "quote": "issuer=https://airtable.com/oauth2/v1; scopes_supported=7",
         "source_url": "https://airtable.com/.well-known/oauth-authorization-server",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:53Z"
+        "checked_at": "2026-12-15T12:16:10Z"
       },
       {
         "field": "probes",
@@ -109,7 +101,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://airtable.com/oauth2/v1/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:53Z"
+        "checked_at": "2026-12-15T12:16:10Z"
       },
       {
         "field": "difficulty_score",
@@ -117,7 +109,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:11:53Z"
+        "checked_at": "2026-12-15T12:16:10Z"
       }
     ],
     "probes": [
@@ -127,7 +119,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://airtable.com/oauth2/v1; scopes_supported=7",
-        "checked_at": "2026-12-15T12:11:53Z"
+        "checked_at": "2026-12-15T12:16:10Z"
       },
       {
         "url": "https://airtable.com/oauth2/v1/authorize",
@@ -135,19 +127,13 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:11:53Z"
+        "checked_at": "2026-12-15T12:16:10Z"
       }
     ],
     "requirements": [
       {
-        "name": "Publish a privacy policy",
+        "name": "Publish a privacy policy and terms of service",
         "detail": "The consent screen or app submission usually requires a reachable privacy policy URL.",
-        "source_url": "https://airtable.com/developers/web/guides/oauth-integrations.md",
-        "quote": "Most properties are optional, but note that the Privacy policy URL and Terms of service URL must be provided before sharing your OAuth integration with other users - if you have not provided them, other users will not be able to authorize your integration."
-      },
-      {
-        "name": "Publish terms of service",
-        "detail": "App review frequently requires terms or a developer agreement on the same domain.",
         "source_url": "https://airtable.com/developers/web/guides/oauth-integrations.md",
         "quote": "Most properties are optional, but note that the Privacy policy URL and Terms of service URL must be provided before sharing your OAuth integration with other users - if you have not provided them, other users will not be able to authorize your integration."
       }
@@ -164,9 +150,9 @@
       "https://airtable.com/developers/web/guides/oauth-integrations",
       "https://airtable.com/developers/web/guides/oauth-integrations.md"
     ],
-    "generated_at": "2026-12-15T12:11:53Z",
+    "generated_at": "2026-12-15T12:16:10Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "airtable-1797336713"
+    "share_slug": "airtable-1797336970"
   },
   {
     "id": "live-asana",
@@ -201,7 +187,7 @@
     "verified_facts": [
       "Composio toolkit page for 'asana' fetched 2026-12-15T11:53:14Z: managed OAuth available (schemes: OAUTH2)",
       "2 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:11:54Z: https://api.asana.com/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published)."
+      "Live probe at 2026-12-15T12:16:11Z: https://api.asana.com/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -220,13 +206,13 @@
       {
         "title": "OAuth",
         "url": "https://developers.asana.com/docs/oauth",
-        "checked_at": "2026-12-15T12:11:55Z",
+        "checked_at": "2026-12-15T12:16:11Z",
         "status": null
       },
       {
         "title": "OAuth scopes",
         "url": "https://developers.asana.com/docs/oauth-scopes",
-        "checked_at": "2026-12-15T12:11:55Z",
+        "checked_at": "2026-12-15T12:16:11Z",
         "status": null
       }
     ],
@@ -246,7 +232,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for Asana? Use your own Asana app when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Asana app Sign in to ",
         "source_url": "https://docs.composio.dev/toolkits/asana",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:11:55Z"
+        "checked_at": "2026-12-15T12:16:11Z"
       },
       {
         "field": "probes",
@@ -254,7 +240,7 @@
         "quote": "issuer=https://app.asana.com; scopes_supported=0",
         "source_url": "https://api.asana.com/.well-known/oauth-authorization-server",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:55Z"
+        "checked_at": "2026-12-15T12:16:11Z"
       },
       {
         "field": "probes",
@@ -262,7 +248,7 @@
         "quote": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
         "source_url": "https://app.asana.com/-/oauth_authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:55Z"
+        "checked_at": "2026-12-15T12:16:11Z"
       },
       {
         "field": "probes",
@@ -270,7 +256,7 @@
         "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
         "source_url": "https://asana.com//app.asana.com/-/oauth_authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:55Z"
+        "checked_at": "2026-12-15T12:16:11Z"
       },
       {
         "field": "difficulty_score",
@@ -278,7 +264,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:11:55Z"
+        "checked_at": "2026-12-15T12:16:11Z"
       }
     ],
     "probes": [
@@ -288,7 +274,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://app.asana.com; scopes_supported=0",
-        "checked_at": "2026-12-15T12:11:54Z"
+        "checked_at": "2026-12-15T12:16:11Z"
       },
       {
         "url": "https://app.asana.com/-/oauth_authorize",
@@ -296,7 +282,7 @@
         "status": 200,
         "outcome": "endpoint live, served a sign-in page",
         "detail": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
-        "checked_at": "2026-12-15T12:11:55Z"
+        "checked_at": "2026-12-15T12:16:11Z"
       },
       {
         "url": "https://asana.com//app.asana.com/-/oauth_authorize",
@@ -304,7 +290,7 @@
         "status": 404,
         "outcome": "no endpoint at this URL",
         "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
-        "checked_at": "2026-12-15T12:11:54Z"
+        "checked_at": "2026-12-15T12:16:11Z"
       }
     ],
     "requirements": [],
@@ -320,9 +306,9 @@
       "https://developers.asana.com/docs/oauth",
       "https://developers.asana.com/docs/oauth-scopes"
     ],
-    "generated_at": "2026-12-15T12:11:55Z",
+    "generated_at": "2026-12-15T12:16:11Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "asana-1797336715"
+    "share_slug": "asana-1797336971"
   },
   {
     "id": "live-box",
@@ -357,7 +343,7 @@
     "verified_facts": [
       "Composio toolkit page for 'box' fetched 2026-12-15T11:53:19Z: managed OAuth available (schemes: OAUTH2)",
       "4 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:11:59Z: https://api.box.com/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published)."
+      "Live probe at 2026-12-15T12:16:15Z: https://api.box.com/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -376,25 +362,25 @@
       {
         "title": "OAuth 2.0 authentication - Box Dev Docs",
         "url": "https://developer.box.com/guides/authentication/oauth2",
-        "checked_at": "2026-12-15T12:12:00Z",
+        "checked_at": "2026-12-15T12:16:16Z",
         "status": null
       },
       {
         "title": "Applications - Box Dev Docs",
         "url": "https://developer.box.com/guides/applications",
-        "checked_at": "2026-12-15T12:12:00Z",
+        "checked_at": "2026-12-15T12:16:16Z",
         "status": null
       },
       {
         "title": "OAuth 2.0 without SDKs - Box Dev Docs",
         "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
-        "checked_at": "2026-12-15T12:12:00Z",
+        "checked_at": "2026-12-15T12:16:16Z",
         "status": null
       },
       {
         "title": "OAuth 2.0 with SDKs - Box Dev Docs",
         "url": "https://developer.box.com/guides/authentication/oauth2/with-sdk",
-        "checked_at": "2026-12-15T12:12:00Z",
+        "checked_at": "2026-12-15T12:16:16Z",
         "status": null
       }
     ],
@@ -414,7 +400,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 Tools ( 286 ) Triggers ( 20 ) Add domain to list of allowed collaboration domains BOX_ADD_ALLOWED_COLLABORATION_DOMAIN Add classification to file BOX_ADD_CLASSIFICATION_TO_FILE Add classification to folder BOX_ADD_CLASSIFICATION_TO_FOLDE",
         "source_url": "https://docs.composio.dev/toolkits/box",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:00Z"
+        "checked_at": "2026-12-15T12:16:16Z"
       },
       {
         "field": "probes",
@@ -422,7 +408,7 @@
         "quote": "issuer=https://api.box.com; scopes_supported=0",
         "source_url": "https://api.box.com/.well-known/oauth-authorization-server",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:00Z"
+        "checked_at": "2026-12-15T12:16:16Z"
       },
       {
         "field": "probes",
@@ -430,15 +416,15 @@
         "quote": "issuer=https://api.box.com; scopes_supported=0",
         "source_url": "https://accounts.box.com/.well-known/oauth-authorization-server",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:00Z"
+        "checked_at": "2026-12-15T12:16:16Z"
       },
       {
         "field": "probes",
-        "claim": "https://account.box.com/api/oauth2/authorize -> 200 (endpoint live, unregistered client_id rejected)",
-        "quote": "HTTP 200, error=invalid_client. The endpoint exists and validates client IDs.",
+        "claim": "https://account.box.com/api/oauth2/authorize -> 200 (endpoint live, returned a page)",
+        "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://account.box.com/api/oauth2/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:00Z"
+        "checked_at": "2026-12-15T12:16:16Z"
       },
       {
         "field": "probes",
@@ -446,7 +432,7 @@
         "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
         "source_url": "https://box.mintlify.site/_mintlify/api/og/v2?division=Documentation\\u0026amp;title=OAuth+2.0+authentication\\u0026amp;description=How+the+OAuth+2.0+flow+works+on+Box%2C+from+the+authorization+URL+to+the+access+token+your+app+u",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:00Z"
+        "checked_at": "2026-12-15T12:16:16Z"
       },
       {
         "field": "probes",
@@ -454,7 +440,7 @@
         "quote": "HTTP 403. Endpoint exists and refuses anonymous probes.",
         "source_url": "https://box.com/guides/authorization/platform-app-approval",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:00Z"
+        "checked_at": "2026-12-15T12:16:16Z"
       },
       {
         "field": "difficulty_score",
@@ -462,7 +448,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:00Z"
+        "checked_at": "2026-12-15T12:16:16Z"
       }
     ],
     "probes": [
@@ -472,7 +458,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://api.box.com; scopes_supported=0",
-        "checked_at": "2026-12-15T12:11:59Z"
+        "checked_at": "2026-12-15T12:16:15Z"
       },
       {
         "url": "https://accounts.box.com/.well-known/oauth-authorization-server",
@@ -480,15 +466,15 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://api.box.com; scopes_supported=0",
-        "checked_at": "2026-12-15T12:11:59Z"
+        "checked_at": "2026-12-15T12:16:15Z"
       },
       {
         "url": "https://account.box.com/api/oauth2/authorize",
         "method": "GET",
         "status": 200,
-        "outcome": "endpoint live, unregistered client_id rejected",
-        "detail": "HTTP 200, error=invalid_client. The endpoint exists and validates client IDs.",
-        "checked_at": "2026-12-15T12:11:59Z"
+        "outcome": "endpoint live, returned a page",
+        "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
+        "checked_at": "2026-12-15T12:16:15Z"
       },
       {
         "url": "https://box.mintlify.site/_mintlify/api/og/v2?division=Documentation\\u0026amp;title=OAuth+2.0+authentication\\u0026amp;description=How+the+OAuth+2.0+flow+works+on+Box%2C+from+the+authorization+URL+to+the+access+token+your+app+u",
@@ -496,7 +482,7 @@
         "status": 404,
         "outcome": "no endpoint at this URL",
         "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
-        "checked_at": "2026-12-15T12:12:00Z"
+        "checked_at": "2026-12-15T12:16:15Z"
       },
       {
         "url": "https://box.com/guides/authorization/platform-app-approval",
@@ -504,7 +490,7 @@
         "status": 403,
         "outcome": "endpoint live but gated",
         "detail": "HTTP 403. Endpoint exists and refuses anonymous probes.",
-        "checked_at": "2026-12-15T12:11:59Z"
+        "checked_at": "2026-12-15T12:16:15Z"
       }
     ],
     "requirements": [],
@@ -522,9 +508,9 @@
       "https://developer.box.com/guides/authentication/oauth2/without-sdk",
       "https://developer.box.com/guides/authentication/oauth2/with-sdk"
     ],
-    "generated_at": "2026-12-15T12:12:00Z",
+    "generated_at": "2026-12-15T12:16:16Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "box-1797336720"
+    "share_slug": "box-1797336976"
   },
   {
     "id": "live-canvas",
@@ -559,7 +545,7 @@
     "verified_facts": [
       "Composio toolkit page for 'canvas' fetched 2026-12-15T11:57:30Z: managed OAuth available (schemes: OAUTH2)",
       "1 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:13:16Z: https://canvas.instructure.com/oauth/authorize answered HTTP 503 (inconclusive)."
+      "Live probe at 2026-12-15T12:17:28Z: https://canvas.instructure.com/oauth/authorize answered HTTP 503 (inconclusive)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -578,7 +564,7 @@
       {
         "title": "OAuth2 - Canvas LMS REST API Documentation",
         "url": "https://canvas.instructure.com/doc/api/file.oauth.html",
-        "checked_at": "2026-12-15T12:13:16Z",
+        "checked_at": "2026-12-15T12:17:28Z",
         "status": null
       }
     ],
@@ -598,7 +584,7 @@
         "quote": "Authentication Details Composio-managed OAuth not available OAuth2 API Key Tools ( 574 ) Triggers ( 6 ) Abort Quiz Report Generation CANVAS_ABORT_QUIZ_REPORT_GENERATION Add conversation message CANVAS_ADD_CONVERSATION_MESSAGE Add course to favorites CANVAS_ADD_COURSE_TO_FAVORITES Add group to favori",
         "source_url": "https://docs.composio.dev/toolkits/canvas",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:13:16Z"
+        "checked_at": "2026-12-15T12:17:28Z"
       },
       {
         "field": "probes",
@@ -606,7 +592,7 @@
         "quote": "HTTP 503.",
         "source_url": "https://canvas.instructure.com/oauth/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:13:16Z"
+        "checked_at": "2026-12-15T12:17:28Z"
       },
       {
         "field": "probes",
@@ -614,7 +600,7 @@
         "quote": "HTTP 503.",
         "source_url": "https://canvas.instructure.com/oauth2/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:13:16Z"
+        "checked_at": "2026-12-15T12:17:28Z"
       },
       {
         "field": "probes",
@@ -622,7 +608,7 @@
         "quote": "HTTP 503.",
         "source_url": "https://canvas.instructure.com/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:13:16Z"
+        "checked_at": "2026-12-15T12:17:28Z"
       },
       {
         "field": "difficulty_score",
@@ -630,7 +616,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:13:16Z"
+        "checked_at": "2026-12-15T12:17:28Z"
       }
     ],
     "probes": [
@@ -640,7 +626,7 @@
         "status": 503,
         "outcome": "inconclusive",
         "detail": "HTTP 503.",
-        "checked_at": "2026-12-15T12:13:16Z"
+        "checked_at": "2026-12-15T12:17:28Z"
       },
       {
         "url": "https://canvas.instructure.com/oauth2/authorize",
@@ -648,7 +634,7 @@
         "status": 503,
         "outcome": "inconclusive",
         "detail": "HTTP 503.",
-        "checked_at": "2026-12-15T12:13:16Z"
+        "checked_at": "2026-12-15T12:17:27Z"
       },
       {
         "url": "https://canvas.instructure.com/authorize",
@@ -656,7 +642,7 @@
         "status": 503,
         "outcome": "inconclusive",
         "detail": "HTTP 503.",
-        "checked_at": "2026-12-15T12:13:16Z"
+        "checked_at": "2026-12-15T12:17:27Z"
       }
     ],
     "requirements": [],
@@ -671,9 +657,9 @@
     "docs_checked": [
       "https://canvas.instructure.com/doc/api/file.oauth.html"
     ],
-    "generated_at": "2026-12-15T12:13:16Z",
+    "generated_at": "2026-12-15T12:17:28Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "canvas-1797336796"
+    "share_slug": "canvas-1797337048"
   },
   {
     "id": "live-discord",
@@ -709,7 +695,7 @@
     "verified_facts": [
       "Composio toolkit page for 'discord' fetched 2026-12-15T11:53:11Z: managed OAuth available (schemes: OAUTH2)",
       "3 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:11:52Z: https://discord.com/oauth2/authorize answered HTTP 200 (endpoint live, returned a page)."
+      "Live probe at 2026-12-15T12:16:09Z: https://discord.com/oauth2/authorize answered HTTP 200 (endpoint live, returned a page)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -728,19 +714,19 @@
       {
         "title": "OAuth2 - Documentation - Discord",
         "url": "https://docs.discord.com/developers/topics/oauth2",
-        "checked_at": "2026-12-15T12:11:52Z",
+        "checked_at": "2026-12-15T12:16:09Z",
         "status": null
       },
       {
         "title": "Discord",
         "url": "https://discord.com/oauth2/authorize",
-        "checked_at": "2026-12-15T12:11:52Z",
+        "checked_at": "2026-12-15T12:16:09Z",
         "status": null
       },
       {
         "title": "https://discord.com/.well-known/oauth-authorization-server",
         "url": "https://discord.com/.well-known/oauth-authorization-server",
-        "checked_at": "2026-12-15T12:11:52Z",
+        "checked_at": "2026-12-15T12:16:09Z",
         "status": null
       }
     ],
@@ -759,7 +745,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 Tools ( 28 ) Triggers ( 1 ) Consume Entitlement (Deprecated) DISCORD_CONSUME_ENTITLEMENT Delete Test Entitlement (Deprecated) DISCORD_DELETE_TEST_ENTITLEMENT Delete User Application Role Connection DISCORD_DELETE_USER_APPLICATION_ROLE_CO",
         "source_url": "https://docs.composio.dev/toolkits/discord",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:11:52Z"
+        "checked_at": "2026-12-15T12:16:09Z"
       },
       {
         "field": "requirements",
@@ -767,7 +753,7 @@
         "quote": "Bot vs User Accounts Developers must abide by the terms of service , which includes refraining from automating standard user accounts (generally called \u201cself-bots\u201d) outside of the OAuth2/bot API.",
         "source_url": "https://docs.discord.com/developers/topics/oauth2",
         "source_kind": "provider_docs",
-        "checked_at": "2026-12-15T12:11:52Z"
+        "checked_at": "2026-12-15T12:16:09Z"
       },
       {
         "field": "probes",
@@ -775,7 +761,7 @@
         "quote": "issuer=https://discord.com; scopes_supported=0",
         "source_url": "https://discord.com/.well-known/openid-configuration",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:52Z"
+        "checked_at": "2026-12-15T12:16:09Z"
       },
       {
         "field": "probes",
@@ -783,7 +769,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://discord.com/oauth2/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:52Z"
+        "checked_at": "2026-12-15T12:16:09Z"
       },
       {
         "field": "probes",
@@ -791,7 +777,7 @@
         "quote": "HTTP 400. The endpoint exists and refused an unregistered client or redirect URI.",
         "source_url": "https://discord.com/api/oauth2/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:52Z"
+        "checked_at": "2026-12-15T12:16:09Z"
       },
       {
         "field": "probes",
@@ -799,7 +785,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://discord.com/.well-known/oauth-authorization-server",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:52Z"
+        "checked_at": "2026-12-15T12:16:09Z"
       },
       {
         "field": "difficulty_score",
@@ -807,7 +793,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:11:52Z"
+        "checked_at": "2026-12-15T12:16:09Z"
       }
     ],
     "probes": [
@@ -817,7 +803,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://discord.com; scopes_supported=0",
-        "checked_at": "2026-12-15T12:11:52Z"
+        "checked_at": "2026-12-15T12:16:09Z"
       },
       {
         "url": "https://discord.com/oauth2/authorize",
@@ -825,7 +811,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:11:52Z"
+        "checked_at": "2026-12-15T12:16:09Z"
       },
       {
         "url": "https://discord.com/api/oauth2/authorize",
@@ -833,7 +819,7 @@
         "status": 400,
         "outcome": "endpoint live, rejected the probe request",
         "detail": "HTTP 400. The endpoint exists and refused an unregistered client or redirect URI.",
-        "checked_at": "2026-12-15T12:11:52Z"
+        "checked_at": "2026-12-15T12:16:09Z"
       },
       {
         "url": "https://discord.com/.well-known/oauth-authorization-server",
@@ -841,7 +827,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:11:52Z"
+        "checked_at": "2026-12-15T12:16:09Z"
       }
     ],
     "requirements": [
@@ -865,9 +851,9 @@
       "https://discord.com/oauth2/authorize",
       "https://discord.com/.well-known/oauth-authorization-server"
     ],
-    "generated_at": "2026-12-15T12:11:52Z",
+    "generated_at": "2026-12-15T12:16:09Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "discord-1797336712"
+    "share_slug": "discord-1797336969"
   },
   {
     "id": "live-docusign",
@@ -902,7 +888,7 @@
     "verified_facts": [
       "Composio toolkit page for 'docusign' fetched 2026-12-15T11:54:07Z: managed OAuth available (schemes: OAUTH2)",
       "4 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:12:39Z: https://developers.docusign.com/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published)."
+      "Live probe at 2026-12-15T12:16:53Z: https://developers.docusign.com/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -921,25 +907,25 @@
       {
         "title": "Authorization Code Grant authentication | Docusign | Documentation",
         "url": "https://developers.docusign.com/platform/auth/authcode/",
-        "checked_at": "2026-12-15T12:12:39Z",
+        "checked_at": "2026-12-15T12:16:54Z",
         "status": null
       },
       {
         "title": "Docusign Go-Live | Docusign | Documentation",
         "url": "https://developers.docusign.com/platform/go-live/",
-        "checked_at": "2026-12-15T12:12:39Z",
+        "checked_at": "2026-12-15T12:16:54Z",
         "status": null
       },
       {
         "title": "OAuth for Docusign Connect | Docusign | Documentation",
         "url": "https://developers.docusign.com/platform/webhooks/connect/validation-and-security/oauth-connect",
-        "checked_at": "2026-12-15T12:12:39Z",
+        "checked_at": "2026-12-15T12:16:54Z",
         "status": null
       },
       {
         "title": "Managing OAuth credentials for multiple accounts | Docusign | Documentation",
         "url": "https://developers.docusign.com/platform/webhooks/connect/validation-and-security/managing-oauth-credentials-multiple-accounts",
-        "checked_at": "2026-12-15T12:12:39Z",
+        "checked_at": "2026-12-15T12:16:54Z",
         "status": null
       }
     ],
@@ -959,7 +945,7 @@
         "quote": "Authentication Details Composio-managed OAuth not available OAuth2 Frequently Asked Questions How do I create my own DocuSign OAuth app? Create your own DocuSign app (Integration Key) when you want users to see your app's name on the consent screen and control the credentials yourself. DocuSign call",
         "source_url": "https://docs.composio.dev/toolkits/docusign",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:39Z"
+        "checked_at": "2026-12-15T12:16:54Z"
       },
       {
         "field": "probes",
@@ -967,7 +953,7 @@
         "quote": "issuer=https://developers.docusign.com; scopes_supported=0",
         "source_url": "https://developers.docusign.com/.well-known/oauth-authorization-server",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:39Z"
+        "checked_at": "2026-12-15T12:16:54Z"
       },
       {
         "field": "probes",
@@ -975,7 +961,7 @@
         "quote": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
         "source_url": "https://account.docusign.com/oauth/auth",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:39Z"
+        "checked_at": "2026-12-15T12:16:54Z"
       },
       {
         "field": "probes",
@@ -983,7 +969,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://developers.docusign.com/_mcp/oauth/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:39Z"
+        "checked_at": "2026-12-15T12:16:54Z"
       },
       {
         "field": "difficulty_score",
@@ -991,7 +977,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:39Z"
+        "checked_at": "2026-12-15T12:16:54Z"
       }
     ],
     "probes": [
@@ -1001,7 +987,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://developers.docusign.com; scopes_supported=0",
-        "checked_at": "2026-12-15T12:12:39Z"
+        "checked_at": "2026-12-15T12:16:53Z"
       },
       {
         "url": "https://account.docusign.com/oauth/auth",
@@ -1009,7 +995,7 @@
         "status": 200,
         "outcome": "endpoint live, served a sign-in page",
         "detail": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
-        "checked_at": "2026-12-15T12:12:39Z"
+        "checked_at": "2026-12-15T12:16:54Z"
       },
       {
         "url": "https://developers.docusign.com/_mcp/oauth/authorize",
@@ -1017,7 +1003,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:12:39Z"
+        "checked_at": "2026-12-15T12:16:53Z"
       }
     ],
     "requirements": [],
@@ -1035,9 +1021,9 @@
       "https://developers.docusign.com/platform/webhooks/connect/validation-and-security/oauth-connect",
       "https://developers.docusign.com/platform/webhooks/connect/validation-and-security/managing-oauth-credentials-multiple-accounts"
     ],
-    "generated_at": "2026-12-15T12:12:39Z",
+    "generated_at": "2026-12-15T12:16:54Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "docusign-1797336759"
+    "share_slug": "docusign-1797337014"
   },
   {
     "id": "live-facebook",
@@ -1072,7 +1058,7 @@
     "verified_facts": [
       "Composio toolkit page for 'facebook' fetched 2026-12-15T11:54:11Z: managed OAuth available (schemes: OAUTH2, BASIC)",
       "2 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:12:41Z: https://facebook.com/.well-known/openid-configuration answered HTTP 200 (OAuth discovery document published)."
+      "Live probe at 2026-12-15T12:16:55Z: https://facebook.com/.well-known/openid-configuration answered HTTP 200 (OAuth discovery document published)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -1091,13 +1077,13 @@
       {
         "title": "https://developers.facebook.com/documentation/facebook-login/guides/advanced/manual-flow",
         "url": "https://developers.facebook.com/documentation/facebook-login/guides/advanced/manual-flow",
-        "checked_at": "2026-12-15T12:12:41Z",
+        "checked_at": "2026-12-15T12:16:55Z",
         "status": null
       },
       {
         "title": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review",
         "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review",
-        "checked_at": "2026-12-15T12:12:41Z",
+        "checked_at": "2026-12-15T12:16:55Z",
         "status": null
       }
     ],
@@ -1117,7 +1103,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for Meta (Facebook)? Use your own Meta app when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Meta app Sig",
         "source_url": "https://docs.composio.dev/toolkits/facebook",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:41Z"
+        "checked_at": "2026-12-15T12:16:55Z"
       },
       {
         "field": "probes",
@@ -1125,7 +1111,7 @@
         "quote": "issuer=https://www.facebook.com; scopes_supported=0",
         "source_url": "https://facebook.com/.well-known/openid-configuration",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:41Z"
+        "checked_at": "2026-12-15T12:16:55Z"
       },
       {
         "field": "probes",
@@ -1133,7 +1119,7 @@
         "quote": "issuer=https://www.facebook.com; scopes_supported=0",
         "source_url": "https://api.facebook.com/.well-known/openid-configuration",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:41Z"
+        "checked_at": "2026-12-15T12:16:55Z"
       },
       {
         "field": "probes",
@@ -1141,7 +1127,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://www.facebook.com/v21.0/dialog/oauth",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:41Z"
+        "checked_at": "2026-12-15T12:16:55Z"
       },
       {
         "field": "probes",
@@ -1149,7 +1135,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://facebook.com/dialog/oauth/",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:41Z"
+        "checked_at": "2026-12-15T12:16:55Z"
       },
       {
         "field": "difficulty_score",
@@ -1157,7 +1143,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:41Z"
+        "checked_at": "2026-12-15T12:16:55Z"
       }
     ],
     "probes": [
@@ -1167,7 +1153,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://www.facebook.com; scopes_supported=0",
-        "checked_at": "2026-12-15T12:12:41Z"
+        "checked_at": "2026-12-15T12:16:55Z"
       },
       {
         "url": "https://api.facebook.com/.well-known/openid-configuration",
@@ -1175,7 +1161,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://www.facebook.com; scopes_supported=0",
-        "checked_at": "2026-12-15T12:12:41Z"
+        "checked_at": "2026-12-15T12:16:55Z"
       },
       {
         "url": "https://www.facebook.com/v21.0/dialog/oauth",
@@ -1183,7 +1169,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:12:41Z"
+        "checked_at": "2026-12-15T12:16:55Z"
       },
       {
         "url": "https://facebook.com/dialog/oauth/",
@@ -1191,7 +1177,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:12:41Z"
+        "checked_at": "2026-12-15T12:16:55Z"
       }
     ],
     "requirements": [],
@@ -1207,9 +1193,9 @@
       "https://developers.facebook.com/documentation/facebook-login/guides/advanced/manual-flow",
       "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review"
     ],
-    "generated_at": "2026-12-15T12:12:41Z",
+    "generated_at": "2026-12-15T12:16:55Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "facebook-1797336761"
+    "share_slug": "facebook-1797337015"
   },
   {
     "id": "live-github",
@@ -1244,7 +1230,7 @@
     "verified_facts": [
       "Composio toolkit page for 'github' fetched 2026-12-15T11:52:45Z: managed OAuth available (schemes: OAUTH2)",
       "3 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:11:43Z: https://github.com/login/oauth/authorize answered HTTP 200 (endpoint live, returned a page)."
+      "Live probe at 2026-12-15T12:16:01Z: https://github.com/login/oauth/authorize answered HTTP 200 (endpoint live, returned a page)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -1263,19 +1249,19 @@
       {
         "title": "Creating an OAuth app - GitHub Docs",
         "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
-        "checked_at": "2026-12-15T12:11:43Z",
+        "checked_at": "2026-12-15T12:16:01Z",
         "status": null
       },
       {
         "title": "Reviewing your authorized OAuth apps - GitHub Docs",
         "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/reviewing-your-authorized-oauth-apps",
-        "checked_at": "2026-12-15T12:11:43Z",
+        "checked_at": "2026-12-15T12:16:01Z",
         "status": null
       },
       {
         "title": "docs/content/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app.md at main \u00b7 github/docs \u00b7 GitHub",
         "url": "https://github.com/github/docs/blob/main/content/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app.md",
-        "checked_at": "2026-12-15T12:11:43Z",
+        "checked_at": "2026-12-15T12:16:01Z",
         "status": null
       }
     ],
@@ -1295,7 +1281,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for GitHub? Use your own GitHub OAuth App when you want users to see your app's name on the consent screen and control scopes and credential rotation yourself. These ste",
         "source_url": "https://docs.composio.dev/toolkits/github",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:11:43Z"
+        "checked_at": "2026-12-15T12:16:01Z"
       },
       {
         "field": "probes",
@@ -1303,7 +1289,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://github.com/login/oauth/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:43Z"
+        "checked_at": "2026-12-15T12:16:01Z"
       },
       {
         "field": "difficulty_score",
@@ -1311,7 +1297,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:11:43Z"
+        "checked_at": "2026-12-15T12:16:01Z"
       }
     ],
     "probes": [
@@ -1321,7 +1307,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:11:43Z"
+        "checked_at": "2026-12-15T12:16:01Z"
       }
     ],
     "requirements": [],
@@ -1338,9 +1324,9 @@
       "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/reviewing-your-authorized-oauth-apps",
       "https://github.com/github/docs/blob/main/content/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app.md"
     ],
-    "generated_at": "2026-12-15T12:11:43Z",
+    "generated_at": "2026-12-15T12:16:01Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "github-1797336703"
+    "share_slug": "github-1797336961"
   },
   {
     "id": "live-gusto",
@@ -1375,7 +1361,7 @@
     "verified_facts": [
       "Composio toolkit page for 'gusto' fetched 2026-12-15T11:50:53Z: managed OAuth available (schemes: OAUTH2)",
       "3 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:13:10Z: https://app.gusto.com/oauth/authorize answered HTTP 403 (endpoint live but gated)."
+      "Live probe at 2026-12-15T12:17:21Z: https://app.gusto.com/oauth/authorize answered HTTP 403 (endpoint live but gated)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -1394,19 +1380,19 @@
       {
         "title": "Migrate an existing company",
         "url": "https://docs.gusto.com/embedded-payroll/docs/migrate-existing-company",
-        "checked_at": "2026-12-15T12:13:10Z",
+        "checked_at": "2026-12-15T12:17:21Z",
         "status": null
       },
       {
         "title": "I-9 Verification Using Flows",
         "url": "https://docs.gusto.com/embedded-payroll/docs/i-9-verification-using-flows",
-        "checked_at": "2026-12-15T12:13:10Z",
+        "checked_at": "2026-12-15T12:17:21Z",
         "status": null
       },
       {
         "title": "I-9 employment verification",
         "url": "https://docs.gusto.com/embedded-payroll/docs/i-9-employment-verification",
-        "checked_at": "2026-12-15T12:13:10Z",
+        "checked_at": "2026-12-15T12:17:21Z",
         "status": null
       }
     ],
@@ -1426,7 +1412,7 @@
         "quote": "Authentication Details Composio-managed OAuth not available OAuth2 Tools ( 192 ) Add Employees to Holiday Pay Policy GUSTO_ADD_EMPLOYEES_TO_HOLIDAY_PAY_POLICY Add Employees to Time Off Policy GUSTO_ADD_EMPLOYEES_TO_TIME_OFF_POLICY Add People to Department GUSTO_ADD_PEOPLE_TO_DEPARTMENT Assign Pay Sc",
         "source_url": "https://docs.composio.dev/toolkits/gusto",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:13:10Z"
+        "checked_at": "2026-12-15T12:17:21Z"
       },
       {
         "field": "probes",
@@ -1434,7 +1420,7 @@
         "quote": "issuer=https://api.gusto.com/; scopes_supported=210",
         "source_url": "https://api.gusto.com/.well-known/openid-configuration",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:13:10Z"
+        "checked_at": "2026-12-15T12:17:21Z"
       },
       {
         "field": "probes",
@@ -1442,7 +1428,7 @@
         "quote": "HTTP 403. Endpoint exists and refuses anonymous probes.",
         "source_url": "https://app.gusto.com/oauth/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:13:10Z"
+        "checked_at": "2026-12-15T12:17:21Z"
       },
       {
         "field": "probes",
@@ -1450,7 +1436,7 @@
         "quote": "HTTP 403. Endpoint exists and refuses anonymous probes.",
         "source_url": "https://gusto.com//api.gusto.com/oauth/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:13:10Z"
+        "checked_at": "2026-12-15T12:17:21Z"
       },
       {
         "field": "probes",
@@ -1458,7 +1444,7 @@
         "quote": "HTTP 406.",
         "source_url": "https://api.gusto-demo.com/v1/employees/employee_uuid/i9_authorization",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:13:10Z"
+        "checked_at": "2026-12-15T12:17:21Z"
       },
       {
         "field": "difficulty_score",
@@ -1466,7 +1452,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:13:10Z"
+        "checked_at": "2026-12-15T12:17:21Z"
       }
     ],
     "probes": [
@@ -1476,7 +1462,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://api.gusto.com/; scopes_supported=210",
-        "checked_at": "2026-12-15T12:13:10Z"
+        "checked_at": "2026-12-15T12:17:21Z"
       },
       {
         "url": "https://app.gusto.com/oauth/authorize",
@@ -1484,7 +1470,7 @@
         "status": 403,
         "outcome": "endpoint live but gated",
         "detail": "HTTP 403. Endpoint exists and refuses anonymous probes.",
-        "checked_at": "2026-12-15T12:13:10Z"
+        "checked_at": "2026-12-15T12:17:21Z"
       },
       {
         "url": "https://gusto.com//api.gusto.com/oauth/authorize",
@@ -1492,7 +1478,7 @@
         "status": 403,
         "outcome": "endpoint live but gated",
         "detail": "HTTP 403. Endpoint exists and refuses anonymous probes.",
-        "checked_at": "2026-12-15T12:13:10Z"
+        "checked_at": "2026-12-15T12:17:21Z"
       },
       {
         "url": "https://api.gusto-demo.com/v1/employees/employee_uuid/i9_authorization",
@@ -1500,7 +1486,7 @@
         "status": 406,
         "outcome": "inconclusive",
         "detail": "HTTP 406.",
-        "checked_at": "2026-12-15T12:13:10Z"
+        "checked_at": "2026-12-15T12:17:21Z"
       }
     ],
     "requirements": [],
@@ -1517,9 +1503,9 @@
       "https://docs.gusto.com/embedded-payroll/docs/i-9-verification-using-flows",
       "https://docs.gusto.com/embedded-payroll/docs/i-9-employment-verification"
     ],
-    "generated_at": "2026-12-15T12:13:10Z",
+    "generated_at": "2026-12-15T12:17:21Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "gusto-1797336790"
+    "share_slug": "gusto-1797337041"
   },
   {
     "id": "live-hubspot",
@@ -1556,7 +1542,7 @@
     "verified_facts": [
       "Composio toolkit page for 'hubspot' fetched 2026-12-15T11:53:25Z: managed OAuth available (schemes: OAUTH2)",
       "3 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:12:05Z: https://api.hubspot.com/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published)."
+      "Live probe at 2026-12-15T12:16:19Z: https://api.hubspot.com/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -1575,19 +1561,19 @@
       {
         "title": "Working with OAuth | OAuth Quickstart Guide - HubSpot docs",
         "url": "https://developers.hubspot.com/docs/apps/legacy-apps/authentication/oauth-quickstart-guide",
-        "checked_at": "2026-12-15T12:12:05Z",
+        "checked_at": "2026-12-15T12:16:19Z",
         "status": null
       },
       {
         "title": "Log in",
         "url": "https://developers.hubspot.com/docs/login?redirect=/apps/legacy-apps/authentication/oauth-quickstart-guide",
-        "checked_at": "2026-12-15T12:12:05Z",
+        "checked_at": "2026-12-15T12:16:19Z",
         "status": null
       },
       {
         "title": "Working with OAuth - HubSpot docs",
         "url": "https://developers.hubspot.com/docs/apps/legacy-apps/authentication/working-with-oauth",
-        "checked_at": "2026-12-15T12:12:05Z",
+        "checked_at": "2026-12-15T12:16:19Z",
         "status": null
       }
     ],
@@ -1606,15 +1592,15 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 API Key Frequently Asked Questions Why do users see a \"Connecting an unverified app\" warning? HubSpot shows this warning because the default Composio-managed HubSpot OAuth app is still awaiting HubSpot approval. The connection can still ",
         "source_url": "https://docs.composio.dev/toolkits/hubspot",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:05Z"
+        "checked_at": "2026-12-15T12:16:19Z"
       },
       {
         "field": "requirements",
         "claim": "Plan for admin consent",
-        "quote": "A developer account An app associated with your developer account A HubSpot account to install your app in (you can use an existing account or create a test account ) You must be a Super Admin to install an app in a HubSpot account.",
+        "quote": "You must be a Super Admin to install an app in a HubSpot account.",
         "source_url": "https://developers.hubspot.com/docs/apps/legacy-apps/authentication/oauth-quickstart-guide",
         "source_kind": "provider_docs",
-        "checked_at": "2026-12-15T12:12:05Z"
+        "checked_at": "2026-12-15T12:16:19Z"
       },
       {
         "field": "probes",
@@ -1622,7 +1608,7 @@
         "quote": "issuer=https://mcp.hubspot.com; scopes_supported=0",
         "source_url": "https://api.hubspot.com/.well-known/oauth-authorization-server",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:05Z"
+        "checked_at": "2026-12-15T12:16:19Z"
       },
       {
         "field": "probes",
@@ -1630,7 +1616,7 @@
         "quote": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
         "source_url": "https://app.hubspot.com/oauth/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:05Z"
+        "checked_at": "2026-12-15T12:16:19Z"
       },
       {
         "field": "probes",
@@ -1638,7 +1624,7 @@
         "quote": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
         "source_url": "https://mcp.hubspot.com/oauth/authorize/user",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:05Z"
+        "checked_at": "2026-12-15T12:16:19Z"
       },
       {
         "field": "probes",
@@ -1646,7 +1632,7 @@
         "quote": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
         "source_url": "https://app.hubspot.com/oauth/authorize?scope=contacts%20social&redirect_uri=h",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:05Z"
+        "checked_at": "2026-12-15T12:16:19Z"
       },
       {
         "field": "difficulty_score",
@@ -1654,7 +1640,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:05Z"
+        "checked_at": "2026-12-15T12:16:19Z"
       }
     ],
     "probes": [
@@ -1664,7 +1650,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://mcp.hubspot.com; scopes_supported=0",
-        "checked_at": "2026-12-15T12:12:05Z"
+        "checked_at": "2026-12-15T12:16:19Z"
       },
       {
         "url": "https://app.hubspot.com/oauth/authorize",
@@ -1672,7 +1658,7 @@
         "status": 200,
         "outcome": "endpoint live, served a sign-in page",
         "detail": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
-        "checked_at": "2026-12-15T12:12:05Z"
+        "checked_at": "2026-12-15T12:16:19Z"
       },
       {
         "url": "https://mcp.hubspot.com/oauth/authorize/user",
@@ -1680,7 +1666,7 @@
         "status": 200,
         "outcome": "endpoint live, served a sign-in page",
         "detail": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
-        "checked_at": "2026-12-15T12:12:05Z"
+        "checked_at": "2026-12-15T12:16:19Z"
       },
       {
         "url": "https://app.hubspot.com/oauth/authorize?scope=contacts%20social&redirect_uri=h",
@@ -1688,7 +1674,7 @@
         "status": 200,
         "outcome": "endpoint live, served a sign-in page",
         "detail": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
-        "checked_at": "2026-12-15T12:12:05Z"
+        "checked_at": "2026-12-15T12:16:19Z"
       }
     ],
     "requirements": [
@@ -1696,7 +1682,7 @@
         "name": "Plan for admin consent",
         "detail": "Workspace or tenant admins may have to approve the install before any user can connect.",
         "source_url": "https://developers.hubspot.com/docs/apps/legacy-apps/authentication/oauth-quickstart-guide",
-        "quote": "A developer account An app associated with your developer account A HubSpot account to install your app in (you can use an existing account or create a test account ) You must be a Super Admin to install an app in a HubSpot account."
+        "quote": "You must be a Super Admin to install an app in a HubSpot account."
       }
     ],
     "gates": [],
@@ -1717,9 +1703,9 @@
       "https://developers.hubspot.com/docs/login?redirect=/apps/legacy-apps/authentication/oauth-quickstart-guide",
       "https://developers.hubspot.com/docs/apps/legacy-apps/authentication/working-with-oauth"
     ],
-    "generated_at": "2026-12-15T12:12:05Z",
+    "generated_at": "2026-12-15T12:16:19Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "hubspot-1797336725"
+    "share_slug": "hubspot-1797336979"
   },
   {
     "id": "live-intercom",
@@ -1754,7 +1740,7 @@
     "verified_facts": [
       "Composio toolkit page for 'intercom' fetched 2026-12-15T11:53:31Z: managed OAuth available (schemes: OAUTH2)",
       "2 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:12:10Z: https://app.intercom.com/oauth answered HTTP 200 (endpoint live, returned a page)."
+      "Live probe at 2026-12-15T12:16:25Z: https://app.intercom.com/oauth answered HTTP 200 (endpoint live, returned a page)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -1773,13 +1759,13 @@
       {
         "title": "Setting up OAuth | Intercom and Fin Developer Platform",
         "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
-        "checked_at": "2026-12-15T12:12:10Z",
+        "checked_at": "2026-12-15T12:16:25Z",
         "status": null
       },
       {
         "title": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/oauth-scopes.md",
         "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/oauth-scopes.md",
-        "checked_at": "2026-12-15T12:12:10Z",
+        "checked_at": "2026-12-15T12:16:25Z",
         "status": null
       }
     ],
@@ -1799,7 +1785,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 Tools ( 138 ) Add subscription to a contact INTERCOM_ADD_SUBSCRIPTION_TO_A_CONTACT Add tag to contact INTERCOM_ADD_TAG_TO_CONTACT Archive contact INTERCOM_ARCHIVE_CONTACT Assign conversation INTERCOM_ASSIGN_CONVERSATION Attach contact to",
         "source_url": "https://docs.composio.dev/toolkits/intercom",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:10Z"
+        "checked_at": "2026-12-15T12:16:25Z"
       },
       {
         "field": "probes",
@@ -1807,7 +1793,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://app.intercom.com/oauth",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:10Z"
+        "checked_at": "2026-12-15T12:16:25Z"
       },
       {
         "field": "difficulty_score",
@@ -1815,7 +1801,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:10Z"
+        "checked_at": "2026-12-15T12:16:25Z"
       }
     ],
     "probes": [
@@ -1825,7 +1811,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:12:10Z"
+        "checked_at": "2026-12-15T12:16:25Z"
       }
     ],
     "requirements": [],
@@ -1841,9 +1827,9 @@
       "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
       "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/oauth-scopes.md"
     ],
-    "generated_at": "2026-12-15T12:12:10Z",
+    "generated_at": "2026-12-15T12:16:25Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "intercom-1797336730"
+    "share_slug": "intercom-1797336985"
   },
   {
     "id": "live-jira",
@@ -1878,7 +1864,7 @@
     "verified_facts": [
       "Composio toolkit page for 'jira' fetched 2026-12-15T11:53:29Z: managed OAuth available (schemes: OAUTH2, S2S_OAUTH2)",
       "3 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:12:07Z: https://auth.atlassian.com/authorize answered HTTP 202 (inconclusive)."
+      "Live probe at 2026-12-15T12:16:21Z: https://auth.atlassian.com/authorize answered HTTP 202 (inconclusive)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -1897,19 +1883,19 @@
       {
         "title": "OAuth 2.0 (3LO) apps",
         "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
-        "checked_at": "2026-12-15T12:12:07Z",
+        "checked_at": "2026-12-15T12:16:21Z",
         "status": null
       },
       {
         "title": "Platform Marketplace",
         "url": "https://developer.atlassian.com/platform/marketplace/",
-        "checked_at": "2026-12-15T12:12:07Z",
+        "checked_at": "2026-12-15T12:16:21Z",
         "status": null
       },
       {
         "title": "Jira scopes for OAuth 2.0 (3LO) and Forge apps",
         "url": "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps/",
-        "checked_at": "2026-12-15T12:12:07Z",
+        "checked_at": "2026-12-15T12:16:21Z",
         "status": null
       }
     ],
@@ -1929,7 +1915,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 API Key S2S_OAUTH2 Frequently Asked Questions How do I set up custom OAuth credentials for Jira? Use your own Atlassian OAuth 2.0 (3LO) app when you want the consent screen to show your app name and to control which scopes it can grant. ",
         "source_url": "https://docs.composio.dev/toolkits/jira",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:21Z"
       },
       {
         "field": "probes",
@@ -1937,7 +1923,7 @@
         "quote": "HTTP 202.",
         "source_url": "https://auth.atlassian.com/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:21Z"
       },
       {
         "field": "probes",
@@ -1945,7 +1931,7 @@
         "quote": "HTTP 202.",
         "source_url": "https://auth.atlassian.com/authorize?",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:21Z"
       },
       {
         "field": "probes",
@@ -1953,7 +1939,7 @@
         "quote": "HTTP 403. Endpoint exists and refuses anonymous probes.",
         "source_url": "https://atlassian.com//auth.atlassian.com/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:21Z"
       },
       {
         "field": "difficulty_score",
@@ -1961,7 +1947,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:21Z"
       }
     ],
     "probes": [
@@ -1971,7 +1957,7 @@
         "status": 202,
         "outcome": "inconclusive",
         "detail": "HTTP 202.",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:21Z"
       },
       {
         "url": "https://auth.atlassian.com/authorize?",
@@ -1979,7 +1965,7 @@
         "status": 202,
         "outcome": "inconclusive",
         "detail": "HTTP 202.",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:21Z"
       },
       {
         "url": "https://atlassian.com//auth.atlassian.com/authorize",
@@ -1987,7 +1973,7 @@
         "status": 403,
         "outcome": "endpoint live but gated",
         "detail": "HTTP 403. Endpoint exists and refuses anonymous probes.",
-        "checked_at": "2026-12-15T12:12:06Z"
+        "checked_at": "2026-12-15T12:16:21Z"
       }
     ],
     "requirements": [],
@@ -2004,9 +1990,9 @@
       "https://developer.atlassian.com/platform/marketplace/",
       "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps/"
     ],
-    "generated_at": "2026-12-15T12:12:07Z",
+    "generated_at": "2026-12-15T12:16:21Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "jira-1797336727"
+    "share_slug": "jira-1797336981"
   },
   {
     "id": "live-linear",
@@ -2041,7 +2027,7 @@
     "verified_facts": [
       "Composio toolkit page for 'linear' fetched 2026-12-15T11:53:02Z: managed OAuth available (schemes: OAUTH2)",
       "2 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:11:44Z: https://api.linear.app/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published)."
+      "Live probe at 2026-12-15T12:16:02Z: https://api.linear.app/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -2060,13 +2046,13 @@
       {
         "title": "OAuth 2.0 authentication \u2013 Linear Developers",
         "url": "https://linear.app/developers/oauth-2-0-authentication",
-        "checked_at": "2026-12-15T12:11:44Z",
+        "checked_at": "2026-12-15T12:16:02Z",
         "status": null
       },
       {
         "title": "OAuth actor authorization \u2013 Linear Developers",
         "url": "https://linear.app/developers/oauth-actor-authorization",
-        "checked_at": "2026-12-15T12:11:44Z",
+        "checked_at": "2026-12-15T12:16:02Z",
         "status": null
       }
     ],
@@ -2086,7 +2072,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 API Key Frequently Asked Questions How do I set up custom OAuth credentials for Linear? Use your own Linear OAuth application when you want users to see your app's name on the consent screen and control the credentials yourself. Create t",
         "source_url": "https://docs.composio.dev/toolkits/linear",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:11:44Z"
+        "checked_at": "2026-12-15T12:16:02Z"
       },
       {
         "field": "probes",
@@ -2094,7 +2080,7 @@
         "quote": "issuer=https://api.linear.app; scopes_supported=0",
         "source_url": "https://api.linear.app/.well-known/oauth-authorization-server",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:44Z"
+        "checked_at": "2026-12-15T12:16:02Z"
       },
       {
         "field": "probes",
@@ -2102,7 +2088,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://linear.app/oauth/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:44Z"
+        "checked_at": "2026-12-15T12:16:02Z"
       },
       {
         "field": "probes",
@@ -2110,7 +2096,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://linear.app/oauth/authorize?client_id=client1&redirect_uri=http%3A",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:44Z"
+        "checked_at": "2026-12-15T12:16:02Z"
       },
       {
         "field": "probes",
@@ -2118,7 +2104,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://linear.app//linear.app/oauth/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:44Z"
+        "checked_at": "2026-12-15T12:16:02Z"
       },
       {
         "field": "difficulty_score",
@@ -2126,7 +2112,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:11:44Z"
+        "checked_at": "2026-12-15T12:16:02Z"
       }
     ],
     "probes": [
@@ -2136,7 +2122,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://api.linear.app; scopes_supported=0",
-        "checked_at": "2026-12-15T12:11:44Z"
+        "checked_at": "2026-12-15T12:16:02Z"
       },
       {
         "url": "https://linear.app/oauth/authorize",
@@ -2144,7 +2130,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:11:44Z"
+        "checked_at": "2026-12-15T12:16:02Z"
       },
       {
         "url": "https://linear.app/oauth/authorize?client_id=client1&redirect_uri=http%3A",
@@ -2152,7 +2138,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:11:44Z"
+        "checked_at": "2026-12-15T12:16:02Z"
       },
       {
         "url": "https://linear.app//linear.app/oauth/authorize",
@@ -2160,7 +2146,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:11:44Z"
+        "checked_at": "2026-12-15T12:16:02Z"
       }
     ],
     "requirements": [],
@@ -2176,9 +2162,9 @@
       "https://linear.app/developers/oauth-2-0-authentication",
       "https://linear.app/developers/oauth-actor-authorization"
     ],
-    "generated_at": "2026-12-15T12:11:44Z",
+    "generated_at": "2026-12-15T12:16:02Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "linear-1797336704"
+    "share_slug": "linear-1797336962"
   },
   {
     "id": "live-linkedin",
@@ -2213,7 +2199,7 @@
     "verified_facts": [
       "Composio toolkit page for 'linkedin' fetched 2026-12-15T11:53:57Z: managed OAuth available (schemes: OAUTH2)",
       "1 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:12:34Z: https://www.linkedin.com/oauth/v2/authorization answered HTTP 200 (endpoint live, returned a page)."
+      "Live probe at 2026-12-15T12:16:48Z: https://www.linkedin.com/oauth/v2/authorization answered HTTP 200 (endpoint live, returned a page)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -2232,7 +2218,7 @@
       {
         "title": "LinkedIn 3-Legged OAuth Flow - LinkedIn | Microsoft Learn",
         "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
-        "checked_at": "2026-12-15T12:12:36Z",
+        "checked_at": "2026-12-15T12:16:50Z",
         "status": null
       }
     ],
@@ -2252,7 +2238,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for LinkedIn? Use your own LinkedIn app for production, to avoid the shared app's rate limits and to show your own app name and logo on the consent screen. Create the Li",
         "source_url": "https://docs.composio.dev/toolkits/linkedin",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:36Z"
+        "checked_at": "2026-12-15T12:16:50Z"
       },
       {
         "field": "probes",
@@ -2260,7 +2246,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://www.linkedin.com/oauth/v2/authorization",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:36Z"
+        "checked_at": "2026-12-15T12:16:50Z"
       },
       {
         "field": "probes",
@@ -2268,7 +2254,7 @@
         "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
         "source_url": "https://microsoft.com/oauth/v2/authorization",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:36Z"
+        "checked_at": "2026-12-15T12:16:50Z"
       },
       {
         "field": "probes",
@@ -2276,7 +2262,7 @@
         "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
         "source_url": "https://microsoft.com//www.linkedin.com/oauth/v2/authorization",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:36Z"
+        "checked_at": "2026-12-15T12:16:50Z"
       },
       {
         "field": "difficulty_score",
@@ -2284,7 +2270,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:36Z"
+        "checked_at": "2026-12-15T12:16:50Z"
       }
     ],
     "probes": [
@@ -2294,7 +2280,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:12:34Z"
+        "checked_at": "2026-12-15T12:16:48Z"
       },
       {
         "url": "https://microsoft.com/oauth/v2/authorization",
@@ -2302,7 +2288,7 @@
         "status": 404,
         "outcome": "no endpoint at this URL",
         "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
-        "checked_at": "2026-12-15T12:12:36Z"
+        "checked_at": "2026-12-15T12:16:50Z"
       },
       {
         "url": "https://microsoft.com//www.linkedin.com/oauth/v2/authorization",
@@ -2310,7 +2296,7 @@
         "status": 404,
         "outcome": "no endpoint at this URL",
         "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
-        "checked_at": "2026-12-15T12:12:35Z"
+        "checked_at": "2026-12-15T12:16:50Z"
       }
     ],
     "requirements": [],
@@ -2325,9 +2311,9 @@
     "docs_checked": [
       "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow"
     ],
-    "generated_at": "2026-12-15T12:12:36Z",
+    "generated_at": "2026-12-15T12:16:50Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "linkedin-1797336756"
+    "share_slug": "linkedin-1797337010"
   },
   {
     "id": "live-microsoft",
@@ -2362,7 +2348,7 @@
     "verified_facts": [
       "Composio toolkit page for 'microsoft' fetched 2026-12-15T11:54:13Z: managed OAuth available (schemes: OAUTH2, S2S_OAUTH2)",
       "2 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:12:48Z: https://login.microsoftonline.com/common/oauth2/v2.0/authorize answered HTTP 200 (endpoint live, served a sign-in page)."
+      "Live probe at 2026-12-15T12:17:00Z: https://login.microsoftonline.com/common/oauth2/v2.0/authorize answered HTTP 200 (endpoint live, served a sign-in page)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -2381,13 +2367,13 @@
       {
         "title": "Microsoft identity platform and OAuth 2.0 authorization code flow - Microsoft identity platform | Microsoft Learn",
         "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
-        "checked_at": "2026-12-15T12:12:50Z",
+        "checked_at": "2026-12-15T12:17:02Z",
         "status": null
       },
       {
         "title": "Microsoft Azure",
         "url": "https://portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
-        "checked_at": "2026-12-15T12:12:50Z",
+        "checked_at": "2026-12-15T12:17:02Z",
         "status": null
       }
     ],
@@ -2407,7 +2393,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 S2S_OAUTH2 Frequently Asked Questions How do I set up custom OAuth credentials for Microsoft (Outlook)? Use your own Microsoft Entra ID app registration when you want the Microsoft consent screen to show your app's name and you want to c",
         "source_url": "https://docs.composio.dev/toolkits/outlook",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:50Z"
+        "checked_at": "2026-12-15T12:17:02Z"
       },
       {
         "field": "probes",
@@ -2415,7 +2401,7 @@
         "quote": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
         "source_url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:50Z"
+        "checked_at": "2026-12-15T12:17:02Z"
       },
       {
         "field": "probes",
@@ -2423,7 +2409,7 @@
         "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
         "source_url": "https://microsoft.com/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:50Z"
+        "checked_at": "2026-12-15T12:17:02Z"
       },
       {
         "field": "probes",
@@ -2431,7 +2417,7 @@
         "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
         "source_url": "https://microsoft.com/oauth2/v2.0/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:50Z"
+        "checked_at": "2026-12-15T12:17:02Z"
       },
       {
         "field": "difficulty_score",
@@ -2439,7 +2425,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:50Z"
+        "checked_at": "2026-12-15T12:17:02Z"
       }
     ],
     "probes": [
@@ -2449,7 +2435,7 @@
         "status": 200,
         "outcome": "endpoint live, served a sign-in page",
         "detail": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
-        "checked_at": "2026-12-15T12:12:48Z"
+        "checked_at": "2026-12-15T12:17:00Z"
       },
       {
         "url": "https://microsoft.com/authorize",
@@ -2457,7 +2443,7 @@
         "status": 404,
         "outcome": "no endpoint at this URL",
         "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
-        "checked_at": "2026-12-15T12:12:49Z"
+        "checked_at": "2026-12-15T12:17:02Z"
       },
       {
         "url": "https://microsoft.com/oauth2/v2.0/authorize",
@@ -2465,7 +2451,7 @@
         "status": 404,
         "outcome": "no endpoint at this URL",
         "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
-        "checked_at": "2026-12-15T12:12:50Z"
+        "checked_at": "2026-12-15T12:17:01Z"
       }
     ],
     "requirements": [],
@@ -2481,9 +2467,9 @@
       "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
       "https://portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationsListBlade"
     ],
-    "generated_at": "2026-12-15T12:12:50Z",
+    "generated_at": "2026-12-15T12:17:02Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "microsoft-1797336770"
+    "share_slug": "microsoft-1797337022"
   },
   {
     "id": "live-monday",
@@ -2518,7 +2504,7 @@
     "verified_facts": [
       "Composio toolkit page for 'monday' fetched 2026-12-15T11:53:37Z: managed OAuth available (schemes: OAUTH2)",
       "3 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:12:14Z: https://auth.monday.com/oauth2/authorize answered HTTP 200 (endpoint live, served a sign-in page)."
+      "Live probe at 2026-12-15T12:16:30Z: https://auth.monday.com/oauth2/authorize answered HTTP 200 (endpoint live, served a sign-in page)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -2537,19 +2523,19 @@
       {
         "title": "OAuth and Permissions",
         "url": "https://developer.monday.com/apps/docs/oauth",
-        "checked_at": "2026-12-15T12:12:14Z",
+        "checked_at": "2026-12-15T12:16:30Z",
         "status": null
       },
       {
         "title": "https://auth.monday.com/.well-known/oauth-authorization-server",
         "url": "https://auth.monday.com/.well-known/oauth-authorization-server",
-        "checked_at": "2026-12-15T12:12:14Z",
+        "checked_at": "2026-12-15T12:16:30Z",
         "status": null
       },
       {
         "title": "OAuth 2.1",
         "url": "https://developer.monday.com/apps/docs/oauth-2-1",
-        "checked_at": "2026-12-15T12:12:14Z",
+        "checked_at": "2026-12-15T12:16:30Z",
         "status": null
       }
     ],
@@ -2569,7 +2555,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions Why do I see \"App is not installed\" when connecting Monday? Monday requires the OAuth app to be installed in the target workspace before users can authorize their accounts. If the app is not installed, Monday c",
         "source_url": "https://docs.composio.dev/toolkits/monday",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:14Z"
+        "checked_at": "2026-12-15T12:16:30Z"
       },
       {
         "field": "probes",
@@ -2577,7 +2563,7 @@
         "quote": "issuer=https://auth.monday.com; scopes_supported=22",
         "source_url": "https://monday.com/.well-known/openid-configuration",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:14Z"
+        "checked_at": "2026-12-15T12:16:30Z"
       },
       {
         "field": "probes",
@@ -2585,7 +2571,7 @@
         "quote": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
         "source_url": "https://auth.monday.com/oauth2/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:14Z"
+        "checked_at": "2026-12-15T12:16:30Z"
       },
       {
         "field": "probes",
@@ -2593,7 +2579,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://awesomeapp.monday.com/oauth2/authorize?client_id=",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:14Z"
+        "checked_at": "2026-12-15T12:16:30Z"
       },
       {
         "field": "probes",
@@ -2601,7 +2587,7 @@
         "quote": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
         "source_url": "https://auth.monday.com/oauth2/authorize?client_id=",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:14Z"
+        "checked_at": "2026-12-15T12:16:30Z"
       },
       {
         "field": "difficulty_score",
@@ -2609,7 +2595,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:14Z"
+        "checked_at": "2026-12-15T12:16:30Z"
       }
     ],
     "probes": [
@@ -2619,7 +2605,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://auth.monday.com; scopes_supported=22",
-        "checked_at": "2026-12-15T12:12:14Z"
+        "checked_at": "2026-12-15T12:16:29Z"
       },
       {
         "url": "https://auth.monday.com/oauth2/authorize",
@@ -2627,7 +2613,7 @@
         "status": 200,
         "outcome": "endpoint live, served a sign-in page",
         "detail": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
-        "checked_at": "2026-12-15T12:12:14Z"
+        "checked_at": "2026-12-15T12:16:30Z"
       },
       {
         "url": "https://awesomeapp.monday.com/oauth2/authorize?client_id=",
@@ -2635,7 +2621,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:12:14Z"
+        "checked_at": "2026-12-15T12:16:30Z"
       },
       {
         "url": "https://auth.monday.com/oauth2/authorize?client_id=",
@@ -2643,7 +2629,7 @@
         "status": 200,
         "outcome": "endpoint live, served a sign-in page",
         "detail": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
-        "checked_at": "2026-12-15T12:12:14Z"
+        "checked_at": "2026-12-15T12:16:30Z"
       }
     ],
     "requirements": [],
@@ -2660,9 +2646,9 @@
       "https://auth.monday.com/.well-known/oauth-authorization-server",
       "https://developer.monday.com/apps/docs/oauth-2-1"
     ],
-    "generated_at": "2026-12-15T12:12:14Z",
+    "generated_at": "2026-12-15T12:16:30Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "monday-1797336734"
+    "share_slug": "monday-1797336990"
   },
   {
     "id": "live-notion",
@@ -2697,7 +2683,7 @@
     "verified_facts": [
       "Composio toolkit page for 'notion' fetched 2026-12-15T11:53:05Z: managed OAuth available (schemes: OAUTH2)",
       "2 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:11:47Z: https://api.notion.com/v1/oauth/authorize answered HTTP 200 (endpoint live, returned a page)."
+      "Live probe at 2026-12-15T12:16:04Z: https://api.notion.com/v1/oauth/authorize answered HTTP 200 (endpoint live, returned a page)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -2716,13 +2702,13 @@
       {
         "title": "Notion API authorization",
         "url": "https://developers.notion.com/guides/authorization/overview",
-        "checked_at": "2026-12-15T12:11:47Z",
+        "checked_at": "2026-12-15T12:16:04Z",
         "status": null
       },
       {
         "title": "Create a Notion OAuth integration for selected workspaces",
         "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
-        "checked_at": "2026-12-15T12:11:47Z",
+        "checked_at": "2026-12-15T12:16:04Z",
         "status": null
       }
     ],
@@ -2742,7 +2728,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 API Key Frequently Asked Questions How do I set up custom OAuth credentials for Notion? Use your own Notion integration when you want your own name and logo on the consent screen and in Notion's activity, or to keep your users' tokens is",
         "source_url": "https://docs.composio.dev/toolkits/notion",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:11:47Z"
+        "checked_at": "2026-12-15T12:16:04Z"
       },
       {
         "field": "probes",
@@ -2750,7 +2736,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://api.notion.com/v1/oauth/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:47Z"
+        "checked_at": "2026-12-15T12:16:04Z"
       },
       {
         "field": "probes",
@@ -2758,7 +2744,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://api.notion.com/v1/oauth/authorize?owner=user&client_id=463558a3-725e-4f3",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:47Z"
+        "checked_at": "2026-12-15T12:16:04Z"
       },
       {
         "field": "probes",
@@ -2766,7 +2752,7 @@
         "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
         "source_url": "https://notion.com//api.notion.com/v1/oauth/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:47Z"
+        "checked_at": "2026-12-15T12:16:04Z"
       },
       {
         "field": "difficulty_score",
@@ -2774,7 +2760,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:11:47Z"
+        "checked_at": "2026-12-15T12:16:04Z"
       }
     ],
     "probes": [
@@ -2784,7 +2770,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:11:47Z"
+        "checked_at": "2026-12-15T12:16:04Z"
       },
       {
         "url": "https://api.notion.com/v1/oauth/authorize?owner=user&client_id=463558a3-725e-4f3",
@@ -2792,7 +2778,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:11:47Z"
+        "checked_at": "2026-12-15T12:16:04Z"
       },
       {
         "url": "https://notion.com//api.notion.com/v1/oauth/authorize",
@@ -2800,7 +2786,7 @@
         "status": 404,
         "outcome": "no endpoint at this URL",
         "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
-        "checked_at": "2026-12-15T12:11:46Z"
+        "checked_at": "2026-12-15T12:16:04Z"
       }
     ],
     "requirements": [],
@@ -2816,9 +2802,9 @@
       "https://developers.notion.com/guides/authorization/overview",
       "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview"
     ],
-    "generated_at": "2026-12-15T12:11:47Z",
+    "generated_at": "2026-12-15T12:16:04Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "notion-1797336707"
+    "share_slug": "notion-1797336964"
   },
   {
     "id": "live-pipedrive",
@@ -2853,7 +2839,7 @@
     "verified_facts": [
       "Composio toolkit page for 'pipedrive' fetched 2026-12-15T11:53:34Z: managed OAuth available (schemes: OAUTH2, BASIC)",
       "1 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:12:11Z: https://oauth.pipedrive.com/oauth/authorize answered HTTP 401 (endpoint live but gated)."
+      "Live probe at 2026-12-15T12:16:27Z: https://oauth.pipedrive.com/oauth/authorize answered HTTP 401 (endpoint live but gated)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -2872,7 +2858,7 @@
       {
         "title": "Pipedrive API v1 Dev References (Oauth) - Learn - Test - Try Now",
         "url": "https://developers.pipedrive.com/docs/api/v1/Oauth",
-        "checked_at": "2026-12-15T12:12:12Z",
+        "checked_at": "2026-12-15T12:16:28Z",
         "status": null
       }
     ],
@@ -2892,7 +2878,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 API Key Frequently Asked Questions How do I set up custom OAuth credentials for Pipedrive? Use your own Pipedrive OAuth app when the managed app isn't available to your users, or when you want your app name on the consent screen and cont",
         "source_url": "https://docs.composio.dev/toolkits/pipedrive",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:12Z"
+        "checked_at": "2026-12-15T12:16:28Z"
       },
       {
         "field": "probes",
@@ -2900,7 +2886,7 @@
         "quote": "HTTP 401. Endpoint exists and refuses anonymous probes.",
         "source_url": "https://oauth.pipedrive.com/oauth/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:12Z"
+        "checked_at": "2026-12-15T12:16:28Z"
       },
       {
         "field": "probes",
@@ -2908,7 +2894,7 @@
         "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
         "source_url": "https://pipedrive.com/oauth/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:12Z"
+        "checked_at": "2026-12-15T12:16:28Z"
       },
       {
         "field": "difficulty_score",
@@ -2916,7 +2902,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:12Z"
+        "checked_at": "2026-12-15T12:16:28Z"
       }
     ],
     "probes": [
@@ -2926,7 +2912,7 @@
         "status": 401,
         "outcome": "endpoint live but gated",
         "detail": "HTTP 401. Endpoint exists and refuses anonymous probes.",
-        "checked_at": "2026-12-15T12:12:11Z"
+        "checked_at": "2026-12-15T12:16:27Z"
       },
       {
         "url": "https://pipedrive.com/oauth/authorize",
@@ -2934,7 +2920,7 @@
         "status": 404,
         "outcome": "no endpoint at this URL",
         "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
-        "checked_at": "2026-12-15T12:12:12Z"
+        "checked_at": "2026-12-15T12:16:28Z"
       }
     ],
     "requirements": [],
@@ -2949,9 +2935,9 @@
     "docs_checked": [
       "https://developers.pipedrive.com/docs/api/v1/Oauth"
     ],
-    "generated_at": "2026-12-15T12:12:12Z",
+    "generated_at": "2026-12-15T12:16:28Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "pipedrive-1797336732"
+    "share_slug": "pipedrive-1797336988"
   },
   {
     "id": "live-salesforce",
@@ -2986,7 +2972,7 @@
     "verified_facts": [
       "Composio toolkit page for 'salesforce' fetched 2026-12-15T11:53:50Z: managed OAuth available (schemes: OAUTH2, S2S_OAUTH2)",
       "4 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:12:25Z: https://api.salesforce.com/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published)."
+      "Live probe at 2026-12-15T12:16:40Z: https://api.salesforce.com/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -3005,25 +2991,25 @@
       {
         "title": "Create a Connected App in Your Org | Authorization | Salesforce DX Developer Guide | Salesforce Developers",
         "url": "https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-auth-connected-app.html",
-        "checked_at": "2026-12-15T12:12:25Z",
+        "checked_at": "2026-12-15T12:16:40Z",
         "status": null
       },
       {
         "title": "Authorization Through External Client Apps or Connected Apps and OAuth 2.0 | Introduction to REST API | REST API Developer Guide | Salesforce Developers",
         "url": "https://developer.salesforce.com/docs/platform/api-rest/guide/intro-oauth-and-connected-apps.html",
-        "checked_at": "2026-12-15T12:12:25Z",
+        "checked_at": "2026-12-15T12:16:40Z",
         "status": null
       },
       {
         "title": "Salesforce Help",
         "url": "https://help.salesforce.com/s/articleView?language=en_US&id=connected_app_create_basics.htm",
-        "checked_at": "2026-12-15T12:12:25Z",
+        "checked_at": "2026-12-15T12:16:40Z",
         "status": null
       },
       {
         "title": "Authorization | Salesforce DX Developer Guide | Salesforce Developers",
         "url": "https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-auth.html",
-        "checked_at": "2026-12-15T12:12:25Z",
+        "checked_at": "2026-12-15T12:16:40Z",
         "status": null
       }
     ],
@@ -3043,7 +3029,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 S2S_OAUTH2 Frequently Asked Questions How do I set up custom OAuth credentials for Salesforce? Use your own Salesforce app when you want your app name on the consent screen, your own scopes, or control over the org's app policies. New or",
         "source_url": "https://docs.composio.dev/toolkits/salesforce",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:25Z"
+        "checked_at": "2026-12-15T12:16:40Z"
       },
       {
         "field": "probes",
@@ -3051,7 +3037,7 @@
         "quote": "issuer=https://login.salesforce.com; scopes_supported=4",
         "source_url": "https://api.salesforce.com/.well-known/oauth-authorization-server",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:25Z"
+        "checked_at": "2026-12-15T12:16:40Z"
       },
       {
         "field": "probes",
@@ -3059,7 +3045,7 @@
         "quote": "HTTP 400, error=invalid_client_id. The endpoint exists and validates client IDs.",
         "source_url": "https://login.salesforce.com/services/oauth2/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:25Z"
+        "checked_at": "2026-12-15T12:16:40Z"
       },
       {
         "field": "probes",
@@ -3067,7 +3053,7 @@
         "quote": "HTTP 400, error=invalid_client_id. The endpoint exists and validates client IDs.",
         "source_url": "https://login.salesforce.com/services/oauth2/authorize?prompt=select_account",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:25Z"
+        "checked_at": "2026-12-15T12:16:40Z"
       },
       {
         "field": "difficulty_score",
@@ -3075,7 +3061,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:25Z"
+        "checked_at": "2026-12-15T12:16:40Z"
       }
     ],
     "probes": [
@@ -3085,7 +3071,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://login.salesforce.com; scopes_supported=4",
-        "checked_at": "2026-12-15T12:12:25Z"
+        "checked_at": "2026-12-15T12:16:40Z"
       },
       {
         "url": "https://login.salesforce.com/services/oauth2/authorize",
@@ -3093,7 +3079,7 @@
         "status": 400,
         "outcome": "endpoint live, unregistered client_id rejected",
         "detail": "HTTP 400, error=invalid_client_id. The endpoint exists and validates client IDs.",
-        "checked_at": "2026-12-15T12:12:25Z"
+        "checked_at": "2026-12-15T12:16:40Z"
       },
       {
         "url": "https://login.salesforce.com/services/oauth2/authorize?prompt=select_account",
@@ -3101,7 +3087,7 @@
         "status": 400,
         "outcome": "endpoint live, unregistered client_id rejected",
         "detail": "HTTP 400, error=invalid_client_id. The endpoint exists and validates client IDs.",
-        "checked_at": "2026-12-15T12:12:25Z"
+        "checked_at": "2026-12-15T12:16:40Z"
       }
     ],
     "requirements": [],
@@ -3119,9 +3105,9 @@
       "https://help.salesforce.com/s/articleView?language=en_US&id=connected_app_create_basics.htm",
       "https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-auth.html"
     ],
-    "generated_at": "2026-12-15T12:12:25Z",
+    "generated_at": "2026-12-15T12:16:40Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "salesforce-1797336745"
+    "share_slug": "salesforce-1797337000"
   },
   {
     "id": "live-stripe",
@@ -3156,7 +3142,7 @@
     "verified_facts": [
       "Composio toolkit page for 'stripe' fetched 2026-12-15T11:53:45Z: managed OAuth available (schemes: OAUTH2)",
       "2 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:12:20Z: https://connect.stripe.com/oauth/authorize answered HTTP 400 (endpoint live, rejected the probe request)."
+      "Live probe at 2026-12-15T12:16:36Z: https://connect.stripe.com/oauth/authorize answered HTTP 400 (endpoint live, rejected the probe request)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -3175,13 +3161,13 @@
       {
         "title": "Connect OAuth reference | Stripe Documentation",
         "url": "https://docs.stripe.com/connect/oauth-reference",
-        "checked_at": "2026-12-15T12:12:21Z",
+        "checked_at": "2026-12-15T12:16:36Z",
         "status": null
       },
       {
         "title": "OAuth changes for platform-controlled Standard accounts | Stripe Documentation",
         "url": "https://docs.stripe.com/connect/oauth-changes-for-standard-platforms",
-        "checked_at": "2026-12-15T12:12:21Z",
+        "checked_at": "2026-12-15T12:16:36Z",
         "status": null
       }
     ],
@@ -3201,7 +3187,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 API Key Frequently Asked Questions How do I set up custom OAuth credentials for Stripe? Use your own Stripe Connect OAuth app when you want users to see your platform's name on the consent screen and control the credentials yourself. If ",
         "source_url": "https://docs.composio.dev/toolkits/stripe",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:21Z"
+        "checked_at": "2026-12-15T12:16:36Z"
       },
       {
         "field": "probes",
@@ -3209,7 +3195,7 @@
         "quote": "HTTP 400. The endpoint exists and refused an unregistered client or redirect URI.",
         "source_url": "https://connect.stripe.com/oauth/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:21Z"
+        "checked_at": "2026-12-15T12:16:36Z"
       },
       {
         "field": "probes",
@@ -3217,7 +3203,7 @@
         "quote": "HTTP 400. The endpoint exists and refused an unregistered client or redirect URI.",
         "source_url": "https://connect.stripe.com/oauth/authorize?response_type=code&client_id=ca_FkyHCg",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:21Z"
+        "checked_at": "2026-12-15T12:16:36Z"
       },
       {
         "field": "probes",
@@ -3225,7 +3211,7 @@
         "quote": "Request failed (TooManyRedirects).",
         "source_url": "https://connect.stripe.com/oauth/deauthorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:21Z"
+        "checked_at": "2026-12-15T12:16:36Z"
       },
       {
         "field": "difficulty_score",
@@ -3233,7 +3219,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:21Z"
+        "checked_at": "2026-12-15T12:16:36Z"
       }
     ],
     "probes": [
@@ -3243,7 +3229,7 @@
         "status": 400,
         "outcome": "endpoint live, rejected the probe request",
         "detail": "HTTP 400. The endpoint exists and refused an unregistered client or redirect URI.",
-        "checked_at": "2026-12-15T12:12:20Z"
+        "checked_at": "2026-12-15T12:16:36Z"
       },
       {
         "url": "https://connect.stripe.com/oauth/authorize?response_type=code&client_id=ca_FkyHCg",
@@ -3251,7 +3237,7 @@
         "status": 400,
         "outcome": "endpoint live, rejected the probe request",
         "detail": "HTTP 400. The endpoint exists and refused an unregistered client or redirect URI.",
-        "checked_at": "2026-12-15T12:12:20Z"
+        "checked_at": "2026-12-15T12:16:36Z"
       },
       {
         "url": "https://connect.stripe.com/oauth/deauthorize",
@@ -3259,7 +3245,7 @@
         "status": null,
         "outcome": "unreachable",
         "detail": "Request failed (TooManyRedirects).",
-        "checked_at": "2026-12-15T12:12:21Z"
+        "checked_at": "2026-12-15T12:16:36Z"
       }
     ],
     "requirements": [],
@@ -3275,9 +3261,9 @@
       "https://docs.stripe.com/connect/oauth-reference",
       "https://docs.stripe.com/connect/oauth-changes-for-standard-platforms"
     ],
-    "generated_at": "2026-12-15T12:12:21Z",
+    "generated_at": "2026-12-15T12:16:36Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "stripe-1797336741"
+    "share_slug": "stripe-1797336996"
   },
   {
     "id": "live-trello",
@@ -3332,19 +3318,19 @@
       {
         "title": "Authorization",
         "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization/",
-        "checked_at": "2026-12-15T12:11:49Z",
+        "checked_at": "2026-12-15T12:16:07Z",
         "status": null
       },
       {
         "title": "Getting Started with OAuth 2.0",
         "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-getting-started/",
-        "checked_at": "2026-12-15T12:11:49Z",
+        "checked_at": "2026-12-15T12:16:07Z",
         "status": null
       },
       {
         "title": "OAuth 2.0 For Existing Apps",
         "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-for-existing-apps/",
-        "checked_at": "2026-12-15T12:11:49Z",
+        "checked_at": "2026-12-15T12:16:07Z",
         "status": null
       }
     ],
@@ -3364,7 +3350,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth1 Frequently Asked Questions How do I set up custom credentials for Trello? Composio connects Trello with OAuth 1.0a. Use your own Trello API key and secret when you want the authorization screen to show your app name. Your Trello API key ",
         "source_url": "https://docs.composio.dev/toolkits/trello",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:11:49Z"
+        "checked_at": "2026-12-15T12:16:07Z"
       },
       {
         "field": "probes",
@@ -3372,7 +3358,7 @@
         "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
         "source_url": "https://trello.com/1/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:49Z"
+        "checked_at": "2026-12-15T12:16:07Z"
       },
       {
         "field": "probes",
@@ -3380,7 +3366,7 @@
         "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
         "source_url": "https://trello.com/1/authorize?expiration=1day&scope=read&response_ty",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:49Z"
+        "checked_at": "2026-12-15T12:16:07Z"
       },
       {
         "field": "probes",
@@ -3388,7 +3374,7 @@
         "quote": "Request failed (ConnectError).",
         "source_url": "https://myapplication.com/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:49Z"
+        "checked_at": "2026-12-15T12:16:07Z"
       },
       {
         "field": "difficulty_score",
@@ -3396,7 +3382,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:11:49Z"
+        "checked_at": "2026-12-15T12:16:07Z"
       }
     ],
     "probes": [
@@ -3406,7 +3392,7 @@
         "status": 404,
         "outcome": "no endpoint at this URL",
         "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
-        "checked_at": "2026-12-15T12:11:49Z"
+        "checked_at": "2026-12-15T12:16:07Z"
       },
       {
         "url": "https://trello.com/1/authorize?expiration=1day&scope=read&response_ty",
@@ -3414,7 +3400,7 @@
         "status": 404,
         "outcome": "no endpoint at this URL",
         "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
-        "checked_at": "2026-12-15T12:11:49Z"
+        "checked_at": "2026-12-15T12:16:07Z"
       },
       {
         "url": "https://myapplication.com/authorize",
@@ -3422,7 +3408,7 @@
         "status": null,
         "outcome": "unreachable",
         "detail": "Request failed (ConnectError).",
-        "checked_at": "2026-12-15T12:11:49Z"
+        "checked_at": "2026-12-15T12:16:06Z"
       }
     ],
     "requirements": [],
@@ -3439,9 +3425,9 @@
       "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-getting-started/",
       "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-for-existing-apps/"
     ],
-    "generated_at": "2026-12-15T12:11:49Z",
+    "generated_at": "2026-12-15T12:16:07Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "trello-1797336709"
+    "share_slug": "trello-1797336967"
   },
   {
     "id": "live-twilio",
@@ -3496,19 +3482,19 @@
       {
         "title": "Twilio API overview | Twilio",
         "url": "https://www.twilio.com/docs/usage/api",
-        "checked_at": "2026-12-15T12:12:54Z",
+        "checked_at": "2026-12-15T12:17:05Z",
         "status": null
       },
       {
         "title": "Authenticate webhooks with OAuth 2.0, Basic, or Digest | Twilio",
         "url": "https://www.twilio.com/docs/usage/webhooks/webhook-auth-profiles",
-        "checked_at": "2026-12-15T12:12:54Z",
+        "checked_at": "2026-12-15T12:17:05Z",
         "status": null
       },
       {
         "title": "Verify API | Twilio",
         "url": "https://www.twilio.com/docs/verify/api",
-        "checked_at": "2026-12-15T12:12:54Z",
+        "checked_at": "2026-12-15T12:17:05Z",
         "status": null
       }
     ],
@@ -3528,7 +3514,7 @@
         "quote": "Authentication Details Composio-managed OAuth not available BASIC API Key S2S_OAUTH2 Tools ( 454 ) Triggers ( 45 ) Create Configuration Address TWILIO_CONVERSATIONS_CREATE_CONFIGURATION_ADDRESS Create Conversation TWILIO_CONVERSATIONS_CREATE_CONVERSATION Create Conversation Message TWILIO_CONVERSATI",
         "source_url": "https://docs.composio.dev/toolkits/twilio",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:54Z"
+        "checked_at": "2026-12-15T12:17:05Z"
       },
       {
         "field": "probes",
@@ -3536,7 +3522,7 @@
         "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
         "source_url": "https://www.twilio.com/oauth/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:54Z"
+        "checked_at": "2026-12-15T12:17:05Z"
       },
       {
         "field": "probes",
@@ -3544,7 +3530,7 @@
         "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
         "source_url": "https://www.twilio.com/oauth2/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:54Z"
+        "checked_at": "2026-12-15T12:17:05Z"
       },
       {
         "field": "probes",
@@ -3552,7 +3538,7 @@
         "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
         "source_url": "https://www.twilio.com/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:54Z"
+        "checked_at": "2026-12-15T12:17:05Z"
       },
       {
         "field": "difficulty_score",
@@ -3560,7 +3546,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:54Z"
+        "checked_at": "2026-12-15T12:17:05Z"
       }
     ],
     "probes": [
@@ -3570,7 +3556,7 @@
         "status": 404,
         "outcome": "no endpoint at this URL",
         "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
-        "checked_at": "2026-12-15T12:12:53Z"
+        "checked_at": "2026-12-15T12:17:05Z"
       },
       {
         "url": "https://www.twilio.com/oauth2/authorize",
@@ -3578,7 +3564,7 @@
         "status": 404,
         "outcome": "no endpoint at this URL",
         "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
-        "checked_at": "2026-12-15T12:12:53Z"
+        "checked_at": "2026-12-15T12:17:05Z"
       },
       {
         "url": "https://www.twilio.com/authorize",
@@ -3586,7 +3572,7 @@
         "status": 404,
         "outcome": "no endpoint at this URL",
         "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
-        "checked_at": "2026-12-15T12:12:54Z"
+        "checked_at": "2026-12-15T12:17:05Z"
       }
     ],
     "requirements": [],
@@ -3603,9 +3589,9 @@
       "https://www.twilio.com/docs/usage/webhooks/webhook-auth-profiles",
       "https://www.twilio.com/docs/verify/api"
     ],
-    "generated_at": "2026-12-15T12:12:54Z",
+    "generated_at": "2026-12-15T12:17:05Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "twilio-1797336774"
+    "share_slug": "twilio-1797337025"
   },
   {
     "id": "live-zendesk",
@@ -3660,19 +3646,19 @@
       {
         "title": "Creating and using OAuth access tokens with the API | Zendesk Developer Docs",
         "url": "https://developer.zendesk.com/documentation/authentication/creating-and-using-oauth-tokens-with-the-api/",
-        "checked_at": "2026-12-15T12:12:02Z",
+        "checked_at": "2026-12-15T12:16:17Z",
         "status": null
       },
       {
         "title": "Set up a global OAuth client | Zendesk Developer Docs",
         "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
-        "checked_at": "2026-12-15T12:12:02Z",
+        "checked_at": "2026-12-15T12:16:17Z",
         "status": null
       },
       {
         "title": "Getting information about OAuth access tokens | Zendesk Developer Docs",
         "url": "https://developer.zendesk.com/documentation/authentication/viewing-oauth-tokens/",
-        "checked_at": "2026-12-15T12:12:02Z",
+        "checked_at": "2026-12-15T12:16:17Z",
         "status": null
       }
     ],
@@ -3692,7 +3678,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for Zendesk? Use your own Zendesk OAuth client when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Zendesk ",
         "source_url": "https://docs.composio.dev/toolkits/zendesk",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:02Z"
+        "checked_at": "2026-12-15T12:16:17Z"
       },
       {
         "field": "probes",
@@ -3700,7 +3686,7 @@
         "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
         "source_url": "https://zendesk.com/oauth/authorizations",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:02Z"
+        "checked_at": "2026-12-15T12:16:17Z"
       },
       {
         "field": "difficulty_score",
@@ -3708,7 +3694,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:02Z"
+        "checked_at": "2026-12-15T12:16:17Z"
       }
     ],
     "probes": [
@@ -3718,7 +3704,7 @@
         "status": 404,
         "outcome": "no endpoint at this URL",
         "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
-        "checked_at": "2026-12-15T12:12:02Z"
+        "checked_at": "2026-12-15T12:16:17Z"
       }
     ],
     "requirements": [],
@@ -3735,9 +3721,9 @@
       "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
       "https://developer.zendesk.com/documentation/authentication/viewing-oauth-tokens/"
     ],
-    "generated_at": "2026-12-15T12:12:02Z",
+    "generated_at": "2026-12-15T12:16:17Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "zendesk-1797336722"
+    "share_slug": "zendesk-1797336977"
   },
   {
     "id": "live-zoom",
@@ -3772,7 +3758,7 @@
     "verified_facts": [
       "Composio toolkit page for 'zoom' fetched 2026-12-15T11:53:30Z: managed OAuth available (schemes: OAUTH2, BASIC)",
       "2 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:12:07Z: https://zoom.us/oauth/authorize answered HTTP 200 (endpoint live, returned a page)."
+      "Live probe at 2026-12-15T12:16:22Z: https://zoom.us/oauth/authorize answered HTTP 200 (endpoint live, returned a page)."
     ],
     "uncertainties": [
       "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
@@ -3791,13 +3777,13 @@
       {
         "title": "OAuth 2.0 - Integrations - Zoom Developer Docs",
         "url": "https://developers.zoom.us/docs/integrations/oauth/",
-        "checked_at": "2026-12-15T12:12:07Z",
+        "checked_at": "2026-12-15T12:16:22Z",
         "status": null
       },
       {
         "title": "https://developers.zoom.us/docs/integrations/oauth.md",
         "url": "https://developers.zoom.us/docs/integrations/oauth.md",
-        "checked_at": "2026-12-15T12:12:07Z",
+        "checked_at": "2026-12-15T12:16:22Z",
         "status": null
       }
     ],
@@ -3817,7 +3803,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for Zoom? Use your own Zoom OAuth app when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Zoom app Go to th",
         "source_url": "https://docs.composio.dev/toolkits/zoom",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:22Z"
       },
       {
         "field": "probes",
@@ -3825,7 +3811,7 @@
         "quote": "issuer=https://www.zoom.com/; scopes_supported=6",
         "source_url": "https://developers.zoom.us/.well-known/openid-configuration",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:22Z"
       },
       {
         "field": "probes",
@@ -3833,7 +3819,7 @@
         "quote": "issuer=https://zoom.us; scopes_supported=3",
         "source_url": "https://zoom.us/.well-known/openid-configuration",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:22Z"
       },
       {
         "field": "probes",
@@ -3841,7 +3827,7 @@
         "quote": "issuer=https://zoom.us; scopes_supported=3",
         "source_url": "https://api.zoom.us/.well-known/openid-configuration",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:22Z"
       },
       {
         "field": "probes",
@@ -3849,7 +3835,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://zoom.us/oauth/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:22Z"
       },
       {
         "field": "probes",
@@ -3857,7 +3843,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://www.zoom.com/api/episerver/connect/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:22Z"
       },
       {
         "field": "probes",
@@ -3865,7 +3851,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://zoom.us/oauth/authorize?response_type=code&client_id=ZOOM_CLIE",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:22Z"
       },
       {
         "field": "difficulty_score",
@@ -3873,7 +3859,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:22Z"
       }
     ],
     "probes": [
@@ -3883,7 +3869,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://www.zoom.com/; scopes_supported=6",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:21Z"
       },
       {
         "url": "https://zoom.us/.well-known/openid-configuration",
@@ -3891,7 +3877,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://zoom.us; scopes_supported=3",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:21Z"
       },
       {
         "url": "https://api.zoom.us/.well-known/openid-configuration",
@@ -3899,7 +3885,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://zoom.us; scopes_supported=3",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:21Z"
       },
       {
         "url": "https://zoom.us/oauth/authorize",
@@ -3907,7 +3893,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:22Z"
       },
       {
         "url": "https://www.zoom.com/api/episerver/connect/authorize",
@@ -3915,7 +3901,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:22Z"
       },
       {
         "url": "https://zoom.us/oauth/authorize?response_type=code&client_id=ZOOM_CLIE",
@@ -3923,7 +3909,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:12:07Z"
+        "checked_at": "2026-12-15T12:16:22Z"
       }
     ],
     "requirements": [],
@@ -3939,9 +3925,9 @@
       "https://developers.zoom.us/docs/integrations/oauth/",
       "https://developers.zoom.us/docs/integrations/oauth.md"
     ],
-    "generated_at": "2026-12-15T12:12:07Z",
+    "generated_at": "2026-12-15T12:16:22Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "zoom-1797336727"
+    "share_slug": "zoom-1797336982"
   },
   {
     "id": "live-dropbox",
@@ -3978,7 +3964,7 @@
     "verified_facts": [
       "Composio toolkit page for 'dropbox' fetched 2026-12-15T11:53:16Z: managed OAuth available (schemes: OAUTH2)",
       "3 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:11:57Z: https://docs.dropboxapi.com/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published).",
+      "Live probe at 2026-12-15T12:16:13Z: https://docs.dropboxapi.com/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published).",
       "Review gate found in provider docs: Provider app review."
     ],
     "uncertainties": [
@@ -3997,19 +3983,19 @@
       {
         "title": "OAuth | Dropbox API Documentation",
         "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
-        "checked_at": "2026-12-15T12:11:58Z",
+        "checked_at": "2026-12-15T12:16:14Z",
         "status": null
       },
       {
         "title": "Sign in",
         "url": "https://docs.dropboxapi.com/~login?returnTo=%2Fdropbox-api%2Fdocs%2Foauth",
-        "checked_at": "2026-12-15T12:11:58Z",
+        "checked_at": "2026-12-15T12:16:14Z",
         "status": null
       },
       {
         "title": "https://docs.dropboxapi.com/dropbox-api/docs/oauth.md",
         "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth.md",
-        "checked_at": "2026-12-15T12:11:58Z",
+        "checked_at": "2026-12-15T12:16:14Z",
         "status": null
       }
     ],
@@ -4029,7 +4015,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for Dropbox? Use your own Dropbox app when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Dropbox app Sign ",
         "source_url": "https://docs.composio.dev/toolkits/dropbox",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:11:58Z"
+        "checked_at": "2026-12-15T12:16:14Z"
       },
       {
         "field": "gates",
@@ -4037,7 +4023,7 @@
         "quote": "Requesting more scope and content access than required may result in end users not accepting your OAuth request and could impact your app review process.",
         "source_url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
         "source_kind": "provider_docs",
-        "checked_at": "2026-12-15T12:11:58Z"
+        "checked_at": "2026-12-15T12:16:14Z"
       },
       {
         "field": "probes",
@@ -4045,7 +4031,7 @@
         "quote": "issuer=https://docs.dropboxapi.com; scopes_supported=0",
         "source_url": "https://docs.dropboxapi.com/.well-known/oauth-authorization-server",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:58Z"
+        "checked_at": "2026-12-15T12:16:14Z"
       },
       {
         "field": "probes",
@@ -4053,7 +4039,7 @@
         "quote": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
         "source_url": "https://www.dropbox.com/oauth2/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:58Z"
+        "checked_at": "2026-12-15T12:16:14Z"
       },
       {
         "field": "probes",
@@ -4061,7 +4047,7 @@
         "quote": "HTTP 400. The endpoint exists and refused an unregistered client or redirect URI.",
         "source_url": "https://docs.dropboxapi.com/_mcp/oauth/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:58Z"
+        "checked_at": "2026-12-15T12:16:14Z"
       },
       {
         "field": "probes",
@@ -4069,7 +4055,7 @@
         "quote": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
         "source_url": "https://www.dropbox.com/oauth2/authorize?client_id=MY_CLIENT_ID&redirect_uri=MY",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:58Z"
+        "checked_at": "2026-12-15T12:16:14Z"
       },
       {
         "field": "difficulty_score",
@@ -4077,7 +4063,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:11:58Z"
+        "checked_at": "2026-12-15T12:16:14Z"
       }
     ],
     "probes": [
@@ -4087,7 +4073,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://docs.dropboxapi.com; scopes_supported=0",
-        "checked_at": "2026-12-15T12:11:57Z"
+        "checked_at": "2026-12-15T12:16:13Z"
       },
       {
         "url": "https://www.dropbox.com/oauth2/authorize",
@@ -4095,7 +4081,7 @@
         "status": 200,
         "outcome": "endpoint live, served a sign-in page",
         "detail": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
-        "checked_at": "2026-12-15T12:11:58Z"
+        "checked_at": "2026-12-15T12:16:14Z"
       },
       {
         "url": "https://docs.dropboxapi.com/_mcp/oauth/authorize",
@@ -4103,7 +4089,7 @@
         "status": 400,
         "outcome": "endpoint live, rejected the probe request",
         "detail": "HTTP 400. The endpoint exists and refused an unregistered client or redirect URI.",
-        "checked_at": "2026-12-15T12:11:57Z"
+        "checked_at": "2026-12-15T12:16:14Z"
       },
       {
         "url": "https://www.dropbox.com/oauth2/authorize?client_id=MY_CLIENT_ID&redirect_uri=MY",
@@ -4111,7 +4097,7 @@
         "status": 200,
         "outcome": "endpoint live, served a sign-in page",
         "detail": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
-        "checked_at": "2026-12-15T12:11:58Z"
+        "checked_at": "2026-12-15T12:16:14Z"
       }
     ],
     "requirements": [],
@@ -4136,9 +4122,9 @@
       "https://docs.dropboxapi.com/~login?returnTo=%2Fdropbox-api%2Fdocs%2Foauth",
       "https://docs.dropboxapi.com/dropbox-api/docs/oauth.md"
     ],
-    "generated_at": "2026-12-15T12:11:58Z",
+    "generated_at": "2026-12-15T12:16:14Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "dropbox-1797336718"
+    "share_slug": "dropbox-1797336974"
   },
   {
     "id": "live-figma",
@@ -4175,7 +4161,7 @@
     "verified_facts": [
       "Composio toolkit page for 'figma' fetched 2026-12-15T11:53:07Z: managed OAuth available (schemes: OAUTH2)",
       "2 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:11:47Z: https://api.figma.com/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published).",
+      "Live probe at 2026-12-15T12:16:05Z: https://api.figma.com/.well-known/oauth-authorization-server answered HTTP 200 (OAuth discovery document published).",
       "Review gate found in provider docs: Provider app review."
     ],
     "uncertainties": [
@@ -4194,13 +4180,13 @@
       {
         "title": "Introduction | Developer Docs",
         "url": "https://developers.figma.com/docs/rest-api/#oauth2",
-        "checked_at": "2026-12-15T12:11:48Z",
+        "checked_at": "2026-12-15T12:16:05Z",
         "status": null
       },
       {
         "title": "OAuth apps | Developer Docs",
         "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
-        "checked_at": "2026-12-15T12:11:48Z",
+        "checked_at": "2026-12-15T12:16:05Z",
         "status": null
       }
     ],
@@ -4220,7 +4206,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 API Key Frequently Asked Questions Why can FIGMA_EXTRACT_DESIGN_TOKENS fail when include_variables is enabled? When include_variables is enabled, the tool calls Figma's local variables endpoint and the connected account must have the fil",
         "source_url": "https://docs.composio.dev/toolkits/figma",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:11:48Z"
+        "checked_at": "2026-12-15T12:16:05Z"
       },
       {
         "field": "gates",
@@ -4228,7 +4214,7 @@
         "quote": "Enter all the steps that are required for in order for the OAuth app reviewer to successfully test your application and understand its features.",
         "source_url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
         "source_kind": "provider_docs",
-        "checked_at": "2026-12-15T12:11:48Z"
+        "checked_at": "2026-12-15T12:16:05Z"
       },
       {
         "field": "probes",
@@ -4236,7 +4222,7 @@
         "quote": "issuer=https://www.figma.com; scopes_supported=3",
         "source_url": "https://figma.com/.well-known/openid-configuration",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:48Z"
+        "checked_at": "2026-12-15T12:16:05Z"
       },
       {
         "field": "probes",
@@ -4244,7 +4230,7 @@
         "quote": "issuer=https://api.figma.com; scopes_supported=1",
         "source_url": "https://api.figma.com/.well-known/oauth-authorization-server",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:48Z"
+        "checked_at": "2026-12-15T12:16:05Z"
       },
       {
         "field": "probes",
@@ -4252,7 +4238,7 @@
         "quote": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
         "source_url": "https://www.figma.com/oauth",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:48Z"
+        "checked_at": "2026-12-15T12:16:05Z"
       },
       {
         "field": "probes",
@@ -4260,7 +4246,7 @@
         "quote": "HTTP 400. The endpoint exists and refused an unregistered client or redirect URI.",
         "source_url": "https://www.figma.com/oauth/mcp",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:11:48Z"
+        "checked_at": "2026-12-15T12:16:05Z"
       },
       {
         "field": "difficulty_score",
@@ -4268,7 +4254,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:11:48Z"
+        "checked_at": "2026-12-15T12:16:05Z"
       }
     ],
     "probes": [
@@ -4278,7 +4264,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://www.figma.com; scopes_supported=3",
-        "checked_at": "2026-12-15T12:11:47Z"
+        "checked_at": "2026-12-15T12:16:05Z"
       },
       {
         "url": "https://api.figma.com/.well-known/oauth-authorization-server",
@@ -4286,7 +4272,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://api.figma.com; scopes_supported=1",
-        "checked_at": "2026-12-15T12:11:47Z"
+        "checked_at": "2026-12-15T12:16:05Z"
       },
       {
         "url": "https://www.figma.com/oauth",
@@ -4294,7 +4280,7 @@
         "status": 200,
         "outcome": "endpoint live, served a sign-in page",
         "detail": "HTTP 200. Endpoint exists; it renders sign-in before rejecting the probe client.",
-        "checked_at": "2026-12-15T12:11:48Z"
+        "checked_at": "2026-12-15T12:16:05Z"
       },
       {
         "url": "https://www.figma.com/oauth/mcp",
@@ -4302,7 +4288,7 @@
         "status": 400,
         "outcome": "endpoint live, rejected the probe request",
         "detail": "HTTP 400. The endpoint exists and refused an unregistered client or redirect URI.",
-        "checked_at": "2026-12-15T12:11:47Z"
+        "checked_at": "2026-12-15T12:16:05Z"
       }
     ],
     "requirements": [],
@@ -4326,9 +4312,9 @@
       "https://developers.figma.com/docs/rest-api/#oauth2",
       "https://developers.figma.com/docs/rest-api/oauth-apps/"
     ],
-    "generated_at": "2026-12-15T12:11:48Z",
+    "generated_at": "2026-12-15T12:16:05Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "figma-1797336708"
+    "share_slug": "figma-1797336965"
   },
   {
     "id": "live-google",
@@ -4366,7 +4352,7 @@
     "verified_facts": [
       "Composio toolkit page for 'google' fetched 2026-12-15T11:53:54Z: managed OAuth available (schemes: OAUTH2, S2S_OAUTH2)",
       "3 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:12:28Z: https://accounts.google.com/.well-known/openid-configuration answered HTTP 200 (OAuth discovery document published).",
+      "Live probe at 2026-12-15T12:16:43Z: https://accounts.google.com/.well-known/openid-configuration answered HTTP 200 (OAuth discovery document published).",
       "Review gate found in provider docs: Provider review or verification, quoted wait '2-3 business days'."
     ],
     "uncertainties": [
@@ -4385,19 +4371,19 @@
       {
         "title": "Using OAuth 2.0 for Web Server Applications \u00a0|\u00a0 Authorization \u00a0|\u00a0 Google for Developers",
         "url": "https://developers.google.com/identity/protocols/oauth2/web-server",
-        "checked_at": "2026-12-15T12:12:28Z",
+        "checked_at": "2026-12-15T12:16:43Z",
         "status": null
       },
       {
         "title": "Restricted scope verification \u00a0|\u00a0 App verification to use Google Authorization APIs \u00a0|\u00a0 Google for Developers",
         "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
-        "checked_at": "2026-12-15T12:12:28Z",
+        "checked_at": "2026-12-15T12:16:43Z",
         "status": null
       },
       {
         "title": "Comply with OAuth 2.0 policies \u00a0|\u00a0 App verification to use Google Authorization APIs \u00a0|\u00a0 Google for Developers",
         "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
-        "checked_at": "2026-12-15T12:12:28Z",
+        "checked_at": "2026-12-15T12:16:43Z",
         "status": null
       }
     ],
@@ -4417,7 +4403,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 S2S_OAUTH2 Frequently Asked Questions How do I set up custom Google OAuth credentials for Gmail? Use your own Google OAuth app when you want your app's name on Google's consent screen, a dedicated API quota, or scopes that Composio's man",
         "source_url": "https://docs.composio.dev/toolkits/gmail",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:28Z"
+        "checked_at": "2026-12-15T12:16:43Z"
       },
       {
         "field": "requirements",
@@ -4425,7 +4411,7 @@
         "quote": "The privacy policy must be visible to users, hosted within the same domain as your application's home page, and linked to on the OAuth consent screen of the Google API Console.",
         "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
         "source_kind": "provider_docs",
-        "checked_at": "2026-12-15T12:12:28Z"
+        "checked_at": "2026-12-15T12:16:43Z"
       },
       {
         "field": "requirements",
@@ -4433,7 +4419,7 @@
         "quote": "Note that the home page must include a description of the app's functionality, as well as links to the privacy policy and optional terms of service.",
         "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
         "source_kind": "provider_docs",
-        "checked_at": "2026-12-15T12:12:28Z"
+        "checked_at": "2026-12-15T12:16:43Z"
       },
       {
         "field": "requirements",
@@ -4441,7 +4427,7 @@
         "quote": "This setting means that your app is still in development and is only available to users you add to the list of test users.",
         "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
         "source_kind": "provider_docs",
-        "checked_at": "2026-12-15T12:12:28Z"
+        "checked_at": "2026-12-15T12:16:43Z"
       },
       {
         "field": "gates",
@@ -4449,7 +4435,7 @@
         "quote": "Note that all apps must complete the brand verification step first, which typically takes 2-3 business days, if branding information has changed since the last approved OAuth consent screen verification.",
         "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
         "source_kind": "provider_docs",
-        "checked_at": "2026-12-15T12:12:28Z"
+        "checked_at": "2026-12-15T12:16:43Z"
       },
       {
         "field": "gates",
@@ -4457,7 +4443,7 @@
         "quote": "Apps accessing restricted data from or through a third-party server must undergo an annual security assessment by a Google-approved third party.",
         "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
         "source_kind": "provider_docs",
-        "checked_at": "2026-12-15T12:12:28Z"
+        "checked_at": "2026-12-15T12:16:43Z"
       },
       {
         "field": "probes",
@@ -4465,7 +4451,7 @@
         "quote": "issuer=https://accounts.google.com; scopes_supported=3",
         "source_url": "https://accounts.google.com/.well-known/openid-configuration",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:28Z"
+        "checked_at": "2026-12-15T12:16:43Z"
       },
       {
         "field": "probes",
@@ -4473,7 +4459,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://accounts.google.com/o/oauth2/v2/auth",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:28Z"
+        "checked_at": "2026-12-15T12:16:43Z"
       },
       {
         "field": "difficulty_score",
@@ -4481,7 +4467,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:28Z"
+        "checked_at": "2026-12-15T12:16:43Z"
       }
     ],
     "probes": [
@@ -4491,7 +4477,7 @@
         "status": 200,
         "outcome": "OAuth discovery document published",
         "detail": "issuer=https://accounts.google.com; scopes_supported=3",
-        "checked_at": "2026-12-15T12:12:28Z"
+        "checked_at": "2026-12-15T12:16:43Z"
       },
       {
         "url": "https://accounts.google.com/o/oauth2/v2/auth",
@@ -4499,7 +4485,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:12:28Z"
+        "checked_at": "2026-12-15T12:16:43Z"
       }
     ],
     "requirements": [
@@ -4555,9 +4541,9 @@
       "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
       "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance"
     ],
-    "generated_at": "2026-12-15T12:12:28Z",
+    "generated_at": "2026-12-15T12:16:43Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "google-1797336748"
+    "share_slug": "google-1797337003"
   },
   {
     "id": "live-shopify",
@@ -4615,19 +4601,19 @@
       {
         "title": "Authenticate a standalone or API-only app",
         "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps?lang=node",
-        "checked_at": "2026-12-15T12:12:17Z",
+        "checked_at": "2026-12-15T12:16:33Z",
         "status": null
       },
       {
         "title": "Best practices for apps in the Shopify App Store",
         "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices",
-        "checked_at": "2026-12-15T12:12:17Z",
+        "checked_at": "2026-12-15T12:16:33Z",
         "status": null
       },
       {
         "title": "About webhooks",
         "url": "https://shopify.dev/docs/apps/build/webhooks",
-        "checked_at": "2026-12-15T12:12:17Z",
+        "checked_at": "2026-12-15T12:16:33Z",
         "status": null
       }
     ],
@@ -4648,7 +4634,7 @@
         "quote": "Authentication Details Composio-managed OAuth not available OAuth2 S2S_OAUTH2 Frequently Asked Questions How do I set up custom OAuth credentials for Shopify? Use your own app from the Shopify Dev Dashboard when you want to choose the scopes and the app name merchants see, or when the default app is",
         "source_url": "https://docs.composio.dev/toolkits/shopify",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:17Z"
+        "checked_at": "2026-12-15T12:16:33Z"
       },
       {
         "field": "requirements",
@@ -4656,7 +4642,7 @@
         "quote": "For apps using Shopify managed installation, add a Terms of Service URL if you want your terms displayed in the install modal.",
         "source_url": "https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices",
         "source_kind": "provider_docs",
-        "checked_at": "2026-12-15T12:12:17Z"
+        "checked_at": "2026-12-15T12:16:33Z"
       },
       {
         "field": "gates",
@@ -4664,7 +4650,7 @@
         "quote": "Apps that no longer reflect the original core functionality submitted to the App Store will be re-evaluated and will need to be resubmitted for a full App review.",
         "source_url": "https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices",
         "source_kind": "provider_docs",
-        "checked_at": "2026-12-15T12:12:17Z"
+        "checked_at": "2026-12-15T12:16:33Z"
       },
       {
         "field": "probes",
@@ -4672,7 +4658,7 @@
         "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
         "source_url": "https://shopify.dev/admin/oauth/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:17Z"
+        "checked_at": "2026-12-15T12:16:33Z"
       },
       {
         "field": "difficulty_score",
@@ -4680,7 +4666,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:17Z"
+        "checked_at": "2026-12-15T12:16:33Z"
       }
     ],
     "probes": [
@@ -4690,7 +4676,7 @@
         "status": 404,
         "outcome": "no endpoint at this URL",
         "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
-        "checked_at": "2026-12-15T12:12:17Z"
+        "checked_at": "2026-12-15T12:16:33Z"
       }
     ],
     "requirements": [
@@ -4722,9 +4708,9 @@
       "https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices",
       "https://shopify.dev/docs/apps/build/webhooks"
     ],
-    "generated_at": "2026-12-15T12:12:17Z",
+    "generated_at": "2026-12-15T12:16:33Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "shopify-1797336737"
+    "share_slug": "shopify-1797336993"
   },
   {
     "id": "live-slack",
@@ -4761,7 +4747,7 @@
     "verified_facts": [
       "Composio toolkit page for 'slack' fetched 2026-12-15T11:53:24Z: managed OAuth available (schemes: OAUTH2)",
       "2 provider documentation page(s) fetched and quoted for this guide.",
-      "Live probe at 2026-12-15T12:12:03Z: https://slack.com/oauth/v2/authorize answered HTTP 200 (endpoint live, returned a page).",
+      "Live probe at 2026-12-15T12:16:18Z: https://slack.com/oauth/v2/authorize answered HTTP 200 (endpoint live, returned a page).",
       "Review gate found in provider docs: Provider review or verification, quoted wait '10 weeks'."
     ],
     "uncertainties": [
@@ -4780,13 +4766,13 @@
       {
         "title": "Installing via OAuth authorization code flow | Slack Developer Docs",
         "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
-        "checked_at": "2026-12-15T12:12:03Z",
+        "checked_at": "2026-12-15T12:16:18Z",
         "status": null
       },
       {
         "title": "Slack Marketplace review process | Slack Developer Docs",
         "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
-        "checked_at": "2026-12-15T12:12:03Z",
+        "checked_at": "2026-12-15T12:16:18Z",
         "status": null
       }
     ],
@@ -4806,7 +4792,7 @@
         "quote": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions What does the Composio + Slack integration do? Composio turns Slack's API into ready-to-use tools that AI agents and automations can call. With the integration you can send and read messages, manage channels, u",
         "source_url": "https://docs.composio.dev/toolkits/slack",
         "source_kind": "composio_docs",
-        "checked_at": "2026-12-15T12:12:03Z"
+        "checked_at": "2026-12-15T12:16:18Z"
       },
       {
         "field": "gates",
@@ -4814,7 +4800,7 @@
         "quote": "Submission timeline \u200b Currently, the preliminary part of the review takes up to 10 business days to receive feedback, while the functional review takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes.",
         "source_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
         "source_kind": "provider_docs",
-        "checked_at": "2026-12-15T12:12:03Z"
+        "checked_at": "2026-12-15T12:16:18Z"
       },
       {
         "field": "probes",
@@ -4822,7 +4808,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://slack.com/oauth/v2/authorize",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:03Z"
+        "checked_at": "2026-12-15T12:16:18Z"
       },
       {
         "field": "probes",
@@ -4830,7 +4816,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://slack.com/oauth/v2/authorize?scope=incoming-webhook&client_id=33336",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:03Z"
+        "checked_at": "2026-12-15T12:16:18Z"
       },
       {
         "field": "probes",
@@ -4838,7 +4824,7 @@
         "quote": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
         "source_url": "https://slack.com/oauth/v2/authorize?user_scope=search%3Aread&client_id=333",
         "source_kind": "probe",
-        "checked_at": "2026-12-15T12:12:03Z"
+        "checked_at": "2026-12-15T12:16:18Z"
       },
       {
         "field": "difficulty_score",
@@ -4846,7 +4832,7 @@
         "quote": null,
         "source_url": null,
         "source_kind": "derived",
-        "checked_at": "2026-12-15T12:12:03Z"
+        "checked_at": "2026-12-15T12:16:18Z"
       }
     ],
     "probes": [
@@ -4856,7 +4842,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:12:03Z"
+        "checked_at": "2026-12-15T12:16:18Z"
       },
       {
         "url": "https://slack.com/oauth/v2/authorize?scope=incoming-webhook&client_id=33336",
@@ -4864,7 +4850,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:12:03Z"
+        "checked_at": "2026-12-15T12:16:18Z"
       },
       {
         "url": "https://slack.com/oauth/v2/authorize?user_scope=search%3Aread&client_id=333",
@@ -4872,7 +4858,7 @@
         "status": 200,
         "outcome": "endpoint live, returned a page",
         "detail": "HTTP 200. Endpoint responded; response did not name an OAuth error.",
-        "checked_at": "2026-12-15T12:12:03Z"
+        "checked_at": "2026-12-15T12:16:18Z"
       }
     ],
     "requirements": [],
@@ -4896,8 +4882,8 @@
       "https://docs.slack.dev/authentication/installing-with-oauth/",
       "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/"
     ],
-    "generated_at": "2026-12-15T12:12:03Z",
+    "generated_at": "2026-12-15T12:16:18Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
-    "share_slug": "slack-1797336723"
+    "share_slug": "slack-1797336978"
   }
 ]
