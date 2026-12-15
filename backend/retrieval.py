@@ -120,6 +120,7 @@ def extract_page(raw: str, url: str) -> Dict[str, Any]:
                 auth_links.append(absolute)
     return {
         "url": url,
+        "is_docs": is_docs_page(url) and not is_login_wall({"text": text}),
         "title": title[:200],
         "text": text[:MAX_PAGE_CHARS],
         "raw_len": len(raw),
@@ -149,6 +150,43 @@ async def fetch_page(client: httpx.AsyncClient, url: str) -> Optional[Dict[str, 
         return page
     except Exception as exc:  # noqa: BLE001 - network shape varies wildly
         return {"url": url, "status": None, "title": "", "text": "", "error": type(exc).__name__, "raw_len": 0}
+
+
+DOCS_HOST_HINTS = ("developer.", "developers.", "docs.", "api.", "platform.", "learn.", "help.", "support.", "developer")
+DOCS_PATH_HINTS = ("/docs/", "/api/", "/developer", "/oauth", "/reference", "/guides/", "/documentation")
+
+
+LOGIN_WALL = re.compile(
+    r"(sign in to (continue|view|read)|log in to (continue|view|read)|please sign in|"
+    r"you must be logged in|access denied|request access)",
+    re.IGNORECASE,
+)
+
+
+def is_login_wall(page: Dict[str, Any]) -> bool:
+    """A docs page behind a login returns a shell, not documentation.
+
+    Reading it would mean quoting a sign-in form, so we treat it as unreadable and
+    say so, rather than extracting requirements from whatever chrome is left.
+    """
+    text = (page.get("text") or "").strip()
+    if len(text) < 400:
+        return True
+    return bool(LOGIN_WALL.search(text[:1500]))
+
+
+def is_docs_page(url: str) -> bool:
+    """A page counts as documentation only if the host or path says so.
+
+    Marketing pages are the main source of confident nonsense: they mention OAuth
+    in passing, they are not the provider's requirements, and quoting them makes a
+    guide look sourced while saying nothing.
+    """
+    low = url.lower()
+    host = urlparse(low).netloc
+    if any(hint in host for hint in DOCS_HOST_HINTS):
+        return True
+    return any(hint in low for hint in DOCS_PATH_HINTS)
 
 
 def _host_of(url: str) -> str:

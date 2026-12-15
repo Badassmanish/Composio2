@@ -3,7 +3,7 @@
 A working answer to the APM Integrations take-home: **given any app that supports OAuth, tell a developer how hard it is to get an OAuth app ready, how long the approval actually takes, what will block them, and which parts an agent can do for them.**
 
 - Live app: <https://composio2.vercel.app>
-- Library of 28 apps, built by running the pipeline in this repo, not typed by hand
+- Library of 29 apps, built by running the pipeline in this repo, not typed by hand
 - Every factual field carries either a live HTTP probe result or a quoted sentence from the provider's own docs
 - Works with **no API keys at all**. Keys only add prose polish.
 
@@ -22,7 +22,7 @@ Most OAuth documentation answers none of these, because it is written per provid
 
 ## What it does
 
-**Library.** 28 apps spanning instant dev-mode setups (GitHub, Linear, Calendly) to review-gated ones (Slack, Google, Facebook, Jira, Shopify). Each guide carries a 1–5 difficulty score with its reasons, an estimated hands-on setup time, the longest documented approval wait, requirements with quotes, review gates with quotes, known blockers, an agent-versus-human split, and a table of what was read.
+**Library.** 29 apps spanning instant dev-mode setups (GitHub, Linear, Calendly) to review-gated ones (Slack, Google, Facebook, Jira, Shopify). Each guide carries a 1–5 difficulty score with its reasons, an estimated hands-on setup time, the longest documented approval wait, requirements with quotes, review gates with quotes, known blockers, an agent-versus-human split, and a table of what was read.
 
 **Live generation.** Type any app name or docs URL and the agent runs in front of you:
 1. `resolve` — checks Composio's own toolkit page for the app, then finds the provider's developer docs

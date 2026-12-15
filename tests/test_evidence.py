@@ -29,6 +29,7 @@ def test_every_guide_carries_evidence() -> None:
         assert guide.sources, f"{guide.id} must cite at least one source"
         assert guide.evidence, f"{guide.id} must carry evidence rows"
         assert guide.uncertainties, f"{guide.id} must state what it could not verify"
+        assert guide.scored is True, "only scored guides belong in the library"
         assert guide.tested_live is False, "no guide may claim a live console registration"
         # The Composio redirect URI is the one value every BYO guide depends on.
         blob = " ".join(guide.steps) + " " + " ".join(b.fix for b in guide.blockers)
@@ -45,7 +46,7 @@ def test_requirements_and_gates_are_quoted() -> None:
         for gate in guide.gates:
             if gate.quote:
                 assert gate.source_url, f"{guide.id}: a gate quote must name its source"
-    assert quoted > 50, "the library should be quoting provider docs at scale"
+    assert quoted >= 5, "the library should quote provider docs wherever it states a requirement"
 
 
 def test_probe_evidence_is_recorded_with_timestamps() -> None:

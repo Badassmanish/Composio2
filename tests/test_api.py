@@ -20,6 +20,7 @@ def library_size() -> int:
 
 
 def test_health_endpoint() -> None:
+    """Health reports the real library size and whether keys are present."""
     response = client.get("/api/health")
     assert response.status_code == 200
     body = response.json()
@@ -30,6 +31,7 @@ def test_health_endpoint() -> None:
 
 
 def test_guides_endpoint_and_filter() -> None:
+    """Every shipped guide validates against the contract, and difficulty filters work."""
     response = client.get("/api/guides")
     assert response.status_code == 200
     guides = response.json()
@@ -43,6 +45,7 @@ def test_guides_endpoint_and_filter() -> None:
 
 
 def test_single_guide_endpoint() -> None:
+    """One guide can be fetched by id, and an unknown id is a 404."""
     first = client.get("/api/guides").json()[0]
     response = client.get(f"/api/guides/{first['id']}")
     assert response.status_code == 200
@@ -51,6 +54,7 @@ def test_single_guide_endpoint() -> None:
 
 
 def test_toolkit_page_parser_reads_managed_auth() -> None:
+    """A Composio toolkit page is parsed for managed auth and schemes."""
     html = """
     <html><body><h2>Authentication Details
       <a href="/toolkits/managed-auth">Composio-managed OAuth available</a></h2>
@@ -81,7 +85,7 @@ def test_synthesize_requires_no_keys(monkeypatch) -> None:
                 "text": (
                     "You must register the redirect URI exactly as it will be sent. "
                     "Apps requesting sensitive scopes require verification, which can take up to 6 weeks. "
-                    "The app stays limited to test users until review passes."
+                    "You must add each account as a test user; the app stays limited to test users until review passes."
                 ),
             }
         ],

@@ -16,12 +16,16 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
+from backend.retrieval import is_docs_page
+
 REDIRECT_URI = "https://backend.composio.dev/api/v1/auth-apps/add"
 
 # topic -> (pattern, terms a supporting sentence should also contain)
 TOPIC_PATTERNS: Dict[str, Tuple[str, Tuple[str, ...]]] = {
-    "redirect_uri": (r"redirect\s*(?:uri|url)|callback\s*(?:uri|url)", ("redirect", "callback")),
-    "scopes": (r"\bscopes?\b", ("scope",)),
+    # Redirect URIs, scopes, HTTPS and token expiry are true of every OAuth
+    # provider. Listing them as "requirements" says nothing about this one, so
+    # they are handled as universal steps in the guide body instead of evidence.
+
     "app_review": (r"app review|review process|submit (?:your )?app|marketplace review|app approval|review criteria", ("review", "approv")),
     "verification": (r"\bverification\b|verify (?:your )?(?:app|domain|business|organization)", ("verif",)),
     "business_verification": (r"business verification|company verification|verify your business|legal entity", ("verif", "legal entity")),
@@ -31,8 +35,6 @@ TOPIC_PATTERNS: Dict[str, Tuple[str, Tuple[str, ...]]] = {
     "admin_consent": (r"admin consent|tenant admin|workspace admin|super admin", ("admin",)),
     "test_users": (r"test users?|unverified app|testing mode|development mode|sandbox", ("test", "unverified", "sandbox", "development")),
     "demo_video": (r"demo video|screen recording|video walkthrough", ("video", "recording")),
-    "https_requirement": (r"https", ("https",)),
-    "token_expiry": (r"refresh token|access token (?:expires|expiry|lifetime)|token lifetime", ("token",)),
     "rate_limits": (r"rate limit|quota|throttl", ("limit", "quota", "throttl")),
     "pricing_gate": (r"paid plan|enterprise plan|premium tier|requires a paid", ("paid", "plan", "tier")),
 }
@@ -100,6 +102,7 @@ def find_quotes(
         if words and max(words.count(w) for w in set(words)) >= 3:
             score -= 1.5
         scored.append((score, sentence[:window]))
+    scored = [item for item in scored if ACTION_WORDS.search(item[1])]
     scored.sort(key=lambda item: -item[0])
     quotes: List[str] = []
     for _score, sentence in scored:
@@ -135,9 +138,16 @@ def find_wait(text: str) -> Tuple[Optional[int], Optional[str], Optional[str]]:
 
 
 def collect_requirements(pages: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], Dict[str, List[Dict[str, str]]]]:
-    """Pull requirement-shaped statements out of the fetched pages, with quotes."""
+    """Pull provider-specific requirements out of documentation pages, with quotes.
+
+    Three rules, all learned the hard way: the page has to be a documentation page,
+    the sentence has to state an obligation, and the requirement has to be specific
+    to this provider rather than true of OAuth everywhere.
+    """
     by_topic: Dict[str, List[Dict[str, str]]] = {}
     for page in pages:
+        if not page.get("is_docs", is_docs_page(page.get("url", ""))):
+            continue
         text = page.get("text", "")
         for topic, (pattern, require) in TOPIC_PATTERNS.items():
             for quote in find_quotes(text, pattern, require=require, max_quotes=2):
@@ -146,16 +156,12 @@ def collect_requirements(pages: List[Dict[str, Any]]) -> Tuple[List[Dict[str, An
                     bucket.append({"quote": quote, "url": page.get("url", ""), "title": page.get("title", "")})
 
     requirement_specs = [
-        ("redirect_uri", "Register an exact redirect URI", "The provider validates the redirect URI you registered against the one in the request; it must match exactly."),
-        ("https_requirement", "Serve the redirect over HTTPS", "Plain-HTTP redirect URIs are rejected by most providers in production."),
         ("privacy_policy", "Publish a privacy policy", "The consent screen or app submission usually requires a reachable privacy policy URL."),
         ("terms_of_service", "Publish terms of service", "App review frequently requires terms or a developer agreement on the same domain."),
-        ("scopes", "Choose and justify scopes", "Request the narrowest scopes that cover the workflow; broad scopes trigger extra review."),
         ("admin_consent", "Plan for admin consent", "Workspace or tenant admins may have to approve the install before any user can connect."),
         ("test_users", "Add test users or use a sandbox", "Most providers keep the app in a limited mode until review passes; only listed testers can authorise it."),
         ("demo_video", "Record a demo video", "Verification flows often require a video showing the OAuth consent screen and what the app does with the data."),
         ("business_verification", "Verify the business", "Some providers require legal-entity verification before production access."),
-        ("token_expiry", "Handle refresh tokens", "Access tokens expire; the integration has to refresh them without user interaction."),
     ]
     requirements: List[Dict[str, Any]] = []
     for topic, name, detail in requirement_specs:
@@ -171,6 +177,32 @@ def collect_requirements(pages: List[Dict[str, Any]]) -> Tuple[List[Dict[str, An
             }
         )
     return requirements, by_topic
+
+
+UNIVERSAL_PATTERNS = {
+    "redirect_uri": r"redirect\s*(?:uri|url)|callback\s*(?:uri|url)",
+    "scopes": r"\bscopes?\b",
+    "https": r"https",
+    "token_refresh": r"refresh token|access token",
+}
+
+
+def collect_universal(pages: List[Dict[str, Any]]) -> int:
+    """Count the standard OAuth mechanics the provider's docs actually document.
+
+    These are not requirements - they are true of every OAuth provider, so listing
+    them as evidence about this one would be padding. They do tell us whether we
+    read a real setup page at all.
+    """
+    hits = 0
+    for page in pages:
+        if not page.get("is_docs", is_docs_page(page.get("url", ""))):
+            continue
+        text = page.get("text", "")
+        for pattern in UNIVERSAL_PATTERNS.values():
+            if find_quotes(text, pattern, require=(), max_quotes=1):
+                hits += 1
+    return hits
 
 
 def collect_gates(pages: List[Dict[str, Any]], by_topic: Dict[str, List[Dict[str, str]]]) -> Tuple[List[Dict[str, Any]], int]:
@@ -253,6 +285,11 @@ def score_difficulty(
     if not live_probe:
         reasons.append("No authorize endpoint could be confirmed by a live probe, so the OAuth surface is unconfirmed.")
 
+    # A guide that names a review gate cannot also be Easy: the two statements
+    # contradict each other and a reader notices.
+    if gates and score < 3:
+        score = 3
+        reasons.append("Floored at Medium because a review gate was found.")
     score = max(1, min(5, score))
     label = "Easy" if score <= 2 else ("Medium" if score == 3 else "Hard")
     return score, label, reasons

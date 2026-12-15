@@ -1,0 +1,638 @@
+{
+  "freshdesk": {
+    "slug": "freshdesk",
+    "found": true,
+    "managed_oauth": false,
+    "schemes": [],
+    "source_url": "https://docs.composio.dev/toolkits/freshdesk",
+    "checked_at": "2026-12-15T11:50:32Z",
+    "note": "Composio does not list a managed OAuth app for this toolkit; you register your own.",
+    "byo_note": null,
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details API Key Tools ( 184 ) Add Note to Ticket FRESHDESK_ADD_NOTE_TO_TICKET Add Ticket User Access FRESHDESK_ADD_TICKET_USER_ACCESS Add Watcher to Ticket FRESHDESK_ADD_WATCHER Bulk Unwatch Tickets FRESHDESK_BULK_UNWATCH_TICKETS Bulk Update Tickets FRESHDESK_BULK_UPDATE_TICKETS Cancel Contact Import FRESHDESK_CANCEL_CONTACT_IMPORT Create Admin Group FRESHDESK_CREATE_ADMIN Create Admin Group FRESHDESK_CREATE_ADMIN_GROUP Create Admin Ticket Field FRESHDESK_CREATE_ADMIN_TICKET_FIELD Create Admin Ticket Field Section FRESHDESK_CREATE_ADMIN_TICKET_FIELD_SECTION Create Multiple Agent",
+    "cached_at": 1797335432.5836926
+  },
+  "twilio": {
+    "slug": "twilio",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "BASIC",
+      "S2S_OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/twilio",
+    "checked_at": "2026-12-15T11:50:35Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": null,
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth not available BASIC API Key S2S_OAUTH2 Tools ( 454 ) Triggers ( 45 ) Create Configuration Address TWILIO_CONVERSATIONS_CREATE_CONFIGURATION_ADDRESS Create Conversation TWILIO_CONVERSATIONS_CREATE_CONVERSATION Create Conversation Message TWILIO_CONVERSATIONS_CREATE_CONVERSATION_MESSAGE Create Conversation Participant TWILIO_CONVERSATIONS_CREATE_CONVERSATION_PARTICIPANT Create Conversation Scoped Webhook TWILIO_CONVERSATIONS_CREATE_CONVERSATION_SCOPED_WEBHOOK Create Conversation With Participants TWILIO_CONVERSATIONS_CREATE_CONVERSATION_WITH_PARTICIP",
+    "cached_at": 1797335435.4773128
+  },
+  "datadog": {
+    "slug": "datadog",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/datadog",
+    "checked_at": "2026-12-15T11:50:37Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": null,
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth not available OAuth2 Bearer Token API Key Tools ( 256 ) Abort a multipart upload of a test file DATADOG_ABORT_TEST_FILE_MULTIPART_UPLOAD Acknowledge On-Call Page DATADOG_ACKNOWLEDGE_ON_CALL_PAGE Add a test to a Synthetics downtime DATADOG_ADD_TEST_TO_SYNTHETICS_DOWNTIME Aggregate logs DATADOG_AGGREGATE_LOGS Aggregate RUM events DATADOG_AGGREGATE_RUM_EVENTS Cancel a downtime DATADOG_CANCEL_DOWNTIME Check if a monitor can be deleted DATADOG_CHECK_CAN_DELETE_MONITOR Check if SLOs can be safely deleted DATADOG_CHECK_CAN_DELETE_SLO Complete a multipart ",
+    "cached_at": 1797335437.8008628
+  },
+  "gusto": {
+    "slug": "gusto",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/gusto",
+    "checked_at": "2026-12-15T11:50:53Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": null,
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth not available OAuth2 Tools ( 192 ) Add Employees to Holiday Pay Policy GUSTO_ADD_EMPLOYEES_TO_HOLIDAY_PAY_POLICY Add Employees to Time Off Policy GUSTO_ADD_EMPLOYEES_TO_TIME_OFF_POLICY Add People to Department GUSTO_ADD_PEOPLE_TO_DEPARTMENT Assign Pay Schedules GUSTO_ASSIGN_PAY_SCHEDULES Calculate Accruing Time Off Hours GUSTO_CALCULATE_ACCRUING_TIME_OFF_HOURS Create Admin GUSTO_CREATE_ADMIN Create Time Sheet GUSTO_CREATE_COMPANIES_TIME_TRACKING_TIME_SHEETS Create Company Bank Account GUSTO_CREATE_COMPANY_BANK_ACCOUNT Create Company Benefit GUSTO_C",
+    "cached_at": 1797335453.731848
+  },
+  "servicenow": {
+    "slug": "servicenow",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2",
+      "BASIC",
+      "S2S_OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/servicenow",
+    "checked_at": "2026-12-15T11:50:57Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": null,
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth not available OAuth2 BASIC S2S_OAUTH2 Tools ( 172 ) Attach file to record SERVICENOW_ATTACH_FILE_TO_RECORD Cancel change conflict check SERVICENOW_CANCEL_CHANGE_CONFLICT_CHECK Create attachment upload SERVICENOW_CREATE_ATTACHMENT_UPLOAD Create a record SERVICENOW_CREATE_A_RECORD Create CI Lifecycle Management Action SERVICENOW_CREATE_CILIFECYCLEMGMT_ACTION Create ci lifecycle mgmt operators SERVICENOW_CREATE_CI_LIFECYCLE_MGMT_OPERATORS Set CI Operational State SERVICENOW_CREATE_CI_LIFECYCLE_MGMT_STATUSES Create CMDB Application Service SERVICENOW_C",
+    "cached_at": 1797335457.8210163
+  },
+  "github": {
+    "slug": "github",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/github",
+    "checked_at": "2026-12-15T11:52:45Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own GitHub OAuth App when you want users to see your app's name on the consent screen and control scopes and credential rotation yourself. These steps cover OAuth Apps; for GitHub Apps, see the next question. Create the GitHub OAuth App Sign in to GitHub with the account that should own the app. To keep the ap",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for GitHub? Use your own GitHub OAuth App when you want users to see your app's name on the consent screen and control scopes and credential rotation yourself. These steps cover OAuth Apps; for GitHub Apps, see the next question. Create the GitHub OAuth App Sign in to GitHub with the account that should own the app. To keep the app with a team, register it under an organization you can manage apps for. Click your avatar, then Settings . In the sidebar, click Develo",
+    "cached_at": 1797335565.4466138
+  },
+  "linear": {
+    "slug": "linear",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/linear",
+    "checked_at": "2026-12-15T11:53:02Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Linear OAuth application when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Linear app Sign in to Linear and open your workspace's API settings . Create a new OAuth application and give it a name. In Callback URLs , enter https://backend.compos",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 API Key Frequently Asked Questions How do I set up custom OAuth credentials for Linear? Use your own Linear OAuth application when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Linear app Sign in to Linear and open your workspace's API settings . Create a new OAuth application and give it a name. In Callback URLs , enter https://backend.composio.dev/api/v1/auth-apps/add . It must exactly match the oauth_redirect_uri field in your Composio auth config. Fill in the remain",
+    "cached_at": 1797335582.0043292
+  },
+  "notion": {
+    "slug": "notion",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/notion",
+    "checked_at": "2026-12-15T11:53:05Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Notion integration when you want your own name and logo on the consent screen and in Notion's activity, or to keep your users' tokens isolated to your product. Create the Notion integration Go to Notion integrations and click New integration . Enter a name, such as Composio Notion Integration , and select",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 API Key Frequently Asked Questions How do I set up custom OAuth credentials for Notion? Use your own Notion integration when you want your own name and logo on the consent screen and in Notion's activity, or to keep your users' tokens isolated to your product. Create the Notion integration Go to Notion integrations and click New integration . Enter a name, such as Composio Notion Integration , and select the associated workspace. Set the integration type to Public . Composio's OAuth flow requires a public integration. Under OAuth d",
+    "cached_at": 1797335585.114366
+  },
+  "figma": {
+    "slug": "figma",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/figma",
+    "checked_at": "2026-12-15T11:53:07Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "use your own Figma credentials so your app controls its scopes, traffic pattern, and rate-limit exposure. Tools ( 53 ) Add a comment to a file FIGMA_ADD_A_COMMENT_TO_A_FILE Add a reaction to a comment FIGMA_ADD_A_REACTION_TO_A_COMMENT Create a webhook FIGMA_CREATE_A_WEBHOOK Create dev resources FIGMA_CREATE_DEV_RESOURC",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 API Key Frequently Asked Questions Why can FIGMA_EXTRACT_DESIGN_TOKENS fail when include_variables is enabled? When include_variables is enabled, the tool calls Figma's local variables endpoint and the connected account must have the file_variables:read scope. If Figma returns a 403 saying the endpoint requires file_variables:read , reconnect with Figma credentials that can grant that scope. Figma exposes this scope only for Enterprise organization members. If you do not need Figma variables, set include_variables to false . The to",
+    "cached_at": 1797335587.2275028
+  },
+  "trello": {
+    "slug": "trello",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH1"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/trello",
+    "checked_at": "2026-12-15T11:53:08Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Trello API key and secret when you want the authorization screen to show your app name. Your Trello API key is the auth config's consumer key, and the Trello secret is its consumer secret. Create the Trello Power-Up and API key Sign in to Trello and open the Power-Ups admin portal . The old https://trello.",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth1 Frequently Asked Questions How do I set up custom credentials for Trello? Composio connects Trello with OAuth 1.0a. Use your own Trello API key and secret when you want the authorization screen to show your app name. Your Trello API key is the auth config's consumer key, and the Trello secret is its consumer secret. Create the Trello Power-Up and API key Sign in to Trello and open the Power-Ups admin portal . The old https://trello.com/app-key page redirects here. Click New and fill in the form: an app name, any workspace you belon",
+    "cached_at": 1797335588.3108342
+  },
+  "calendly": {
+    "slug": "calendly",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/calendly",
+    "checked_at": "2026-12-15T11:53:10Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Calendly OAuth app when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Calendly app Sign in to the Calendly developer portal and click My Apps . Click Create New App and fill in the form: Name of app : for example, Composio-Calendly . Kind of ap",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for Calendly? Use your own Calendly OAuth app when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Calendly app Sign in to the Calendly developer portal and click My Apps . Click Create New App and fill in the form: Name of app : for example, Composio-Calendly . Kind of app : Web . Environment type : Sandbox for development and testing. Switch to Production when you go live. Redirect URI : https://backend",
+    "cached_at": 1797335590.2154868
+  },
+  "discord": {
+    "slug": "discord",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/discord",
+    "checked_at": "2026-12-15T11:53:11Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": null,
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 Tools ( 28 ) Triggers ( 1 ) Consume Entitlement (Deprecated) DISCORD_CONSUME_ENTITLEMENT Delete Test Entitlement (Deprecated) DISCORD_DELETE_TEST_ENTITLEMENT Delete User Application Role Connection DISCORD_DELETE_USER_APPLICATION_ROLE_CONNECTION Edit Application Command Permissions DISCORD_EDIT_APPLICATION_COMMAND_PERMISSIONS Get Application Command Permissions DISCORD_GET_APPLICATION_COMMAND_PERMISSIONS Get Batch Application Command Permissions DISCORD_GET_BATCH_APPLICATION_COMMAND_PERMISSIONS Get Current User Application Entitlem",
+    "cached_at": 1797335591.5196276
+  },
+  "airtable": {
+    "slug": "airtable",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/airtable",
+    "checked_at": "2026-12-15T11:53:12Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Airtable OAuth integration when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Airtable OAuth integration Sign in to Airtable and open the Airtable developer hub . In the left menu, under Guide , click OAuth integrations , then click + New OAuth",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 API Key Frequently Asked Questions How do I set up custom OAuth credentials for Airtable? Use your own Airtable OAuth integration when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Airtable OAuth integration Sign in to Airtable and open the Airtable developer hub . In the left menu, under Guide , click OAuth integrations , then click + New OAuth Integration in the top-right corner. Enter a name and description. The website field is optional. Users see these details when",
+    "cached_at": 1797335592.9583955
+  },
+  "asana": {
+    "slug": "asana",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/asana",
+    "checked_at": "2026-12-15T11:53:14Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Asana app when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Asana app Sign in to Asana and open the Asana developer console . Click + New App and enter an app name, such as Composio Integration . The app website is optional. In the app's OAuth",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for Asana? Use your own Asana app when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Asana app Sign in to Asana and open the Asana developer console . Click + New App and enter an app name, such as Composio Integration . The app website is optional. In the app's OAuth settings, add the redirect URL https://backend.composio.dev/api/v1/auth-apps/add . It must exactly match the oauth_redirect_uri field in ",
+    "cached_at": 1797335594.7559557
+  },
+  "dropbox": {
+    "slug": "dropbox",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/dropbox",
+    "checked_at": "2026-12-15T11:53:16Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Dropbox app when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Dropbox app Sign in to Dropbox and open the Dropbox App Console . Click Create app and choose Scoped access . Choose the access type: App folder (one dedicated folder) or Full Dropb",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for Dropbox? Use your own Dropbox app when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Dropbox app Sign in to Dropbox and open the Dropbox App Console . Click Create app and choose Scoped access . Choose the access type: App folder (one dedicated folder) or Full Dropbox (all files). Enter an app name, such as Composio-Dropbox , and click Create app . On the Settings tab, copy the App key (client ID) a",
+    "cached_at": 1797335596.6580288
+  },
+  "box": {
+    "slug": "box",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/box",
+    "checked_at": "2026-12-15T11:53:19Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": null,
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 Tools ( 286 ) Triggers ( 20 ) Add domain to list of allowed collaboration domains BOX_ADD_ALLOWED_COLLABORATION_DOMAIN Add classification to file BOX_ADD_CLASSIFICATION_TO_FILE Add classification to folder BOX_ADD_CLASSIFICATION_TO_FOLDER Add initial classifications BOX_ADD_INITIAL_CLASSIFICATIONS Add or update user avatar BOX_ADD_OR_UPDATE_USER_AVATAR Add shared link to file BOX_ADD_SHARED_LINK_TO_FILE Add shared link to folder BOX_ADD_SHARED_LINK_TO_FOLDER Add shared link to web link BOX_ADD_SHARED_LINK_TO_WEB_LINK Add user to gr",
+    "cached_at": 1797335599.7314816
+  },
+  "zendesk": {
+    "slug": "zendesk",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/zendesk",
+    "checked_at": "2026-12-15T11:53:21Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Zendesk OAuth client when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Zendesk OAuth client Sign in to Zendesk Admin Center at https://<subdomain>.zendesk.com/admin/home . In the sidebar, click Apps and integrations , then APIs , and open the",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for Zendesk? Use your own Zendesk OAuth client when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Zendesk OAuth client Sign in to Zendesk Admin Center at https://<subdomain>.zendesk.com/admin/home . In the sidebar, click Apps and integrations , then APIs , and open the OAuth clients tab. Click Add OAuth client and fill in the form: Client Name : for example, Composio-Zendesk . Description : optional. Re",
+    "cached_at": 1797335601.6832223
+  },
+  "slack": {
+    "slug": "slack",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/slack",
+    "checked_at": "2026-12-15T11:53:24Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Slack app when you want your own branding, specific scopes, or full control over the app, or when a workspace blocks apps that aren't in the Slack Marketplace. Create the Slack app Go to Slack API: Your Apps and click Create New App \u2192 From scratch . Enter an App Name , select your workspace, and click Crea",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions What does the Composio + Slack integration do? Composio turns Slack's API into ready-to-use tools that AI agents and automations can call. With the integration you can send and read messages, manage channels, upload files, react to events, search conversations, and more \u2014 all through a unified platform. Composio supports two toolkits: Slack (authenticate as a user for workspace-level actions) and Slackbot (authenticate as a bot for in-channel messaging, app mentions, and slash commands). Developers connec",
+    "cached_at": 1797335604.282117
+  },
+  "hubspot": {
+    "slug": "hubspot",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/hubspot",
+    "checked_at": "2026-12-15T11:53:25Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "use your own HubSpot OAuth app credentials in a custom Composio auth config. That lets you control the app identity, review status, and consent screen shown to your users. Should I use Composio-managed auth or my own HubSpot OAuth app? Use Composio-managed auth when you want the fastest setup and the default Composio H",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 API Key Frequently Asked Questions Why do users see a \"Connecting an unverified app\" warning? HubSpot shows this warning because the default Composio-managed HubSpot OAuth app is still awaiting HubSpot approval. The connection can still work, but HubSpot asks the user to explicitly accept the warning before continuing. Composio is working on getting the default HubSpot OAuth app approved, but there is no concrete ETA because the final review timeline depends on HubSpot. If this warning blocks your rollout, use your own HubSpot OAut",
+    "cached_at": 1797335605.7840362
+  },
+  "jira": {
+    "slug": "jira",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2",
+      "S2S_OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/jira",
+    "checked_at": "2026-12-15T11:53:29Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Atlassian OAuth 2.0 (3LO) app when you want the consent screen to show your app name and to control which scopes it can grant. Create the Atlassian app Sign in to the Atlassian developer console (create a developer account if you don't have one). Click Create \u2192 OAuth 2.0 integration , name the app, and cli",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 API Key S2S_OAUTH2 Frequently Asked Questions How do I set up custom OAuth credentials for Jira? Use your own Atlassian OAuth 2.0 (3LO) app when you want the consent screen to show your app name and to control which scopes it can grant. Create the Atlassian app Sign in to the Atlassian developer console (create a developer account if you don't have one). Click Create \u2192 OAuth 2.0 integration , name the app, and click Create . Open Authorization in the sidebar and click Configure next to OAuth 2.0 (3LO). Set Callback URL to https://b",
+    "cached_at": 1797335609.0191796
+  },
+  "zoom": {
+    "slug": "zoom",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2",
+      "BASIC"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/zoom",
+    "checked_at": "2026-12-15T11:53:30Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Zoom OAuth app when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Zoom app Go to the Zoom App Marketplace and create a General app. Composio connects users through the OAuth authorization flow, which a General app supports. On the app's Basic I",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for Zoom? Use your own Zoom OAuth app when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Zoom app Go to the Zoom App Marketplace and create a General app. Composio connects users through the OAuth authorization flow, which a General app supports. On the app's Basic Information tab, under App Credentials , copy the Client ID and Client Secret . You can set the app name and developer details separately fo",
+    "cached_at": 1797335610.8963773
+  },
+  "intercom": {
+    "slug": "intercom",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/intercom",
+    "checked_at": "2026-12-15T11:53:31Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": null,
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 Tools ( 138 ) Add subscription to a contact INTERCOM_ADD_SUBSCRIPTION_TO_A_CONTACT Add tag to contact INTERCOM_ADD_TAG_TO_CONTACT Archive contact INTERCOM_ARCHIVE_CONTACT Assign conversation INTERCOM_ASSIGN_CONVERSATION Attach contact to company INTERCOM_ATTACH_CONTACT_TO_COMPANY Attach contact to conversation INTERCOM_ATTACH_CONTACT_TO_CONVERSATION Attach tag to conversation INTERCOM_ATTACH_TAG_TO_CONVERSATION Attach tag to ticket INTERCOM_ATTACH_TAG_TO_TICKET Block contact INTERCOM_BLOCK_CONTACT Cancel data export INTERCOM_CANCEL",
+    "cached_at": 1797335611.9047837
+  },
+  "pipedrive": {
+    "slug": "pipedrive",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2",
+      "BASIC"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/pipedrive",
+    "checked_at": "2026-12-15T11:53:34Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Pipedrive OAuth app when the managed app isn't available to your users, or when you want your app name on the consent screen and control over its scopes. Create the Pipedrive app Sign in to the Pipedrive Developer Hub with your developer sandbox account and click Create an app . Choose the app type. A Priv",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 API Key Frequently Asked Questions How do I set up custom OAuth credentials for Pipedrive? Use your own Pipedrive OAuth app when the managed app isn't available to your users, or when you want your app name on the consent screen and control over its scopes. Create the Pipedrive app Sign in to the Pipedrive Developer Hub with your developer sandbox account and click Create an app . Choose the app type. A Private app works only for users you select and doesn't need Pipedrive's review. A Public app is open to any Pipedrive user, needs",
+    "cached_at": 1797335614.7722304
+  },
+  "monday": {
+    "slug": "monday",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/monday",
+    "checked_at": "2026-12-15T11:53:37Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Monday app when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Monday app Sign in to the Monday developer center and click Create App . Give the app a name, such as Composio-Monday . Monday generates a Client ID , Client Secret , and Signing Sec",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions Why do I see \"App is not installed\" when connecting Monday? Monday requires the OAuth app to be installed in the target workspace before users can authorize their accounts. If the app is not installed, Monday can stop the connection flow with an \"App is not installed\" message. A Monday workspace admin only needs to install the app once per workspace. After the admin approves the installation, users in that workspace can connect their Monday accounts normally. If you are using the Composio-managed Monday a",
+    "cached_at": 1797335617.2303123
+  },
+  "shopify": {
+    "slug": "shopify",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2",
+      "S2S_OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/shopify",
+    "checked_at": "2026-12-15T11:53:40Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own app from the Shopify Dev Dashboard when you want to choose the scopes and the app name merchants see, or when the default app isn't available. Create the Shopify app Sign in to your Shopify admin. If you don't have a store, start one at shopify.com . Search for App Development in the admin search bar and o",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth not available OAuth2 S2S_OAUTH2 Frequently Asked Questions How do I set up custom OAuth credentials for Shopify? Use your own app from the Shopify Dev Dashboard when you want to choose the scopes and the app name merchants see, or when the default app isn't available. Create the Shopify app Sign in to your Shopify admin. If you don't have a store, start one at shopify.com . Search for App Development in the admin search bar and open it, then click Build apps in Dev Dashboard . Click Create App , enter an app name, and click Create . Shopify opens t",
+    "cached_at": 1797335620.4893634
+  },
+  "stripe": {
+    "slug": "stripe",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/stripe",
+    "checked_at": "2026-12-15T11:53:45Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Stripe Connect OAuth app when you want users to see your platform's name on the consent screen and control the credentials yourself. If you only need to connect your own Stripe account, an API key is simpler; see the next question. Create the Stripe OAuth app In the Stripe Dashboard , go to Settings \u2192 Conn",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 API Key Frequently Asked Questions How do I set up custom OAuth credentials for Stripe? Use your own Stripe Connect OAuth app when you want users to see your platform's name on the consent screen and control the credentials yourself. If you only need to connect your own Stripe account, an API key is simpler; see the next question. Create the Stripe OAuth app In the Stripe Dashboard , go to Settings \u2192 Connect . Under Integration settings , click + Add Integration and fill in the form: Name : something recognizable, for example Compo",
+    "cached_at": 1797335625.3573122
+  },
+  "salesforce": {
+    "slug": "salesforce",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2",
+      "S2S_OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/salesforce",
+    "checked_at": "2026-12-15T11:53:50Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Salesforce app when you want your app name on the consent screen, your own scopes, or control over the org's app policies. New orgs use External Client Apps; older orgs can still use Connected Apps. Create the Salesforce app If you don't have an org to test in, sign up for a free Salesforce Developer Editi",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 S2S_OAUTH2 Frequently Asked Questions How do I set up custom OAuth credentials for Salesforce? Use your own Salesforce app when you want your app name on the consent screen, your own scopes, or control over the org's app policies. New orgs use External Client Apps; older orgs can still use Connected Apps. Create the Salesforce app If you don't have an org to test in, sign up for a free Salesforce Developer Edition . Option A: External Client App In Salesforce, click the gear icon \u2192 Setup . Search App Manager in Quick Find and open ",
+    "cached_at": 1797335630.0307648
+  },
+  "google": {
+    "slug": "google",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2",
+      "S2S_OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/gmail",
+    "checked_at": "2026-12-15T11:53:54Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Google OAuth app when you want your app's name on Google's consent screen, a dedicated API quota, or scopes that Composio's managed app doesn't cover. Create the Google OAuth app Open the Google Cloud console and select the project that will own the OAuth app, or create one. Go to APIs & Services \u2192 Library",
+    "cache": "miss",
+    "alias_used": "gmail",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 S2S_OAUTH2 Frequently Asked Questions How do I set up custom Google OAuth credentials for Gmail? Use your own Google OAuth app when you want your app's name on Google's consent screen, a dedicated API quota, or scopes that Composio's managed app doesn't cover. Create the Google OAuth app Open the Google Cloud console and select the project that will own the OAuth app, or create one. Go to APIs & Services \u2192 Library , search for Gmail API , and click Enable . If the API page shows Manage , the API is already enabled. Enabling an API ",
+    "cached_at": 1797335634.3588562
+  },
+  "linkedin": {
+    "slug": "linkedin",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/linkedin",
+    "checked_at": "2026-12-15T11:53:57Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own LinkedIn app for production, to avoid the shared app's rate limits and to show your own app name and logo on the consent screen. Create the LinkedIn app Go to LinkedIn Developers and click Create app . Enter the app name, your company's LinkedIn page URL, and the logo users see when they authorize. Agree t",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for LinkedIn? Use your own LinkedIn app for production, to avoid the shared app's rate limits and to show your own app name and logo on the consent screen. Create the LinkedIn app Go to LinkedIn Developers and click Create app . Enter the app name, your company's LinkedIn page URL, and the logo users see when they authorize. Agree to the legal terms and click Create app . Open the app's Auth tab. Under Application credentials , copy the Client ID and Client Secret ",
+    "cached_at": 1797335637.9813623
+  },
+  "x": {
+    "slug": "x",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/twitter",
+    "checked_at": "2026-12-15T11:54:04Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own OAuth app with appropriate rate limit allocations for production workloads. Why can't I access certain Twitter API endpoints? Twitter enforces plan-based access tiers. Check your project's product and plan for the required permissions at the Twitter Developer Portal . Why am I getting 403 errors on Twitter",
+    "cache": "miss",
+    "alias_used": "twitter",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth not available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for Twitter (X)? Composio has no managed OAuth app for Twitter, so you need your own X developer app. X API usage follows X's access and billing requirements . Create the X app Sign in to the X Developer Console , open Apps , and click Create App . Enter an Application Name , select at least one existing project under Project Access , pick the environment, and click Create . Open the app's Settings and find User authentication settings . In the older console, c",
+    "cached_at": 1797335644.8242955
+  },
+  "docusign": {
+    "slug": "docusign",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/docusign",
+    "checked_at": "2026-12-15T11:54:07Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": null,
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth not available OAuth2 Frequently Asked Questions How do I create my own DocuSign OAuth app? Create your own DocuSign app (Integration Key) when you want users to see your app's name on the consent screen and control the credentials yourself. DocuSign calls the client ID an Integration Key . You need a DocuSign account with the Admin role. Developer accounts are free at developers.docusign.com and use account-d.docusign.com ; production uses account.docusign.com . Create the DocuSign app Sign in to DocuSign and click Admin in the top navigation. If y",
+    "cached_at": 1797335647.0120456
+  },
+  "facebook": {
+    "slug": "facebook",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2",
+      "BASIC"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/facebook",
+    "checked_at": "2026-12-15T11:54:11Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Meta app when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Meta app Sign in to Meta for Developers and register as a developer if you haven't. Your app must be linked to a business portfolio . Click Create App . Enter the app details, select t",
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for Meta (Facebook)? Use your own Meta app when you want users to see your app's name on the consent screen and control the credentials yourself. Create the Meta app Sign in to Meta for Developers and register as a developer if you haven't. Your app must be linked to a business portfolio . Click Create App . Enter the app details, select the use cases your workflow needs, and on the business step select your business portfolio. Complete the remaining fields and cre",
+    "cached_at": 1797335651.297567
+  },
+  "microsoft": {
+    "slug": "microsoft",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2",
+      "S2S_OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/outlook",
+    "checked_at": "2026-12-15T11:54:13Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": "Use your own Microsoft Entra ID app registration when you want the Microsoft consent screen to show your app's name and you want to control which permissions Outlook requests. Create the Microsoft Entra app Sign in to the Azure portal , open App registrations , and click New registration . Enter a Name . Under Supporte",
+    "cache": "miss",
+    "alias_used": "outlook",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth available OAuth2 S2S_OAUTH2 Frequently Asked Questions How do I set up custom OAuth credentials for Microsoft (Outlook)? Use your own Microsoft Entra ID app registration when you want the Microsoft consent screen to show your app's name and you want to control which permissions Outlook requests. Create the Microsoft Entra app Sign in to the Azure portal , open App registrations , and click New registration . Enter a Name . Under Supported account types , choose Accounts in any organizational directory and personal Microsoft accounts (shown as Any E",
+    "cached_at": 1797335653.0127091
+  },
+  "webflow": {
+    "slug": "webflow",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/webflow",
+    "checked_at": "2026-12-15T11:55:00Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": null,
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth not available OAuth2 API Key Tools ( 61 ) Create Asset Metadata WEBFLOW_CREATE_ASSET Create Asset Folder WEBFLOW_CREATE_ASSET_FOLDER Bulk Create Collection Items WEBFLOW_CREATE_BULK_COLLECTION_ITEMS Create Webflow Collection WEBFLOW_CREATE_COLLECTION Create Collection Field WEBFLOW_CREATE_COLLECTION_FIELD Create Webflow Collection Item WEBFLOW_CREATE_COLLECTION_ITEM Create Live Webflow Collection Item WEBFLOW_CREATE_LIVE_COLLECTION_ITEM Create Webflow Webhook WEBFLOW_CREATE_WEBHOOK Delete Webflow Asset WEBFLOW_DELETE_ASSET Delete Webflow Collection",
+    "cached_at": 1797335700.0364187
+  },
+  "ramp": {
+    "slug": "ramp",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/ramp",
+    "checked_at": "2026-12-15T11:57:11Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": null,
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth not available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for Ramp? Ramp has no Composio-managed app, so you register your own OAuth app in Ramp and use its credentials in the auth config. You need Owner or Admin access in Ramp to see the Developer page. Create the Ramp app Sign in to Ramp. Click your profile icon in the top-right corner and select Settings . In the left sidebar, expand Company and click Developer . Under My apps , click Create new app . Enter an App name , accept the Developer Terms of Service, and c",
+    "cached_at": 1797335831.6395943
+  },
+  "deel": {
+    "slug": "deel",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/deel",
+    "checked_at": "2026-12-15T11:57:14Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": null,
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth not available OAuth2 Tools ( 436 ) Accept amendment DEEL_ACCEPT_CONTRACT_AMENDMENT Accept EOR project assignment as client DEEL_ACCEPT_PROJECT_ASSIGNMENT Add Candidate DEEL_ADD_CANDIDATE Add admins to child organizations DEEL_ADD_CHILD_ORGANIZATION_ADMINS Add bank account DEEL_ADD_GP_CONTRACT_BANK_ACCOUNT Add Files To Legal Entity Registration Document DEEL_ADD_LEGAL_ENTITY_REGISTRATION_DOCUMENT_FILES Add Note to an Application DEEL_ADD_NOTE_APPLICATION Add note to a candidate DEEL_ADD_NOTE_CANDIDATE Create child worker relation DEEL_ADD_WORKER_REL",
+    "cached_at": 1797335834.068435
+  },
+  "workday": {
+    "slug": "workday",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/workday",
+    "checked_at": "2026-12-15T11:57:16Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": null,
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth not available OAuth2 Frequently Asked Questions How do I set up custom OAuth credentials for Workday? Workday has no Composio-managed OAuth app, so you register an API client in your own Workday tenant. You need administrator or integration security permissions in Workday, and your tenant name, which appears in your Workday URLs. Register the Workday API client Sign in to your Workday tenant, type Register API Client in the search bar, and press Enter. Under Tasks and Reports , open Register API Client . Don't pick the Integrations variant or the e",
+    "cached_at": 1797335836.343269
+  },
+  "lever": {
+    "slug": "lever",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/lever",
+    "checked_at": "2026-12-15T11:57:20Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": null,
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth not available OAuth2 API Key Tools ( 64 ) Add Opportunity Links LEVER_ADD_OPPORTUNITY_LINKS Add Opportunity Sources LEVER_ADD_OPPORTUNITY_SOURCES Add Opportunity Tags LEVER_ADD_OPPORTUNITY_TAGS Create Form Submission LEVER_CREATE_FORM Create Form Template LEVER_CREATE_FORM_TEMPLATE Create Interview LEVER_CREATE_INTERVIEW Create Note LEVER_CREATE_NOTE Create Opportunity LEVER_CREATE_OPPORTUNITY Create Panel LEVER_CREATE_PANEL Create Requisition LEVER_CREATE_REQUISITION Create Requisition Field LEVER_CREATE_REQUISITION_FIELD Create Requisition Field ",
+    "cached_at": 1797335840.3541114
+  },
+  "canvas": {
+    "slug": "canvas",
+    "found": true,
+    "managed_oauth": true,
+    "schemes": [
+      "OAUTH2"
+    ],
+    "source_url": "https://docs.composio.dev/toolkits/canvas",
+    "checked_at": "2026-12-15T11:57:30Z",
+    "note": "Composio provides the OAuth app for this toolkit; no client ID or secret to register.",
+    "byo_note": null,
+    "cache": "miss",
+    "http_status": 200,
+    "auth_section": "Authentication Details Composio-managed OAuth not available OAuth2 API Key Tools ( 574 ) Triggers ( 6 ) Abort Quiz Report Generation CANVAS_ABORT_QUIZ_REPORT_GENERATION Add conversation message CANVAS_ADD_CONVERSATION_MESSAGE Add course to favorites CANVAS_ADD_COURSE_TO_FAVORITES Add group to favorites CANVAS_ADD_GROUP_TO_FAVORITES Add last attended date CANVAS_ADD_LAST_ATTENDED_DATE Add recipients to conversation CANVAS_ADD_RECIPIENTS_TO_CONVERSATION Add users to content share CANVAS_ADD_USERS_TO_CONTENT_SHARE Answer quiz questions CANVAS_ANSWER_QUIZ_QUESTIONS Assign unassigned members to gro",
+    "cached_at": 1797335850.1562324
+  }
+}

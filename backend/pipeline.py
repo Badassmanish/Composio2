@@ -76,7 +76,10 @@ async def stage_resolve(query: str) -> Dict[str, Any]:
         "slug": slug,
         "composio": composio,
         "docs_urls": [page["url"] for page in docs["pages"]],
-        "pages": [{"url": p["url"], "title": p["title"], "text": p["text"]} for p in docs["pages"]],
+        "pages": [
+            {"url": p["url"], "title": p["title"], "text": p["text"], "is_docs": p.get("is_docs", True)}
+            for p in docs["pages"]
+        ],
         "trace": trace,
     }
 
@@ -161,10 +164,18 @@ def synthesize(
 
     requirements, by_topic = extract.collect_requirements(pages)
     gates, max_wait_days = extract.collect_gates(pages, by_topic)
+    universal = extract.collect_universal(pages)
+    docs_pages = [page for page in pages if page.get("is_docs", True)]
+
     score, difficulty, reasons = extract.score_difficulty(requirements, gates, by_topic, max_wait_days, probes)
+    if not gates and not requirements and universal:
+        reasons.append(
+            f"No provider-specific requirement or review gate appeared in the {len(docs_pages)} documentation page(s) read, "
+            f"and the standard OAuth mechanics ({universal} of them) are documented there."
+        )
     setup_time, setup_hours = extract.estimate_setup(requirements, gates)
     blockers = extract.build_blockers(by_topic)
-    unread = not requirements and not gates
+    unread = not docs_pages or (universal == 0 and not requirements and not gates)
     agent_can_do, human_must_do = extract.agent_vs_human(requirements, gates, app_name)
 
     evidence: List[Dict[str, Any]] = []
