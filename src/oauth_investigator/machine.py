@@ -124,7 +124,20 @@ def investigate(
 
     # 2. Composio managed probe --------------------------------------------
     t0 = time.monotonic()
-    probe = deps.catalog.probe(identity.slug, composio_slug(identity.slug))
+    try:
+        probe = deps.catalog.probe(identity.slug, composio_slug(identity.slug))
+    except Exception as exc:  # noqa: BLE001 - a failed probe is evidence of nothing
+        probe = ComposioProbe(
+            app_slug=identity.slug,
+            slug_checked=composio_slug(identity.slug),
+            url="",
+            http_status=None,
+            managed_oauth=None,
+            note=f"probe failed: {type(exc).__name__}: {exc}",
+        )
+        uncertainties.append(
+            f"The Composio catalog probe failed ({type(exc).__name__}), so managed-vs-BYO is unconfirmed and treated as BYO."
+        )
     stage("probe", t0)
     trace.append(
         TraceStep(
@@ -145,7 +158,18 @@ def investigate(
 
     # 3. Read the docs ------------------------------------------------------
     t0 = time.monotonic()
-    docs = discover(identity, deps.fetcher, seeds=seed_urls, extra=extra, budget_seconds=max(4.0, deadline_s - 6))
+    try:
+        docs = discover(identity, deps.fetcher, seeds=seed_urls, extra=extra, budget_seconds=max(4.0, deadline_s - 6))
+    except Exception as exc:  # noqa: BLE001 - the run must still terminate in a state
+        docs = DocsRead(
+            attempts=list(resolve_attempts),
+            readable=False,
+            block_reason=f"fetch_error:{type(exc).__name__}",
+        )
+        uncertainties.append(
+            f"Reading the provider's documentation failed with {type(exc).__name__}: {exc}. "
+            "The run is Unrated rather than scored, and every URL tried before the failure is listed."
+        )
     docs.attempts = [*resolve_attempts, *docs.attempts]
     stage("docs", t0)
     trace.append(
@@ -164,7 +188,15 @@ def investigate(
 
     # 4. Auth mechanism, then the state decision ----------------------------
     t0 = time.monotonic()
-    extraction = extract(docs.pages, tuple(identity.allowed_roots), ())
+    try:
+        extraction = extract(docs.pages, tuple(identity.allowed_roots), ())
+    except Exception as exc:  # noqa: BLE001
+        from .extract import Extraction
+
+        extraction = Extraction(pages_read=docs.page_urls)
+        uncertainties.append(
+            f"Extraction failed with {type(exc).__name__}: {exc}. No requirement is claimed from these pages."
+        )
     stage("extract", t0)
     trace.append(
         TraceStep(
@@ -183,11 +215,18 @@ def investigate(
     # usually linked from the OAuth page rather than being it.
     if docs.readable and not any(g.wait.status == "stated" for g in extraction.gates) and not over_deadline():
         t_hop = time.monotonic()
-        hop_pages, hop_attempts = discover_review_pages(identity, docs, deps.fetcher)
+        try:
+            hop_pages, hop_attempts = discover_review_pages(identity, docs, deps.fetcher)
+        except Exception as exc:  # noqa: BLE001
+            hop_pages, hop_attempts = [], []
+            uncertainties.append(f"The review-page hop failed with {type(exc).__name__}: {exc}.")
         docs.attempts.extend(hop_attempts)
         if hop_pages:
             docs.pages.extend(hop_pages)
-            extraction = extract(docs.pages, tuple(identity.allowed_roots), ())
+            try:
+                extraction = extract(docs.pages, tuple(identity.allowed_roots), ())
+            except Exception as exc:  # noqa: BLE001
+                uncertainties.append(f"Re-extraction after the review hop failed with {type(exc).__name__}.")
         stage("review_hop", t_hop)
         trace.append(
             TraceStep(

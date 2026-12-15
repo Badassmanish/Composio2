@@ -277,8 +277,10 @@ class Fetcher:
             return None, {}, "", url, 0, f"connect_error:{exc}"
         except httpx.HTTPError as exc:
             return None, {}, "", url, 0, f"http_error:{exc.__class__.__name__}"
+        except OSError as exc:  # noqa: BLE001 - sockets, DNS and sandbox limits all land here
+            return None, {}, "", url, 0, f"os_error:{exc.__class__.__name__}:{exc}"
         except Exception as exc:  # noqa: BLE001 - the network's failure shapes vary
-            return None, {}, "", url, 0, f"{exc.__class__.__name__}"
+            return None, {}, "", url, 0, f"{exc.__class__.__name__}:{exc}"
 
     # -- public ------------------------------------------------------------
     def fetch(
@@ -311,7 +313,14 @@ class Fetcher:
 
         status, headers, body, final_url, size, error = self._get(url, "text/html,application/xhtml+xml")
         if error:
-            outcome = "timeout" if error == "timeout" else ("dns_error" if "connect_error" in error else "blocked")
+            if error == "timeout":
+                outcome = "timeout"
+            elif "connect_error" in error:
+                outcome = "dns_error"
+            elif error.startswith("os_error"):
+                outcome = "blocked"
+            else:
+                outcome = "blocked"
             result = attempt(url=url, tier=tier, outcome=outcome, detail=error, bytes_read=size, final_url=final_url)
             self.cache.set("page:" + url, (result, None))
             return result, None

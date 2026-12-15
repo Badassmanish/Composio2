@@ -126,7 +126,13 @@ def resolve(raw: str, fetcher: Optional[Fetcher] = None) -> Tuple[AppIdentity, L
         )
     answered: Optional[Tuple[str, AttemptedURL]] = None
     for domain in (f"{slug}.com", f"{slug}.io", f"{slug}.ai", f"{slug}.app", f"{slug}.co"):
-        attempt, page = fetcher.fetch(f"https://{domain}")
+        try:
+            attempt, page = fetcher.fetch(f"https://{domain}")
+        except Exception as exc:  # noqa: BLE001 - an unresolvable probe is not a crash
+            attempts.append(
+                AttemptedURL(url=f"https://{domain}", outcome="blocked", detail=f"{type(exc).__name__}: {exc}")
+            )
+            continue
         attempts.append(attempt)
         if page is not None and page.prose_chars > 200:
             return (
