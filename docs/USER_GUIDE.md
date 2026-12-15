@@ -17,7 +17,7 @@ This tool answers those four questions per app, and shows its evidence.
 
 ### 1. Library
 
-The list on the left is 29 apps, each with a difficulty label, an estimated hands-on setup time, and the longest approval wait found in that provider's own documentation.
+The list on the left is 28 apps, each with a difficulty label, an estimated hands-on setup time, and the longest approval wait found in that provider's own documentation.
 
 Tap any app to open its guide on the right. You get:
 

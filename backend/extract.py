@@ -120,7 +120,7 @@ def find_wait(text: str) -> Tuple[Optional[int], Optional[str], Optional[str]]:
     the number in the UI is comparable across providers.
     """
     best: Tuple[Optional[int], Optional[str], Optional[str]] = (None, None, None)
-    not_a_review = re.compile(r"token|refresh|valid|expire|rotat|credential|licen[cs]e|subscription", re.IGNORECASE)
+    not_a_review = re.compile(r"token|refresh|valid|expire|rotat|credential|licen[cs]e|subscription|updated|ago", re.IGNORECASE)
     for sentence in split_sentences(text):
         if not REVIEW_WORDS.search(sentence) or not_a_review.search(sentence):
             continue
@@ -137,6 +137,54 @@ def find_wait(text: str) -> Tuple[Optional[int], Optional[str], Optional[str]]:
     return best
 
 
+NAV_NOISE = re.compile(
+    r"(skip to (main )?content|sign in|get support|news and updates|on this page|copy page|"
+    r"previous page|next page|did this page help|developer documentation resources|search or ask)",
+    re.IGNORECASE,
+)
+NEGATION = re.compile(r"(not required|no longer required|isn'?t required|does not require|don'?t need)", re.IGNORECASE)
+TIMESTAMP = re.compile(r"(updated\s+\d+\s+days?\s+ago|last updated|\d+\s+days?\s+ago)", re.IGNORECASE)
+
+TOPIC_OBJECT = {
+    "privacy_policy": ("privacy policy",),
+    "terms_of_service": ("terms of service", "terms of use", "developer agreement", "api terms"),
+    "admin_consent": ("admin",),
+    "test_users": ("test user",),
+    "demo_video": ("video", "recording"),
+    "business_verification": ("verif",),
+    "app_review": ("review", "verif", "approv"),
+    "verification": ("verif",),
+    "security_review": ("security", "audit", "assessment", "casa"),
+    "rate_limits": ("rate limit", "quota"),
+    "pricing_gate": ("paid", "plan", "tier"),
+}
+
+
+def quote_is_usable(quote: str, topic: str) -> bool:
+    """A quote only counts if it reads like the requirement it is attached to.
+
+    Rejects navigation chrome, mid-sentence fragments, negations ("App Review is not
+    required"), timestamps, and anything that does not contain the topic's own object.
+    This is the check that stops a guide citing a sentence that says the opposite.
+    """
+    text = (quote or "").strip()
+    if len(text) < 40:
+        return False
+    if NAV_NOISE.search(text) or NEGATION.search(text) or TIMESTAMP.search(text):
+        return False
+    if text[0].islower():
+        return False
+    low = text.lower()
+    if not any(obj in low for obj in TOPIC_OBJECT.get(topic, ())):
+        return False
+    # The sentence also has to be about building an integration, not about the
+    # product's general terms. Without this, "Developers must abide by the terms of
+    # service, which includes refraining from self-bots" passes as a ToS requirement.
+    context = ("oauth", "integration", "app", "client id",
+               "client secret", "install", "consent", "scope", "api key", "redirect")
+    return any(word in low for word in context)
+
+
 def collect_requirements(pages: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], Dict[str, List[Dict[str, str]]]]:
     """Pull provider-specific requirements out of documentation pages, with quotes.
 
@@ -150,7 +198,9 @@ def collect_requirements(pages: List[Dict[str, Any]]) -> Tuple[List[Dict[str, An
             continue
         text = page.get("text", "")
         for topic, (pattern, require) in TOPIC_PATTERNS.items():
-            for quote in find_quotes(text, pattern, require=require, max_quotes=2):
+            for quote in find_quotes(text, pattern, require=require, max_quotes=3):
+                if not quote_is_usable(quote, topic):
+                    continue
                 bucket = by_topic.setdefault(topic, [])
                 if all(item["quote"] != quote for item in bucket):
                     bucket.append({"quote": quote, "url": page.get("url", ""), "title": page.get("title", "")})
@@ -211,7 +261,7 @@ def collect_gates(pages: List[Dict[str, Any]], by_topic: Dict[str, List[Dict[str
     for page in pages:
         text = page.get("text", "")
         days, phrase, quote = find_wait(text)
-        if days is None or not quote:
+        if days is None or not quote or not quote_is_usable(quote, "app_review"):
             continue
         max_days = max(max_days, days)
         gates.append(

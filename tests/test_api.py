@@ -84,7 +84,7 @@ def test_synthesize_requires_no_keys(monkeypatch) -> None:
                 "title": "Example OAuth",
                 "text": (
                     "You must register the redirect URI exactly as it will be sent. "
-                    "Apps requesting sensitive scopes require verification, which can take up to 6 weeks. "
+                    "Apps that request sensitive scopes require verification of the app, which can take up to 6 weeks. "
                     "You must add each account as a test user; the app stays limited to test users until review passes."
                 ),
             }
