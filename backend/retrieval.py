@@ -78,6 +78,12 @@ DOC_SEEDS: Dict[str, List[str]] = {
     "canvas": ["https://canvas.instructure.com/doc/api/file.oauth.html"],
     "google-drive": ["https://developers.google.com/workspace/drive/api/guides/about-auth"],
     "google-calendar": ["https://developers.google.com/workspace/calendar/api/auth"],
+    "datadog": ["https://docs.datadoghq.com/account_management/org_settings/oauth_clients/"],
+    "gusto": ["https://docs.gusto.com/embedded-payroll/docs/oauth2"],
+    "ramp": ["https://docs.ramp.com/developer-api/v1/authorization"],
+    "deel": ["https://developer.deel.com/docs/authentication"],
+    "servicenow": ["https://www.servicenow.com/docs/bundle/xanadu-platform-security/page/integrate/authentication/concept/oauth-inbound-authentication.html"],
+
 }
 
 DOC_HOST_HINTS = (

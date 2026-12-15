@@ -74,25 +74,18 @@
       toolkitLinks
         ? `${toolkitLinks.toLocaleString()} <span class="text-sm font-normal text-slate-500">pages</span>`
         : `— <span class="text-sm font-normal text-slate-500">count unavailable</span>`,
-      `Counted from Composio's own toolkit index at ${checked}.`,
+      `Counted from Composio's toolkit index at ${checked}; this build ships ${guides.length} guides, ${probed} probe-confirmed.`,
       "https://docs.composio.dev/toolkits"
     );
     setCard(
       1,
-      "Guides with evidence",
-      `${guides.length} <span class="text-sm font-normal text-slate-500">apps</span>`,
-      `${probed} of ${guides.length} confirmed by a live OAuth probe; the rest are documented only.`,
-      null
-    );
-    setCard(
-      2,
       "Composio-managed OAuth",
       `${managed} <span class="text-sm font-normal text-slate-500">of ${guides.length}</span>`,
-      "Read live from each toolkit's Composio page, not a stored list.",
+      `${probed} of ${guides.length} guides carry a live OAuth probe; managed status read from each Composio toolkit page.`,
       "https://docs.composio.dev/toolkits/managed-auth"
     );
     setCard(
-      3,
+      2,
       "Your own app needed",
       `${byo} <span class="text-sm font-normal text-slate-500">of ${guides.length}</span>`,
       "These guides cover registering the OAuth app and getting it approved.",
@@ -100,7 +93,7 @@
     );
 
     const chartCaption = Array.from(document.querySelectorAll("span")).find((s) =>
-      /Verified Baselines/i.test(s.textContent || "")
+      /Verified Baselines|guide set/i.test(s.textContent || "")
     );
     if (chartCaption) chartCaption.textContent = `${guides.length} guides, built ${new Date().toLocaleDateString()}`;
 

@@ -239,6 +239,171 @@
     "share_slug": "asana-1797334932"
   },
   {
+    "id": "live-freshdesk",
+    "name": "Freshdesk",
+    "category": "Customer Support",
+    "difficulty": "Easy",
+    "setup_time": "~20 mins (estimate)",
+    "setup_hours": 0.33,
+    "approval_wait": "No approval gate found in the docs we read",
+    "approval_days": 0,
+    "managed_auth_status": "BYO OAuth required (freshdesk not managed)",
+    "composio_decision": "Composio does not list a managed OAuth app for Freshdesk, so you register your own app with the provider and point its redirect URI at https://backend.composio.dev/api/v1/auth-apps/add.",
+    "gotcha_2026": "No single blocking surprise surfaced in the fetched docs.",
+    "agent_can_do": [
+      "Read Freshdesk's OAuth docs and extract the authorize and token endpoints, redirect rules and scope list",
+      "Set the redirect URI to https://backend.composio.dev/api/v1/auth-apps/add in the provider console and in the Composio auth config",
+      "Generate the consent URL and a smoke test that exchanges the code and calls one read endpoint",
+      "Draft the scope justification and the review submission text from the integration's actual data use"
+    ],
+    "human_must_do": [
+      "Create or sign in to the Freshdesk developer account, including any 2FA the console enforces",
+      "Accept the provider's developer terms on behalf of the company",
+      "Paste the client ID and secret into Composio, and keep the secret out of the repo"
+    ],
+    "steps": [
+      "Check whether Composio already provides a managed OAuth app for Freshdesk (this guide read that page).",
+      "Open Freshdesk's developer console and create an OAuth app.",
+      "Register the redirect URI https://backend.composio.dev/api/v1/auth-apps/add exactly as written.",
+      "Request the narrowest scopes that cover the workflow.",
+      "Work through the requirements checklist below before submitting anything for review.",
+      "Exchange the authorization code for a token and call one read endpoint as a smoke test."
+    ],
+    "verified_facts": [
+      "Composio toolkit page for 'freshdesk' fetched 2026-12-15T11:50:32Z: no managed OAuth listed",
+      "1 provider documentation page(s) fetched and quoted for this guide.",
+      "No OAuth endpoint could be confirmed by a live probe; the endpoints below are documented, not tested."
+    ],
+    "uncertainties": [
+      "No OAuth endpoint answered a live probe; treat endpoint URLs as documented rather than tested.",
+      "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
+      "The fetched pages did not spell out the scope list; read the provider's scope reference before choosing.",
+      "Setup time is an estimate from the number of requirements found, not a measurement of a real registration.",
+      "No OAuth app was actually registered for this guide: no account was created and no consent screen was completed."
+    ],
+    "tested_live": false,
+    "sources": [
+      {
+        "title": "Composio toolkit: freshdesk",
+        "url": "https://docs.composio.dev/toolkits/freshdesk",
+        "checked_at": "2026-12-15T11:50:32Z",
+        "status": null
+      },
+      {
+        "title": "Freshdesk",
+        "url": "https://developers.freshdesk.com/api/#authentication",
+        "checked_at": "2026-12-15T11:50:35Z",
+        "status": null
+      }
+    ],
+    "templates": [],
+    "evidence_level": "documented",
+    "scored": true,
+    "read_status": "read",
+    "difficulty_score": 1,
+    "difficulty_reasons": [
+      "No authorize endpoint could be confirmed by a live probe, so the OAuth surface is unconfirmed."
+    ],
+    "evidence": [
+      {
+        "field": "managed_auth_status",
+        "claim": "Composio managed OAuth: not available",
+        "quote": "Authentication Details API Key Tools ( 184 ) Add Note to Ticket FRESHDESK_ADD_NOTE_TO_TICKET Add Ticket User Access FRESHDESK_ADD_TICKET_USER_ACCESS Add Watcher to Ticket FRESHDESK_ADD_WATCHER Bulk Unwatch Tickets FRESHDESK_BULK_UNWATCH_TICKETS Bulk Update Tickets FRESHDESK_BULK_UPDATE_TICKETS Cance",
+        "source_url": "https://docs.composio.dev/toolkits/freshdesk",
+        "source_kind": "composio_docs",
+        "checked_at": "2026-12-15T11:50:35Z"
+      },
+      {
+        "field": "requirements",
+        "claim": "Serve the redirect over HTTPS",
+        "quote": "All API requests should hit the secured endpoint, that is, only HTTPS",
+        "source_url": "https://developers.freshdesk.com/api/#authentication",
+        "source_kind": "provider_docs",
+        "checked_at": "2026-12-15T11:50:35Z"
+      },
+      {
+        "field": "probes",
+        "claim": "https://developers.freshdesk.com/oauth/authorize -> 404 (no endpoint at this URL)",
+        "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "source_url": "https://developers.freshdesk.com/oauth/authorize",
+        "source_kind": "probe",
+        "checked_at": "2026-12-15T11:50:35Z"
+      },
+      {
+        "field": "probes",
+        "claim": "https://developers.freshdesk.com/oauth2/authorize -> 404 (no endpoint at this URL)",
+        "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "source_url": "https://developers.freshdesk.com/oauth2/authorize",
+        "source_kind": "probe",
+        "checked_at": "2026-12-15T11:50:35Z"
+      },
+      {
+        "field": "probes",
+        "claim": "https://developers.freshdesk.com/authorize -> 404 (no endpoint at this URL)",
+        "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "source_url": "https://developers.freshdesk.com/authorize",
+        "source_kind": "probe",
+        "checked_at": "2026-12-15T11:50:35Z"
+      },
+      {
+        "field": "difficulty_score",
+        "claim": "Difficulty 1/5 (Easy)",
+        "quote": null,
+        "source_url": null,
+        "source_kind": "derived",
+        "checked_at": "2026-12-15T11:50:35Z"
+      }
+    ],
+    "probes": [
+      {
+        "url": "https://developers.freshdesk.com/oauth/authorize",
+        "method": "GET",
+        "status": 404,
+        "outcome": "no endpoint at this URL",
+        "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "checked_at": "2026-12-15T11:50:35Z"
+      },
+      {
+        "url": "https://developers.freshdesk.com/oauth2/authorize",
+        "method": "GET",
+        "status": 404,
+        "outcome": "no endpoint at this URL",
+        "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "checked_at": "2026-12-15T11:50:35Z"
+      },
+      {
+        "url": "https://developers.freshdesk.com/authorize",
+        "method": "GET",
+        "status": 404,
+        "outcome": "no endpoint at this URL",
+        "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "checked_at": "2026-12-15T11:50:35Z"
+      }
+    ],
+    "requirements": [
+      {
+        "name": "Serve the redirect over HTTPS",
+        "detail": "Plain-HTTP redirect URIs are rejected by most providers in production.",
+        "source_url": "https://developers.freshdesk.com/api/#authentication",
+        "quote": "All API requests should hit the secured endpoint, that is, only HTTPS"
+      }
+    ],
+    "gates": [],
+    "blockers": [
+      {
+        "symptom": "redirect_uri_mismatch, or a blank error page after consent",
+        "cause": "The redirect URI in the request does not byte-match a registered URI (scheme, host, path, trailing slash).",
+        "fix": "Register https://backend.composio.dev/api/v1/auth-apps/add exactly, and use the same value in the authorise request."
+      }
+    ],
+    "docs_checked": [
+      "https://developers.freshdesk.com/api/#authentication"
+    ],
+    "generated_at": "2026-12-15T11:50:35Z",
+    "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
+    "share_slug": "freshdesk-1797335435"
+  },
+  {
     "id": "live-github",
     "name": "Github",
     "category": "Developer Tools",
@@ -1957,6 +2122,231 @@
     "generated_at": "2026-12-15T11:42:06Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
     "share_slug": "trello-1797334926"
+  },
+  {
+    "id": "live-twilio",
+    "name": "Twilio",
+    "category": "SaaS Integration",
+    "difficulty": "Easy",
+    "setup_time": "~34 mins (estimate)",
+    "setup_hours": 0.57,
+    "approval_wait": "No approval gate found in the docs we read",
+    "approval_days": 0,
+    "managed_auth_status": "Composio-managed OAuth available (twilio)",
+    "composio_decision": "Composio already provides a managed OAuth app for Twilio, so you can connect users today with no provider registration. Register your own app only when you need your product's name on the consent screen, extra scopes, or a separate rate-limit quota.",
+    "gotcha_2026": "No single blocking surprise surfaced in the fetched docs.",
+    "agent_can_do": [
+      "Read Twilio's OAuth docs and extract the authorize and token endpoints, redirect rules and scope list",
+      "Set the redirect URI to https://backend.composio.dev/api/v1/auth-apps/add in the provider console and in the Composio auth config",
+      "Generate the consent URL and a smoke test that exchanges the code and calls one read endpoint",
+      "Draft the scope justification and the review submission text from the integration's actual data use"
+    ],
+    "human_must_do": [
+      "Create or sign in to the Twilio developer account, including any 2FA the console enforces",
+      "Accept the provider's developer terms on behalf of the company",
+      "Paste the client ID and secret into Composio, and keep the secret out of the repo"
+    ],
+    "steps": [
+      "Check whether Composio already provides a managed OAuth app for Twilio (this guide read that page).",
+      "Skip provider registration: connect Twilio through Composio's managed OAuth app.",
+      "Register the redirect URI https://backend.composio.dev/api/v1/auth-apps/add exactly as written.",
+      "Request the narrowest scopes that cover the workflow.",
+      "Work through the requirements checklist below before submitting anything for review.",
+      "Exchange the authorization code for a token and call one read endpoint as a smoke test."
+    ],
+    "verified_facts": [
+      "Composio toolkit page for 'twilio' fetched 2026-12-15T11:50:35Z: managed OAuth available (schemes: BASIC, S2S_OAUTH2)",
+      "3 provider documentation page(s) fetched and quoted for this guide.",
+      "No OAuth endpoint could be confirmed by a live probe; the endpoints below are documented, not tested."
+    ],
+    "uncertainties": [
+      "No OAuth endpoint answered a live probe; treat endpoint URLs as documented rather than tested.",
+      "No approval gate was found in the fetched pages. That may mean there is none, or that the review page was not among the pages read.",
+      "Setup time is an estimate from the number of requirements found, not a measurement of a real registration.",
+      "No OAuth app was actually registered for this guide: no account was created and no consent screen was completed."
+    ],
+    "tested_live": false,
+    "sources": [
+      {
+        "title": "Composio toolkit: twilio",
+        "url": "https://docs.composio.dev/toolkits/twilio",
+        "checked_at": "2026-12-15T11:50:35Z",
+        "status": null
+      },
+      {
+        "title": "Twilio API overview | Twilio",
+        "url": "https://www.twilio.com/docs/usage/api",
+        "checked_at": "2026-12-15T11:50:37Z",
+        "status": null
+      },
+      {
+        "title": "Authenticate webhooks with OAuth 2.0, Basic, or Digest | Twilio",
+        "url": "https://www.twilio.com/docs/usage/webhooks/webhook-auth-profiles",
+        "checked_at": "2026-12-15T11:50:37Z",
+        "status": null
+      },
+      {
+        "title": "Verify API | Twilio",
+        "url": "https://www.twilio.com/docs/verify/api",
+        "checked_at": "2026-12-15T11:50:37Z",
+        "status": null
+      }
+    ],
+    "templates": [],
+    "evidence_level": "documented",
+    "scored": true,
+    "read_status": "read",
+    "difficulty_score": 1,
+    "difficulty_reasons": [
+      "No authorize endpoint could be confirmed by a live probe, so the OAuth surface is unconfirmed."
+    ],
+    "evidence": [
+      {
+        "field": "managed_auth_status",
+        "claim": "Composio managed OAuth: available",
+        "quote": "Authentication Details Composio-managed OAuth not available BASIC API Key S2S_OAUTH2 Tools ( 454 ) Triggers ( 45 ) Create Configuration Address TWILIO_CONVERSATIONS_CREATE_CONFIGURATION_ADDRESS Create Conversation TWILIO_CONVERSATIONS_CREATE_CONVERSATION Create Conversation Message TWILIO_CONVERSATI",
+        "source_url": "https://docs.composio.dev/toolkits/twilio",
+        "source_kind": "composio_docs",
+        "checked_at": "2026-12-15T11:50:37Z"
+      },
+      {
+        "field": "requirements",
+        "claim": "Serve the redirect over HTTPS",
+        "quote": "You can use the APIs directly over HTTPS or through Twilio SDKs available for several programming languages.",
+        "source_url": "https://www.twilio.com/docs/usage/api",
+        "source_kind": "provider_docs",
+        "checked_at": "2026-12-15T11:50:37Z"
+      },
+      {
+        "field": "requirements",
+        "claim": "Publish a privacy policy",
+        "quote": "Terms of service Privacy Policy Copyright \u00a9 2026 Twilio Inc.",
+        "source_url": "https://www.twilio.com/docs/usage/api",
+        "source_kind": "provider_docs",
+        "checked_at": "2026-12-15T11:50:37Z"
+      },
+      {
+        "field": "requirements",
+        "claim": "Publish terms of service",
+        "quote": "Terms of service Privacy Policy Copyright \u00a9 2026 Twilio Inc.",
+        "source_url": "https://www.twilio.com/docs/usage/api",
+        "source_kind": "provider_docs",
+        "checked_at": "2026-12-15T11:50:37Z"
+      },
+      {
+        "field": "requirements",
+        "claim": "Choose and justify scopes",
+        "quote": "5 -d \"client_secret={CLIENT_SECRET}\" If you set a scope or an audience, Twilio includes them.",
+        "source_url": "https://www.twilio.com/docs/usage/webhooks/webhook-auth-profiles",
+        "source_kind": "provider_docs",
+        "checked_at": "2026-12-15T11:50:37Z"
+      },
+      {
+        "field": "probes",
+        "claim": "https://www.twilio.com/oauth/authorize -> 404 (no endpoint at this URL)",
+        "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "source_url": "https://www.twilio.com/oauth/authorize",
+        "source_kind": "probe",
+        "checked_at": "2026-12-15T11:50:37Z"
+      },
+      {
+        "field": "probes",
+        "claim": "https://www.twilio.com/oauth2/authorize -> 404 (no endpoint at this URL)",
+        "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "source_url": "https://www.twilio.com/oauth2/authorize",
+        "source_kind": "probe",
+        "checked_at": "2026-12-15T11:50:37Z"
+      },
+      {
+        "field": "probes",
+        "claim": "https://www.twilio.com/authorize -> 404 (no endpoint at this URL)",
+        "quote": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "source_url": "https://www.twilio.com/authorize",
+        "source_kind": "probe",
+        "checked_at": "2026-12-15T11:50:37Z"
+      },
+      {
+        "field": "difficulty_score",
+        "claim": "Difficulty 1/5 (Easy)",
+        "quote": null,
+        "source_url": null,
+        "source_kind": "derived",
+        "checked_at": "2026-12-15T11:50:37Z"
+      }
+    ],
+    "probes": [
+      {
+        "url": "https://www.twilio.com/oauth/authorize",
+        "method": "GET",
+        "status": 404,
+        "outcome": "no endpoint at this URL",
+        "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "checked_at": "2026-12-15T11:50:37Z"
+      },
+      {
+        "url": "https://www.twilio.com/oauth2/authorize",
+        "method": "GET",
+        "status": 404,
+        "outcome": "no endpoint at this URL",
+        "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "checked_at": "2026-12-15T11:50:37Z"
+      },
+      {
+        "url": "https://www.twilio.com/authorize",
+        "method": "GET",
+        "status": 404,
+        "outcome": "no endpoint at this URL",
+        "detail": "HTTP 404. The URL was mentioned in docs but does not serve an authorize endpoint.",
+        "checked_at": "2026-12-15T11:50:37Z"
+      }
+    ],
+    "requirements": [
+      {
+        "name": "Serve the redirect over HTTPS",
+        "detail": "Plain-HTTP redirect URIs are rejected by most providers in production.",
+        "source_url": "https://www.twilio.com/docs/usage/api",
+        "quote": "You can use the APIs directly over HTTPS or through Twilio SDKs available for several programming languages."
+      },
+      {
+        "name": "Publish a privacy policy",
+        "detail": "The consent screen or app submission usually requires a reachable privacy policy URL.",
+        "source_url": "https://www.twilio.com/docs/usage/api",
+        "quote": "Terms of service Privacy Policy Copyright \u00a9 2026 Twilio Inc."
+      },
+      {
+        "name": "Publish terms of service",
+        "detail": "App review frequently requires terms or a developer agreement on the same domain.",
+        "source_url": "https://www.twilio.com/docs/usage/api",
+        "quote": "Terms of service Privacy Policy Copyright \u00a9 2026 Twilio Inc."
+      },
+      {
+        "name": "Choose and justify scopes",
+        "detail": "Request the narrowest scopes that cover the workflow; broad scopes trigger extra review.",
+        "source_url": "https://www.twilio.com/docs/usage/webhooks/webhook-auth-profiles",
+        "quote": "5 -d \"client_secret={CLIENT_SECRET}\" If you set a scope or an audience, Twilio includes them."
+      }
+    ],
+    "gates": [],
+    "blockers": [
+      {
+        "symptom": "redirect_uri_mismatch, or a blank error page after consent",
+        "cause": "The redirect URI in the request does not byte-match a registered URI (scheme, host, path, trailing slash).",
+        "fix": "Register https://backend.composio.dev/api/v1/auth-apps/add exactly, and use the same value in the authorise request."
+      },
+      {
+        "symptom": "Review rejected, or a much longer verification than expected",
+        "cause": "Scopes requested are broader than the workflow needs, which pushes the app into a stricter review tier.",
+        "fix": "Cut to the minimum scopes, then request additional ones incrementally with a written justification."
+      }
+    ],
+    "docs_checked": [
+      "https://www.twilio.com/docs/usage/api",
+      "https://www.twilio.com/docs/usage/webhooks/webhook-auth-profiles",
+      "https://www.twilio.com/docs/verify/api"
+    ],
+    "generated_at": "2026-12-15T11:50:37Z",
+    "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
+    "share_slug": "twilio-1797335437"
   },
   {
     "id": "live-zendesk",
@@ -5912,6 +6302,247 @@
     "generated_at": "2026-12-15T11:42:57Z",
     "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
     "share_slug": "facebook-1797334977"
+  },
+  {
+    "id": "live-gusto",
+    "name": "Gusto",
+    "category": "SaaS Integration",
+    "difficulty": "Medium",
+    "setup_time": "~29 mins (estimate)",
+    "setup_hours": 0.49,
+    "approval_wait": "26 days",
+    "approval_days": 26,
+    "managed_auth_status": "Composio-managed OAuth available (gusto)",
+    "composio_decision": "Composio already provides a managed OAuth app for Gusto, so you can connect users today with no provider registration. Register your own app only when you need your product's name on the consent screen, extra scopes, or a separate rate-limit quota.",
+    "gotcha_2026": "Provider review or verification takes '26 days' according to the provider's own docs.",
+    "agent_can_do": [
+      "Read Gusto's OAuth docs and extract the authorize and token endpoints, redirect rules and scope list",
+      "Set the redirect URI to https://backend.composio.dev/api/v1/auth-apps/add in the provider console and in the Composio auth config",
+      "Generate the consent URL and a smoke test that exchanges the code and calls one read endpoint",
+      "Draft the scope justification and the review submission text from the integration's actual data use"
+    ],
+    "human_must_do": [
+      "Create or sign in to the Gusto developer account, including any 2FA the console enforces",
+      "Accept the provider's developer terms on behalf of the company",
+      "Paste the client ID and secret into Composio, and keep the secret out of the repo",
+      "Submit the app for review and answer the provider's follow-up questions"
+    ],
+    "steps": [
+      "Check whether Composio already provides a managed OAuth app for Gusto (this guide read that page).",
+      "Skip provider registration: connect Gusto through Composio's managed OAuth app.",
+      "Register the redirect URI https://backend.composio.dev/api/v1/auth-apps/add exactly as written.",
+      "Request the narrowest scopes that cover the workflow.",
+      "Work through the requirements checklist below before submitting anything for review.",
+      "Plan for the review gate: Provider review or verification.",
+      "Exchange the authorization code for a token and call one read endpoint as a smoke test."
+    ],
+    "verified_facts": [
+      "Composio toolkit page for 'gusto' fetched 2026-12-15T11:50:53Z: managed OAuth available (schemes: OAUTH2)",
+      "3 provider documentation page(s) fetched and quoted for this guide.",
+      "Live probe at 2026-12-15T11:50:57Z: https://app.gusto.com/oauth/authorize answered HTTP 403 (endpoint live but gated).",
+      "Review gate found in provider docs: Provider review or verification, quoted wait '26 days'."
+    ],
+    "uncertainties": [
+      "The fetched pages did not spell out the scope list; read the provider's scope reference before choosing.",
+      "Setup time is an estimate from the number of requirements found, not a measurement of a real registration.",
+      "No OAuth app was actually registered for this guide: no account was created and no consent screen was completed."
+    ],
+    "tested_live": false,
+    "sources": [
+      {
+        "title": "Composio toolkit: gusto",
+        "url": "https://docs.composio.dev/toolkits/gusto",
+        "checked_at": "2026-12-15T11:50:53Z",
+        "status": null
+      },
+      {
+        "title": "Migrate an existing company",
+        "url": "https://docs.gusto.com/embedded-payroll/docs/migrate-existing-company",
+        "checked_at": "2026-12-15T11:50:57Z",
+        "status": null
+      },
+      {
+        "title": "I-9 Verification Using Flows",
+        "url": "https://docs.gusto.com/embedded-payroll/docs/i-9-verification-using-flows",
+        "checked_at": "2026-12-15T11:50:57Z",
+        "status": null
+      },
+      {
+        "title": "I-9 employment verification",
+        "url": "https://docs.gusto.com/embedded-payroll/docs/i-9-employment-verification",
+        "checked_at": "2026-12-15T11:50:57Z",
+        "status": null
+      }
+    ],
+    "templates": [],
+    "evidence_level": "probed",
+    "scored": true,
+    "read_status": "read",
+    "difficulty_score": 3,
+    "difficulty_reasons": [
+      "A provider review or verification gate sits between dev mode and production.",
+      "The longest documented wait near review language is 26 days."
+    ],
+    "evidence": [
+      {
+        "field": "managed_auth_status",
+        "claim": "Composio managed OAuth: available",
+        "quote": "Authentication Details Composio-managed OAuth not available OAuth2 Tools ( 192 ) Add Employees to Holiday Pay Policy GUSTO_ADD_EMPLOYEES_TO_HOLIDAY_PAY_POLICY Add Employees to Time Off Policy GUSTO_ADD_EMPLOYEES_TO_TIME_OFF_POLICY Add People to Department GUSTO_ADD_PEOPLE_TO_DEPARTMENT Assign Pay Sc",
+        "source_url": "https://docs.composio.dev/toolkits/gusto",
+        "source_kind": "composio_docs",
+        "checked_at": "2026-12-15T11:50:57Z"
+      },
+      {
+        "field": "requirements",
+        "claim": "Register an exact redirect URI",
+        "quote": "redirect_uri : Sometimes called a \u201ccallback URI,\u201d this is the URL to which the user will be redirected after authorization.",
+        "source_url": "https://docs.gusto.com/embedded-payroll/docs/migrate-existing-company",
+        "source_kind": "provider_docs",
+        "checked_at": "2026-12-15T11:50:57Z"
+      },
+      {
+        "field": "requirements",
+        "claim": "Serve the redirect over HTTPS",
+        "quote": "For AI agents: the docs index is at https://docs.gusto.com/embedded-payroll/llms.txt.",
+        "source_url": "https://docs.gusto.com/embedded-payroll/docs/migrate-existing-company",
+        "source_kind": "provider_docs",
+        "checked_at": "2026-12-15T11:50:57Z"
+      },
+      {
+        "field": "requirements",
+        "claim": "Publish terms of service",
+        "quote": "Before prompting the user to accept Terms of Service or attempting migration, call the migration readiness endpoint to get a comprehensive list of blockers and warnings relevant to that company.",
+        "source_url": "https://docs.gusto.com/embedded-payroll/docs/migrate-existing-company",
+        "source_kind": "provider_docs",
+        "checked_at": "2026-12-15T11:50:57Z"
+      },
+      {
+        "field": "gates",
+        "claim": "Provider review or verification (wait: 26 days)",
+        "quote": "Updated 26 days ago W2 employee forms I-9 Verification Using Flows Did this page help you?",
+        "source_url": "https://docs.gusto.com/embedded-payroll/docs/i-9-employment-verification",
+        "source_kind": "provider_docs",
+        "checked_at": "2026-12-15T11:50:57Z"
+      },
+      {
+        "field": "probes",
+        "claim": "https://api.gusto.com/.well-known/openid-configuration -> 200 (OAuth discovery document published)",
+        "quote": "issuer=https://api.gusto.com/; scopes_supported=210",
+        "source_url": "https://api.gusto.com/.well-known/openid-configuration",
+        "source_kind": "probe",
+        "checked_at": "2026-12-15T11:50:57Z"
+      },
+      {
+        "field": "probes",
+        "claim": "https://app.gusto.com/oauth/authorize -> 403 (endpoint live but gated)",
+        "quote": "HTTP 403. Endpoint exists and refuses anonymous probes.",
+        "source_url": "https://app.gusto.com/oauth/authorize",
+        "source_kind": "probe",
+        "checked_at": "2026-12-15T11:50:57Z"
+      },
+      {
+        "field": "probes",
+        "claim": "https://gusto.com//api.gusto.com/oauth/authorize -> 403 (endpoint live but gated)",
+        "quote": "HTTP 403. Endpoint exists and refuses anonymous probes.",
+        "source_url": "https://gusto.com//api.gusto.com/oauth/authorize",
+        "source_kind": "probe",
+        "checked_at": "2026-12-15T11:50:57Z"
+      },
+      {
+        "field": "probes",
+        "claim": "https://api.gusto-demo.com/v1/employees/employee_uuid/i9_authorization -> 406 (inconclusive)",
+        "quote": "HTTP 406.",
+        "source_url": "https://api.gusto-demo.com/v1/employees/employee_uuid/i9_authorization",
+        "source_kind": "probe",
+        "checked_at": "2026-12-15T11:50:57Z"
+      },
+      {
+        "field": "difficulty_score",
+        "claim": "Difficulty 3/5 (Medium)",
+        "quote": null,
+        "source_url": null,
+        "source_kind": "derived",
+        "checked_at": "2026-12-15T11:50:57Z"
+      }
+    ],
+    "probes": [
+      {
+        "url": "https://api.gusto.com/.well-known/openid-configuration",
+        "method": "GET",
+        "status": 200,
+        "outcome": "OAuth discovery document published",
+        "detail": "issuer=https://api.gusto.com/; scopes_supported=210",
+        "checked_at": "2026-12-15T11:50:57Z"
+      },
+      {
+        "url": "https://app.gusto.com/oauth/authorize",
+        "method": "GET",
+        "status": 403,
+        "outcome": "endpoint live but gated",
+        "detail": "HTTP 403. Endpoint exists and refuses anonymous probes.",
+        "checked_at": "2026-12-15T11:50:57Z"
+      },
+      {
+        "url": "https://gusto.com//api.gusto.com/oauth/authorize",
+        "method": "GET",
+        "status": 403,
+        "outcome": "endpoint live but gated",
+        "detail": "HTTP 403. Endpoint exists and refuses anonymous probes.",
+        "checked_at": "2026-12-15T11:50:57Z"
+      },
+      {
+        "url": "https://api.gusto-demo.com/v1/employees/employee_uuid/i9_authorization",
+        "method": "GET",
+        "status": 406,
+        "outcome": "inconclusive",
+        "detail": "HTTP 406.",
+        "checked_at": "2026-12-15T11:50:57Z"
+      }
+    ],
+    "requirements": [
+      {
+        "name": "Register an exact redirect URI",
+        "detail": "The provider validates the redirect URI you registered against the one in the request; it must match exactly.",
+        "source_url": "https://docs.gusto.com/embedded-payroll/docs/migrate-existing-company",
+        "quote": "redirect_uri : Sometimes called a \u201ccallback URI,\u201d this is the URL to which the user will be redirected after authorization."
+      },
+      {
+        "name": "Serve the redirect over HTTPS",
+        "detail": "Plain-HTTP redirect URIs are rejected by most providers in production.",
+        "source_url": "https://docs.gusto.com/embedded-payroll/docs/migrate-existing-company",
+        "quote": "For AI agents: the docs index is at https://docs.gusto.com/embedded-payroll/llms.txt."
+      },
+      {
+        "name": "Publish terms of service",
+        "detail": "App review frequently requires terms or a developer agreement on the same domain.",
+        "source_url": "https://docs.gusto.com/embedded-payroll/docs/migrate-existing-company",
+        "quote": "Before prompting the user to accept Terms of Service or attempting migration, call the migration readiness endpoint to get a comprehensive list of blockers and warnings relevant to that company."
+      }
+    ],
+    "gates": [
+      {
+        "name": "Provider review or verification",
+        "trigger": "Publishing the app beyond your own test users",
+        "wait": "26 days",
+        "source_url": "https://docs.gusto.com/embedded-payroll/docs/i-9-employment-verification",
+        "quote": "Updated 26 days ago W2 employee forms I-9 Verification Using Flows Did this page help you?"
+      }
+    ],
+    "blockers": [
+      {
+        "symptom": "redirect_uri_mismatch, or a blank error page after consent",
+        "cause": "The redirect URI in the request does not byte-match a registered URI (scheme, host, path, trailing slash).",
+        "fix": "Register https://backend.composio.dev/api/v1/auth-apps/add exactly, and use the same value in the authorise request."
+      }
+    ],
+    "docs_checked": [
+      "https://docs.gusto.com/embedded-payroll/docs/migrate-existing-company",
+      "https://docs.gusto.com/embedded-payroll/docs/i-9-verification-using-flows",
+      "https://docs.gusto.com/embedded-payroll/docs/i-9-employment-verification"
+    ],
+    "generated_at": "2026-12-15T11:50:57Z",
+    "method": "deterministic extraction over fetched provider docs + live OAuth endpoint probes",
+    "share_slug": "gusto-1797335457"
   },
   {
     "id": "live-jira",
