@@ -60,7 +60,7 @@ def test_probe_evidence_is_recorded_with_timestamps() -> None:
 def test_difficulty_is_explained() -> None:
     for guide in load_guides():
         assert 1 <= guide.difficulty_score <= 5
-        assert guide.difficulty in {"Easy", "Medium", "Hard"}
+        assert guide.difficulty in {"Easy", "Medium", "Hard", "Unrated"}
         assert guide.difficulty_reasons, f"{guide.id} must say why it scored {guide.difficulty_score}"
 
 

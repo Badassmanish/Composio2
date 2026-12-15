@@ -164,6 +164,7 @@ def synthesize(
     score, difficulty, reasons = extract.score_difficulty(requirements, gates, by_topic, max_wait_days, probes)
     setup_time, setup_hours = extract.estimate_setup(requirements, gates)
     blockers = extract.build_blockers(by_topic)
+    unread = not requirements and not gates
     agent_can_do, human_must_do = extract.agent_vs_human(requirements, gates, app_name)
 
     evidence: List[Dict[str, Any]] = []
@@ -225,6 +226,15 @@ def synthesize(
         )
 
     uncertainties: List[str] = []
+    if unread:
+        tried = ", ".join(page["url"] for page in pages) or "no page could be fetched at all"
+        uncertainties.append(
+            "No provider documentation could be read for this app. Zero requirements and zero review gates were extracted, "
+            f"so this is not a description of its OAuth setup. Pages tried: {tried}."
+        )
+        uncertainties.append(
+            "Give this tool the app's developer documentation URL and it will build the guide from that page instead of from the homepage."
+        )
     if not pages:
         uncertainties.append("No provider documentation page could be fetched, so nothing about the provider's requirements is sourced.")
     if not any(p.get("status") and p.get("status") != 404 for p in probes):
@@ -256,12 +266,28 @@ def synthesize(
         steps.append(f"Plan for the review gate: {gates[0]['name']}.")
     steps.append("Exchange the authorization code for a token and call one read endpoint as a smoke test.")
 
+    if unread:
+        difficulty = "Unrated"
+        score = 1
+        reasons = [
+            "Not scored. No requirement or review gate could be extracted, which means the provider's documentation was not read, not that the setup is easy.",
+        ]
+        gotcha = "We could not read this provider's documentation, so nothing here should be trusted as a description of its setup."
+        setup_time, setup_hours = "unknown (docs not read)", 0.0
+        steps = [
+            f"Open {app_name}'s developer documentation and confirm it publishes OAuth setup instructions.",
+            "If it does, submit that URL to this tool so the guide can be built from the page itself.",
+            f"Meanwhile, register the redirect URI {REDIRECT_URI} if and when you create an app.",
+        ]
+
     return {
         "id": f"live-{slug}",
         "name": app_name,
         "category": category_for(slug),
         "difficulty": difficulty,
         "difficulty_score": score,
+        "scored": not unread,
+        "read_status": "unread" if unread else "read",
         "difficulty_reasons": reasons,
         "setup_time": setup_time,
         "setup_hours": setup_hours,

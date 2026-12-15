@@ -146,6 +146,40 @@
   function buildEvidence(guide) {
     const frag = document.createDocumentFragment();
 
+    if (guide.scored === false) {
+      const warn = el("div", "mb-4 rounded-xl border border-amber-300 bg-amber-50 p-4");
+      warn.appendChild(el("p", "text-sm font-semibold text-amber-900", "We could not read this provider's documentation."));
+      warn.appendChild(
+        el(
+          "p",
+          "mt-1 text-xs text-amber-900",
+          "So this guide is not scored and nothing in it should be read as a description of the app's OAuth setup. What follows is only what the probes actually saw."
+        )
+      );
+      if (Array.isArray(guide.docs_checked) && guide.docs_checked.length) {
+        warn.appendChild(el("p", "mt-2 text-xs font-semibold text-amber-900", "Pages we tried:"));
+        const list = el("ul", "mt-1 space-y-0.5 text-[11px] text-amber-900");
+        guide.docs_checked.forEach((url) => {
+          const li = el("li", "break-all");
+          const link = el("a", "underline", url);
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          li.appendChild(link);
+          list.appendChild(li);
+        });
+        warn.appendChild(list);
+      }
+      warn.appendChild(
+        el(
+          "p",
+          "mt-2 text-xs text-amber-900",
+          "If you know the developer docs URL for this app, submit that URL instead of the app name and the guide will be built from the page itself."
+        )
+      );
+      frag.appendChild(warn);
+    }
+
     if (Array.isArray(guide.difficulty_reasons) && guide.difficulty_reasons.length) {
       const box = section("Why this difficulty", `${guide.difficulty_score}/5`);
       const list = el("ul", "mt-2 space-y-1 text-xs text-slate-700 list-disc pl-4");

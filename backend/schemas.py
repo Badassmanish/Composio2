@@ -84,7 +84,7 @@ class OAuthGuide(BaseModel):
     id: str = Field(..., min_length=1, pattern=r"^[a-z0-9][a-z0-9-]*$")
     name: str = Field(..., min_length=1)
     category: str = Field(..., min_length=1)
-    difficulty: Literal["Easy", "Medium", "Hard"]
+    difficulty: Literal["Easy", "Medium", "Hard", "Unrated"]
     setup_time: str
     setup_hours: float = Field(..., ge=0.0)
     approval_wait: str
@@ -103,6 +103,8 @@ class OAuthGuide(BaseModel):
 
     # --- evidence layer -------------------------------------------------
     evidence_level: Literal["probed", "documented", "partial"] = "documented"
+    scored: bool = True
+    read_status: Literal["read", "unread"] = "read"
     difficulty_score: int = Field(default=2, ge=1, le=5)
     difficulty_reasons: List[str] = Field(default_factory=list)
     evidence: List[Evidence] = Field(default_factory=list)
