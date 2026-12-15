@@ -17,6 +17,7 @@ import os
 import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -139,9 +140,9 @@ def build_corpus(
     seen: set[str] = set()
 
     for page in docs_pages:
-        if page.url in seen:
+        if _normalise_url(page.url) in seen:
             continue
-        seen.add(page.url)
+        seen.add(_normalise_url(page.url))
         corpus.sources.append(
             Source(url=page.url, title=page.title or page.url, text=page.text, kind="provider-docs", is_provider=True)
         )
@@ -159,19 +160,19 @@ def build_corpus(
 
     for result in results:
         url = result["url"]
-        if url in seen or len(corpus.sources) >= MAX_SOURCES:
+        if _normalise_url(url) in seen or len(corpus.sources) >= MAX_SOURCES:
             continue
         kind, is_provider = classify(url, provider_roots)
         attempt, page = fetcher.fetch(url, provider_domains=(), extra_domains=(), allow_markdown_variant=False)
         corpus.attempts.append(attempt)
         if page is not None and page.prose_chars > 400:
-            seen.add(url)
+            seen.add(_normalise_url(url))
             corpus.sources.append(Source(url=page.url, title=page.title or result["title"], text=page.text, kind=kind, is_provider=is_provider))
         elif result.get("content") and len(result["content"]) > 200:
             # The snippet is still evidence of what the result said, but it is not
             # the page. Keep it labelled as a snippet so synthesis cannot quote it
             # as if it were the source text.
-            seen.add(url)
+            seen.add(_normalise_url(url))
             corpus.sources.append(
                 Source(url=url, title=result.get("title", url), text=result["content"], kind=kind + "-snippet", is_provider=is_provider)
             )
@@ -199,6 +200,19 @@ def _markdown_to_prose(text: str) -> str:
             continue
         lines.append(line)
     return " ".join(lines)
+
+
+def _normalise_url(url: str) -> str:
+    """One page, one source: ignore the www, the trailing slash, the fragment and tracking."""
+    parsed = urlsplit(url)
+    host = (parsed.hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    path = parsed.path.rstrip("/") or "/"
+    query = "&".join(
+        part for part in parsed.query.split("&") if part and not part.lower().startswith(("utm_", "ref=", "fbclid"))
+    )
+    return f"{host}{path}{'?' + query if query else ''}"
 
 
 TAVILY_EXTRACT_ENDPOINT = "https://api.tavily.com/extract"

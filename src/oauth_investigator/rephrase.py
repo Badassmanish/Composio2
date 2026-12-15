@@ -41,6 +41,7 @@ def build_facts(
     gates: Sequence[ReviewGate],
     pages_read: int,
     provider_host: str,
+    auth_type: str = "",
 ) -> FactGraph:
     numbers: List[str] = []
     if gates:
@@ -66,13 +67,20 @@ def build_facts(
         requirement_count=len(requirements),
         gate_count=len(gates),
         wait_display=wait_display,
-        managed_label=(
-            "Composio manages this app's OAuth credentials"
-            if managed
-            else "you register your own OAuth app"
-        ),
+        managed_label=_managed_label(managed, auth_type),
         app_name=app_name,
     )
+
+
+def _managed_label(managed: bool, auth_type: str) -> str:
+    """The verdict line, in the app's own auth terms rather than assuming OAuth."""
+    if managed:
+        if auth_type and "OAuth" not in auth_type:
+            return f"Composio manages this app's {auth_type} credentials"
+        return "Composio manages this app's OAuth credentials"
+    if auth_type and "OAuth" not in auth_type:
+        return f"you bring your own {auth_type}, and the guide says where it comes from"
+    return "you register your own OAuth app"
 
 
 def render_summary(facts: FactGraph, provider_host: str, difficulty_label: str = "") -> str:
@@ -83,6 +91,12 @@ def render_summary(facts: FactGraph, provider_host: str, difficulty_label: str =
         parts.append(
             f"{facts.requirement_count} provider-specific requirement"
             f"{'s' if facts.requirement_count != 1 else ''} found in {provider_host} documentation."
+        )
+    elif facts.gate_count:
+        # Two gates and "no provider-specific requirement" reads as a contradiction.
+        parts.append(
+            f"No separate configuration requirement was found in {provider_host} documentation; "
+            "the gates below are the provider-specific bar."
         )
     else:
         parts.append(f"No provider-specific requirement was found in {provider_host} documentation.")

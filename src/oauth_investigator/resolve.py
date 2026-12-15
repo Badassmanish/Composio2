@@ -141,7 +141,7 @@ def resolve(raw: str, fetcher: Optional[Fetcher] = None) -> Tuple[AppIdentity, L
     # then prefer the site that actually documents an API or an OAuth app.
     candidates: List[Tuple[int, str, FetchedPage, AttemptedURL]] = []
     answered: Optional[Tuple[str, AttemptedURL]] = None
-    for rank, domain in enumerate((f"{slug}.com", f"{slug}.io", f"{slug}.so", f"{slug}.ai", f"{slug}.app", f"{slug}.co")):
+    for rank, domain in enumerate((f"{slug}.com", f"{slug}.io", f"{slug}.so", f"{slug}.dev", f"{slug}.ai", f"{slug}.app", f"{slug}.co")):
         try:
             attempt, page = fetcher.fetch(f"https://{domain}")
         except Exception as exc:  # noqa: BLE001 - an unresolvable probe is not a crash
@@ -276,7 +276,13 @@ def _docs_links(page: FetchedPage, provider_domains: Sequence[str], extra: Seque
         if NOT_A_DOC_PAGE.search(url):
             continue
         if not is_docs_host(url, provider_domains, extra):
-            continue
+            # A docs site on its own domain (docs.composio.dev next to composio.com)
+            # is still the provider's docs. Accept it when the host says so and the
+            # link itself is about OAuth; the root is adopted once the page reads.
+            host = (urlparse(url).hostname or "").lower()
+            docs_host = host.startswith("docs.") or host.startswith("developers.") or host.startswith("developer.")
+            if not (docs_host and ("oauth" in blob or "authentication" in blob)):
+                continue
         score = 0
         if "oauth" in blob:
             score += 3
@@ -363,6 +369,22 @@ def discover(
             )
         got: List[FetchedPage] = []
         thin: List[str] = []
+        # Adopt a docs domain the app links to, so a quote from it is not refused,
+        # and mark the page as a docs page: is_docs_host was decided before the
+        # domain was adopted, so it has to be recomputed here.
+        adopted: List[Tuple[AttemptedURL, FetchedPage]] = []
+        for attempt, page in results:
+            if page is None:
+                adopted.append((attempt, page))
+                continue
+            host = (urlparse(page.url).hostname or "").lower()
+            if host.startswith(("docs.", "developers.", "developer.")):
+                root = registrable_domain(host)
+                if root and root not in identity.allowed_roots:
+                    identity.allowed_roots.append(root)
+                page = page.model_copy(update={"is_docs_host": True})
+            adopted.append((attempt, page))
+        results = adopted
         for attempt, page in results:
             attempts.append(attempt)
             if page is not None and page.prose_chars >= 800:
@@ -416,6 +438,33 @@ def discover(
         if links:
             pages.extend(fetch_many(links[:2]))
 
+    # The docs are often on a host the homepage never links to. Ask the common
+    # shapes directly before concluding there is no docs surface.
+    def _looks_like_docs_page(page: FetchedPage) -> bool:
+        if not (page.is_docs_host and page.prose_chars > 800):
+            return False
+        # The marketing homepage is on the same host; it is not a docs page.
+        return bool(re.search(r"docs?|oauth|api|developer|reference|sdk", page.url, re.IGNORECASE))
+
+    if not [p for p in pages if _looks_like_docs_page(p)]:
+        guesses: List[str] = []
+        slug = identity.slug or ""
+        for root in [identity.canonical_domain, f"{slug}.dev" if slug else ""]:
+            if not root:
+                continue
+            guesses.extend([f"https://docs.{root}", f"https://docs.{root}/docs/authentication"])
+        if slug:
+            guesses.append(f"https://{slug}.dev/docs")
+        if identity.canonical_domain:
+            guesses.append(f"https://developers.{identity.canonical_domain}")
+        guesses = [g for g in dict.fromkeys(guesses) if g and g.startswith("http")]
+        found = fetch_many(guesses[:4])
+        for page in found:
+            root = registrable_domain((urlparse(page.url).hostname or ""))
+            if root and root not in identity.allowed_roots:
+                identity.allowed_roots.append(root)
+        pages.extend(found)
+
     if len([p for p in pages if p.prose_chars > 800]) < 2:
         # llms.txt is the cheapest index a docs site can publish.
         for host in provider_domains[:2]:
@@ -445,13 +494,24 @@ def discover(
         # the answers through the extract, rather than reporting "no docs surface"
         # for a provider whose docs simply live somewhere else.
         results, _provider, _note = search(f"{identity.name or identity.raw_input} OAuth app developer documentation", timeout=6.0)
-        candidates = [
-            item["url"]
-            for item in results
-            if is_docs_host(item["url"], provider_domains, extra_domains_t)
-        ][:3]
+        # The docs do not always live on the domain that owns the name: Composio's
+        # are on docs.composio.dev while the site is composio.com. Accept a docs
+        # host that names the app, and adopt its domain as a legitimate evidence
+        # root so a quote from it is not refused later.
+        def _looks_like_this_apps_docs(url: str) -> bool:
+            host = (urlparse(url).hostname or "").lower()
+            if is_docs_host(url, provider_domains, extra_domains_t):
+                return True
+            if slug and slug not in host:
+                return False
+            return host.startswith("docs.") or host.startswith("developers.") or host.startswith("developer.")
+
+        candidates = [item["url"] for item in results if _looks_like_this_apps_docs(item["url"])][:3]
         if candidates:
             for url, (text, markdown) in tavily_extract(candidates).items():
+                root = registrable_domain(urlparse(url).hostname or "")
+                if root and root not in identity.allowed_roots:
+                    identity.allowed_roots.append(root)
                 pages.append(
                     FetchedPage(
                         url=url,

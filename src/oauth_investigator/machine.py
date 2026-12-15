@@ -260,7 +260,7 @@ def investigate(
         extraction.non_oauth = None
 
     managed = bool(probe.managed_oauth)
-    outcome, base_state = _decide(docs, probe, extraction, managed)
+    outcome, base_state = _decide(docs, probe, extraction, managed, has_steps=bool(extract_steps(docs.pages)))
     trace.append(
         TraceStep(
             stage="decide",
@@ -326,7 +326,46 @@ def investigate(
     )
 
 
-def _decide(docs: DocsRead, probe: ComposioProbe, extraction, managed: bool) -> Tuple[TerminalOutcome, TerminalOutcome]:
+_SCHEME_LABELS = (
+    ("OAUTH", "OAuth 2.0"),
+    ("BEARER", "Bearer token"),
+    ("APIKEY", "API key"),
+    ("API_KEY", "API key"),
+    ("BASIC", "Basic auth"),
+    ("JWT", "JWT"),
+)
+
+
+def _auth_type(probe: ComposioProbe, docs: DocsRead) -> str:
+    """What this app authenticates with, from the probe first, then the pages read."""
+    for scheme in probe.auth_schemes or []:
+        upper = scheme.upper()
+        for marker, label in _SCHEME_LABELS:
+            if marker in upper:
+                return label
+    text = " ".join((page.text or "")[:6000] for page in docs.pages[:3]).lower()
+    if "mcp server" in text or "model context protocol" in text:
+        return "MCP server"
+    for needle, label in (
+        ("api key", "API key"),
+        ("bearer token", "Bearer token"),
+        ("basic auth", "Basic auth"),
+        ("personal access token", "Personal access token"),
+        ("jwt", "JWT"),
+        ("oauth", "OAuth 2.0"),
+    ):
+        if needle in text:
+            return label
+    return ""
+
+
+def _decide(
+    docs: DocsRead,
+    probe: ComposioProbe,
+    extraction,
+    managed: bool,
+    has_steps: bool = False,
+) -> Tuple[TerminalOutcome, TerminalOutcome]:
     base = TerminalOutcome.S1_MANAGED_READABLE if managed else TerminalOutcome.S3_BYO_READABLE
     blocked = TerminalOutcome.S2_MANAGED_BLOCKED if managed else TerminalOutcome.S4_BYO_BLOCKED
 
@@ -335,8 +374,13 @@ def _decide(docs: DocsRead, probe: ComposioProbe, extraction, managed: bool) -> 
             return TerminalOutcome.S5_NO_DOCS, TerminalOutcome.S5_NO_DOCS
         return blocked, blocked
 
+    # "No OAuth" is not the end of the road any more: an API-key, bearer or MCP app
+    # still needs a working integration guide, built from the same evidence. S8 is
+    # kept for the case where the docs say it is not OAuth and nothing else was
+    # found to guide with.
     if probe.supports_oauth is False and extraction.non_oauth is not None:
-        return TerminalOutcome.S8_NO_OAUTH, TerminalOutcome.S8_NO_OAUTH
+        if not (extraction.requirements or extraction.gates or has_steps):
+            return TerminalOutcome.S8_NO_OAUTH, TerminalOutcome.S8_NO_OAUTH
 
     if extraction.gates:
         if any(g.wait.status == "stated" for g in extraction.gates):
@@ -371,6 +415,7 @@ def _finish(
     pages_read: int = 0,
 ) -> InvestigationResult:
     steps = extract_steps(docs.pages)
+    auth_type = _auth_type(probe, docs)
     provider_host = ""
     if docs.pages:
         from urllib.parse import urlparse
@@ -384,6 +429,7 @@ def _finish(
         gates=gates,
         pages_read=pages_read,
         provider_host=provider_host,
+        auth_type=auth_type,
     )
     summary = None
     if guide is not None:
@@ -415,4 +461,5 @@ def _finish(
         timing=Timing(total_ms=total, stages=stage_times),
         uncertainties=uncertainties,
         steps=steps,
+        auth_type=auth_type,
     )

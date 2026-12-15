@@ -374,6 +374,10 @@ class InvestigationResult(BaseModel):
     timing: Timing = Field(default_factory=Timing)
     uncertainties: List[str] = Field(default_factory=list)
     steps: List[Step] = Field(default_factory=list)
+    # What the app actually authenticates with, read from the probe and the docs:
+    # OAuth 2.0, API key, bearer token, basic auth, JWT or an MCP server. The guide
+    # adapts to this rather than assuming OAuth.
+    auth_type: str = ""
     console_status: Literal["console-test-pending"] = CONSOLE_STATUS
     generated_at: datetime = Field(default_factory=_utcnow)
     schema_version: str = "1.0"
