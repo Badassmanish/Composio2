@@ -25,7 +25,7 @@ from .fetch import Fetcher, _clean_html
 
 TAVILY_ENDPOINT = "https://api.tavily.com/search"
 MAX_SOURCES = 8
-MAX_CHARS_PER_SOURCE = 4000
+MAX_CHARS_PER_SOURCE = 1500
 
 
 @dataclass
@@ -58,7 +58,7 @@ class Corpus:
                 return source.text
         return ""
 
-    def context_block(self, limit: int = 14000) -> str:
+    def context_block(self, limit: int = 6000) -> str:
         parts: List[str] = []
         used = 0
         for index, source in enumerate(self.sources, start=1):

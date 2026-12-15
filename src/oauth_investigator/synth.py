@@ -120,7 +120,7 @@ def verify_finding(finding: Finding, corpus: Corpus, allowed_numbers: set[str]) 
 def synthesize(
     result: InvestigationResult,
     corpus: Corpus,
-    timeout: float = 6.0,
+    timeout: float = 30.0,
 ) -> Synthesis:
     key = gemini_key()
     if not key:
@@ -141,7 +141,7 @@ def synthesize(
     payload = {
         "systemInstruction": {"parts": [{"text": SYSTEM}]},
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json", "maxOutputTokens": 2048},
+        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json", "maxOutputTokens": 900},
     }
     data = None
     used_model = ""
