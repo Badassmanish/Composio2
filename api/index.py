@@ -1,16 +1,15 @@
-"""Vercel function: the live investigator and the static artifact, in one place.
+"""Vercel function: the live investigator API.
 
-Free-plan functions have a short time limit, so the live run is one bounded stage
-(`POST /api/stage/read`) with an 8-second deadline inside the function. GET serves
-the landing page and the single-file report from the deployment itself.
+Static pages are served by Vercel from ``public/``. This function only answers the
+API, and Vercel's rewrites pass the stage through a query parameter because a
+rewrite replaces the request path:
 
-Routes:
-    GET  /                        the live investigator page
-    GET  /artifacts/library.html  the full library, cold runs and ledger
-    GET  /api/health              a small JSON liveness check
-    POST /api/stage/read          {"query": "..."} -> the whole result as JSON
-    POST /api/stage/resolve       {"query": "..."} -> identity and docs seeds
-    POST /api/stage/render        {"result": {...}} -> single-file HTML
+    POST /api/stage/read    -> /api/index?stage=read
+    GET  /api/health        -> /api/index?health=1
+
+A free function gets a short window, so one stage is one bounded piece of work:
+``read`` runs the whole investigation with an 8-second internal deadline and
+returns the result, degradation and all.
 """
 
 from __future__ import annotations
@@ -19,6 +18,7 @@ import json
 import sys
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -28,11 +28,9 @@ from oauth_investigator.machine import investigate  # noqa: E402
 from oauth_investigator.render import render_artifact  # noqa: E402
 from oauth_investigator.resolve import resolve  # noqa: E402
 
-STATIC = {
-    "/": ("index.html", "text/html; charset=utf-8"),
-    "/index.html": ("index.html", "text/html; charset=utf-8"),
-    "/artifacts/library.html": ("artifacts/library.html", "text/html; charset=utf-8"),
-}
+
+def _query(path: str) -> dict:
+    return {key: values[0] for key, values in parse_qs(urlparse(path).query).items()}
 
 
 class handler(BaseHTTPRequestHandler):  # noqa: N801 - Vercel's expected name
@@ -42,7 +40,7 @@ class handler(BaseHTTPRequestHandler):  # noqa: N801 - Vercel's expected name
         self.send_response(status)
         self.send_header("content-type", content_type)
         self.send_header("content-length", str(len(body)))
-        self.send_header("cache-control", "public, max-age=0, must-revalidate")
+        self.send_header("cache-control", "no-store")
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(body)
@@ -51,21 +49,19 @@ class handler(BaseHTTPRequestHandler):  # noqa: N801 - Vercel's expected name
         self._send(status, json.dumps(payload).encode(), "application/json")
 
     def do_GET(self) -> None:  # noqa: N802
-        path = self.path.split("?")[0].rstrip("/") or "/"
-        if path == "/api/health":
-            self._json(200, {"status": "ok", "engine": "deterministic", "console_status": "console-test-pending"})
+        params = _query(self.path)
+        if "health" in params or self.path.startswith("/api/health"):
+            self._json(
+                200,
+                {
+                    "status": "ok",
+                    "engine": "deterministic",
+                    "console_status": "console-test-pending",
+                    "version": "1.0",
+                },
+            )
             return
-        entry = STATIC.get(path)
-        if entry is None:
-            self._json(404, {"error": f"no route for {path}"})
-            return
-        relative, content_type = entry
-        try:
-            body = (ROOT / relative).read_bytes()
-        except OSError:
-            self._json(500, {"error": f"{relative} is missing from the deployment"})
-            return
-        self._send(200, body, content_type)
+        self._json(404, {"error": "GET is only served at /api/health; the page is static"})
 
     do_HEAD = do_GET  # noqa: N815
 
@@ -76,7 +72,8 @@ class handler(BaseHTTPRequestHandler):  # noqa: N801 - Vercel's expected name
         except ValueError:
             self._json(400, {"error": "body must be JSON"})
             return
-        stage = self.path.rstrip("/").split("/")[-1]
+        params = _query(self.path)
+        stage = params.get("stage") or self.path.rstrip("/").split("/")[-1]
         deps = make_deps()
         try:
             if stage == "resolve":

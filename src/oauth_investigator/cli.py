@@ -86,6 +86,10 @@ def build_artifact(
     target = out / "library.html"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(document, encoding="utf-8")
+    # Vercel serves static files from public/, so keep a copy there for the site.
+    public_copy = Path("public/artifacts/library.html")
+    if public_copy.parent.exists():
+        public_copy.write_text(document, encoding="utf-8")
     return target
 
 
