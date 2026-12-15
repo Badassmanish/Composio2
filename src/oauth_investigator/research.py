@@ -178,6 +178,29 @@ def build_corpus(
     return corpus
 
 
+_MD_LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
+_MD_NOISE = re.compile(r"^(#{1,6}\s*|>\s*|\|.*\|$|[-*+]\s+|```.*$|\d+\.\s+)")
+
+
+def _markdown_to_prose(text: str) -> str:
+    """Turn extracted markdown into sentences the evidence firewall can read.
+
+    Tavily returns markdown. The extractor works on prose: headings, table rows,
+    bullets and link syntax are page chrome there, and a quote has to be a
+    complete sentence. Without this, a page that was read successfully still
+    yields nothing quotable.
+    """
+    lines = []
+    for raw in text.splitlines():
+        line = _MD_LINK.sub(r"\1", raw).strip()
+        line = _MD_NOISE.sub("", line).strip()
+        line = line.replace("**", "").replace("__", "").replace("`", "")
+        if not line or line.startswith(("---", "===")):
+            continue
+        lines.append(line)
+    return " ".join(lines)
+
+
 TAVILY_EXTRACT_ENDPOINT = "https://api.tavily.com/extract"
 
 
@@ -209,7 +232,7 @@ def tavily_extract(urls: Sequence[str], timeout: float = 8.0) -> Dict[str, str]:
         out: Dict[str, str] = {}
         for item in data.get("results", []) or []:
             url = (item.get("url") or "").strip()
-            text = (item.get("raw_content") or "").strip()
+            text = _markdown_to_prose((item.get("raw_content") or "").strip())
             if url and len(text) > 400:
                 out[url] = text
         return out
