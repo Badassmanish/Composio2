@@ -2,7 +2,7 @@
 
 The brief asks for a sample of the guidance checked against real sources or setup attempts, and for what was learned, corrected, or could not be verified. This is that record.
 
-Built 2026-12-15 by running `python -m backend.build_library` over 30 candidate apps; 28 produced guides. Every quote below was read out of the provider's page during that run, and every probe was made during it.
+Built 2026-12-15 by running `python -m backend.build_library` 33 candidate apps; 29 produced a scored guide and five came back Unrated and were dropped. Every quote below was read out of the provider's page during that run, and every probe was made during it.
 
 ## 1. Corrections the first pass forced
 
