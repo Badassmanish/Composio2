@@ -24,6 +24,8 @@ Most OAuth documentation answers none of these, because it is written per provid
 
 **Library.** 29 apps (24 Easy, 5 Medium) spanning instant dev-mode setups (GitHub, Linear, Notion) to review-gated ones (Slack, Google, Facebook, Jira, Shopify). Each guide carries a 1–5 difficulty score with its reasons, an estimated hands-on setup time, the longest documented approval wait, requirements with quotes, review gates with quotes, known blockers, an agent-versus-human split, and a table of what was read.
 
+**Scope.** 100 apps is the eventual target the brief sets. This submission ships 29 as the prototype scope the brief allows, and the live path covers any app beyond them on demand, including ones nobody picked in advance.
+
 **Live generation.** Type any app name or docs URL and the agent runs in front of you:
 1. `resolve` — checks Composio's own toolkit page for the app, then finds the provider's developer docs
 2. `collect` — fetches those pages and keeps the text it will quote

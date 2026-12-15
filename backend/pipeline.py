@@ -160,7 +160,13 @@ def synthesize(
 ) -> Dict[str, Any]:
     """Deterministic assembly of a guide from evidence. No LLM required."""
     slug = slugify_app(app)
-    app_name = (composio.get("slug") or slug).title() if app.lower() == slug else app.strip().title()
+    if app.strip().lower().startswith(("http://", "https://")):
+        # A pasted docs URL is a location, not a name: name the guide after the provider.
+        app_name = (composio.get("slug") or slug).replace("_", " ").title()
+    elif app.lower() == slug:
+        app_name = (composio.get("slug") or slug).replace("_", " ").title()
+    else:
+        app_name = app.strip().title()
 
     requirements, by_topic = extract.collect_requirements(pages)
     gates, max_wait_days = extract.collect_gates(pages, by_topic)
