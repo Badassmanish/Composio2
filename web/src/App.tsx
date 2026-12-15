@@ -24,6 +24,7 @@ type Result = {
   app: { name: string; raw_input: string; canonical_domain: string; normalized_from?: string | null };
   outcome: string;
   outcome_label?: string;
+  auth_type?: string;
   probe: { url: string; http_status: number | null; managed_oauth: boolean | null; auth_schemes: string[] };
   docs: { pages: { url: string }[]; attempts: { url: string; outcome: string; status_code: number | null }[]; readable: boolean; block_reason: string | null };
   guide?: { difficulty: { label: string; score: number }; requirements: { name: string; quote: { text: string; fragment_url: string } }[]; gates: { name: string; wait: { status: string; phrase?: string | null } }[] } | null;
@@ -301,6 +302,11 @@ function ResultCard({ result, corpus, startedAt }: { result: Result; corpus: Cor
             >
               {managed ? "Composio-managed OAuth" : "Register your own app"}
             </Badge>
+            {result.auth_type ? (
+              <Badge variant="outline" className="rounded-full border-neutral-300 px-2.5 py-1 text-[11px] font-semibold text-neutral-700">
+                {result.auth_type}
+              </Badge>
+            ) : null}
             <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800">
               console-test-pending
             </span>

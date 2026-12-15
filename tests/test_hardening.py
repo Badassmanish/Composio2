@@ -326,3 +326,63 @@ def test_the_deployed_page_carries_all_four_states():
         "What you must configure",
     ):
         assert marker in page, f"the built page is missing the {marker!r} state"
+
+
+# --- 8. Domain resolution: the company with docs wins -----------------------
+
+
+class _DomainFetcher:
+    """A fetcher that knows exactly which domains answer and which serve docs."""
+
+    def __init__(self, pages: dict[str, int], docs_hosts: set[str]):
+        self.pages = pages          # url -> prose chars, only these answer
+        self.docs_hosts = docs_hosts
+        self.cache = None
+        self.browser_reason = "no browser in this deployment"
+
+    def fetch(self, url, **_kwargs):
+        from oauth_investigator.contracts import AttemptedURL, FetchedPage
+
+        if url in self.pages:
+            chars = self.pages[url]
+            host = url.split("//")[1].split("/")[0]
+            return (
+                AttemptedURL(url=url, status_code=200, outcome="ok", tier="http"),
+                FetchedPage(url=url, title=host, prose_chars=chars, text="OAuth API developer docs " * 20, is_docs_host=host in self.docs_hosts),
+            )
+        return AttemptedURL(url=url, status_code=404, outcome="not_found", tier="http"), None
+
+
+def _resolve_with(fetcher, name):
+    identity, _seeds, _attempts = resolve.resolve(name, fetcher)
+    return identity
+
+
+def test_tally_resolves_to_the_domain_with_docs_not_the_first_that_answers():
+    fetcher = _DomainFetcher(
+        pages={
+            "https://tally.com": 900,
+            "https://tally.so": 900,
+            "https://tally.ai": 900,
+            "https://developers.tally.so": 800,
+        },
+        docs_hosts={"developers.tally.so"},
+    )
+    assert _resolve_with(fetcher, "Tally").canonical_domain == "tally.so"
+
+
+def test_cloudflare_resolves_to_the_domain_with_docs_not_cloudflare_ai():
+    fetcher = _DomainFetcher(
+        pages={
+            "https://cloudflare.com": 900,
+            "https://cloudflare.ai": 900,
+            "https://developers.cloudflare.com": 800,
+        },
+        docs_hosts={"developers.cloudflare.com"},
+    )
+    assert _resolve_with(fetcher, "Cloudflare").canonical_domain == "cloudflare.com"
+
+
+def test_a_name_only_a_marketing_site_owns_still_resolves():
+    fetcher = _DomainFetcher(pages={"https://acme.com": 900}, docs_hosts=set())
+    assert _resolve_with(fetcher, "Acme").canonical_domain == "acme.com"

@@ -82,6 +82,26 @@ def _developer_signal(page: FetchedPage) -> int:
     return min(hits, 4)
 
 
+def _docs_host_live(domain: str, fetcher: Optional[Fetcher]) -> bool:
+    """Does this domain serve developer documentation somewhere obvious?
+
+    A marketing site and a docs site can both answer 200 for a name, and the one
+    that answers first is often the wrong company (tally.ai vs tally.so,
+    cloudflare.ai vs cloudflare.com). A live docs or developers host is the
+    cheapest honest signal that this is the company with an API to connect to.
+    """
+    if fetcher is None or not domain:
+        return False
+    for host in (f"developers.{domain}", f"docs.{domain}"):
+        try:
+            _attempt, page = fetcher.fetch(f"https://{host}")
+        except Exception:  # noqa: BLE001 - a probe that fails is simply not a docs host
+            continue
+        if page is not None and page.prose_chars > 300:
+            return True
+    return False
+
+
 def resolve(raw: str, fetcher: Optional[Fetcher] = None) -> Tuple[AppIdentity, List[str], List[AttemptedURL]]:
     """Return the identity, the docs URLs to try, and any attempts made resolving."""
     parsed = parse_input(raw)
@@ -179,11 +199,16 @@ def resolve(raw: str, fetcher: Optional[Fetcher] = None) -> Tuple[AppIdentity, L
             answered = (domain, attempt)
 
     if candidates:
-        # Prefer the site that documents an API or an OAuth app over one that just
-        # answers; ties keep the earlier, more common ending.
-        _rank, domain, page, _attempt = sorted(
-            candidates, key=lambda item: (-_developer_signal(item[2]), item[0])
-        )[0]
+        # More than one company can own the name. The winner is the one that
+        # actually serves developer documentation, not the one that answers first:
+        # a live docs/developers host beats a marketing site, then the site that
+        # talks about OAuth, API or MCP beats one that does not.
+        scored = []
+        for rank, domain, page, attempt in candidates:
+            docs_live = _docs_host_live(domain, fetcher)
+            scored.append((rank, domain, page, attempt, docs_live))
+        scored.sort(key=lambda item: (not item[4], -_developer_signal(item[2]), item[0]))
+        _rank, domain, page, _attempt, _docs_live = scored[0]
         return (
             AppIdentity(
                 raw_input=raw,
